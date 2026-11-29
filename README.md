@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+================================================================
+   _    _   _ ___ ____ _____ _____  __
+  / \  | \ | |_ _/ ___|_   _|_ _\ \/ /
+ / _ \ |  \| || |\___ \ | |  | | \  /
+/ ___ \| |\  || | ___) || |  | | /  \
+/_/   \_\_| \_|___|____/ |_| |___/_/\_\  [ v0.1.0 // Y2K EDITION ]
+================================================================
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**AniStix** is an open-source anime sticker library for UI, inspired by [Stick It Up](https://stickitupx.com/).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Drop-in, high-contrast, nostalgic anime-inspired stickers built for modern web interfaces, portfolios, and creative apps.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+### [+] FEATURES
+- **UI-Ready Stickers** — crisp assets ready to drop into any layout
+- **Y2K Aesthetic** — bold outlines, chrome vibes, and retro energy
+- **Copy & Use** — built for fast integration in React / Next.js projects
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### [+] TECH STACK
+- `Next.js`
+- `React`
+- `TypeScript`
+- `Tailwind CSS`
+- `pnpm`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+### [+] QUICK START
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# install dependencies
+pnpm install
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# run dev server
+pnpm dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+---
+
+```text
+>> MADE FOR THE WEB // ANISTIX <<
+```
