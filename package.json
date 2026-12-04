@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "stickers:build": "node scripts/build-stickers.ts"
   },
   "dependencies": {
+    "@anistix/core": "workspace:*",
+    "@anistix/react": "workspace:*",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -20,6 +23,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "svgo": "^4.1.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
