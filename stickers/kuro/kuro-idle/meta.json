@@ -1,0 +1,31 @@
+{
+  "id": "kuro-idle",
+  "name": "Kuro Idle",
+  "componentName": "KuroIdle",
+  "description": "Cool arms-crossed anime swordsman with wind-swept scarf and subtle eye blink for welcome, hero, and profile states.",
+  "pack": "kuro",
+  "mascot": "Kuro",
+  "world": "gaming",
+  "tags": ["welcome", "idle", "hero", "profile"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 2000,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Midnight Blade",
+      "tokens": { "primary": "#E11D48", "secondary": "#38BDF8", "accent": "#FACC15", "ink": "#161824", "fx": "#38BDF8" }
+    },
+    {
+      "id": "cyber-violet",
+      "name": "NeonRonin",
+      "tokens": { "primary": "#8B5CF6", "secondary": "#22D3EE", "accent": "#FDE047", "ink": "#1E1B4B", "fx": "#22D3EE" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

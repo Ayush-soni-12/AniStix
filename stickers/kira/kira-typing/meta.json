@@ -1,0 +1,31 @@
+{
+  "id": "kira-typing",
+  "name": "Kira Typing",
+  "componentName": "KiraTyping",
+  "description": "Focused Kira tapping rapidly on a glowing holo-keyboard with bouncing anime chat typing dots.",
+  "pack": "kira",
+  "mascot": "Kira",
+  "world": "anime",
+  "tags": ["loading", "typing", "ai", "chat", "thinking"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 1400,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Cyber Chat",
+      "tokens": { "primary": "#FF3D6E", "secondary": "#00C2FF", "accent": "#FFD60A", "ink": "#161824", "fx": "#00C2FF" }
+    },
+    {
+      "id": "emerald",
+      "name": "AI Mint",
+      "tokens": { "primary": "#10B981", "secondary": "#38BDF8", "accent": "#FDE047", "ink": "#0F172A", "fx": "#34D399" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

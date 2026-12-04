@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .body-lean { transform-box: fill-box; transform-origin: 50% 90%; }
+    .head-scan { transform-box: fill-box; transform-origin: 50% 82%; }
+    .ahoge { transform-box: fill-box; transform-origin: 35% 95%; }
+    .lens-arm { transform-box: fill-box; transform-origin: 18% 72%; }
+    .glint { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .body-lean {
+      animation: searchLean calc(2200ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .head-scan {
+      animation: headSweep calc(2200ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .ahoge {
+      animation: ahogePerk calc(1100ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .lens-arm {
+      animation: lensSweep calc(2200ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .glint {
+      animation: glintTwinkle calc(1100ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes searchLean {
+      0%, 100% { transform: rotate(-2deg) translateX(-2px); }
+      50% { transform: rotate(3deg) translateX(4px); }
+    }
+    @keyframes headSweep {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(6deg); }
+    }
+    @keyframes ahogePerk {
+      0%, 100% { transform: rotate(0deg) scaleY(1); }
+      50% { transform: rotate(-12deg) scaleY(1.08); }
+    }
+    @keyframes lensSweep {
+      0%, 100% { transform: rotate(-10deg) translate(-4px, 2px); }
+      50% { transform: rotate(12deg) translate(6px, -4px); }
+    }
+    @keyframes glintTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(0.55) rotate(20deg); opacity: 0.35; }
+    }
+  </style>
+
+  <!-- Ground shadow -->
+  <ellipse cx="112" cy="212" rx="46" ry="8" fill="#161824" opacity="0.12" />
+
+  <!-- Scan sparkles -->
+  <g class="glint">
+    <path d="M40 76 L43 84 L51 87 L43 90 L40 98 L37 90 L29 87 L37 84 Z" fill="var(--stix-accent, #FFD60A)" stroke="var(--stix-ink, #161824)" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+
+  <g class="body-lean">
+    <!-- Legs & boots -->
+    <path d="M90 185 L88 204 C88 208, 100 208, 100 204 L100 185 Z" fill="#23263A" class="ink" />
+    <path d="M118 185 L118 204 C118 208, 130 208, 130 204 L128 185 Z" fill="#23263A" class="ink" />
+    <path d="M86 201 L101 201 L101 207 C101 210, 85 210, 86 201 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+    <path d="M117 201 L132 201 C133 210, 117 210, 117 207 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+
+    <!-- Hoodie torso -->
+    <path d="M78 148 C74 168, 76 184, 82 188 L138 188 C144 184, 146 168, 142 148 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <path d="M80 156 C78 172, 80 182, 85 186 L98 186 C91 177, 88 166, 89 153 Z" fill="#000000" opacity="0.14" />
+    <path d="M110 150 L110 186" class="ink-thin" />
+    <path d="M88 146 Q110 159 132 146 L127 139 Q110 147 93 139 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+
+    <!-- Left arm tucked behind -->
+    <path d="M78 150 C64 158, 60 172, 68 180 C74 184, 82 179, 82 170" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <circle cx="70" cy="179" r="7.5" fill="#FFE0C8" class="ink-thin" />
+
+    <!-- Head group -->
+    <g class="head-scan">
+      <path d="M62 88 C56 115, 59 138, 71 146 C80 138, 82 122, 80 106 Z" fill="#262944" class="ink" />
+      <path d="M158 88 C164 115, 161 138, 149 146 C140 138, 138 122, 140 106 Z" fill="#262944" class="ink" />
+      <ellipse cx="67" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+      <ellipse cx="153" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+      <path d="M68 96 C68 66, 152 66, 152 96 C152 126, 133 144, 110 144 C87 144, 68 126, 68 96 Z" fill="#FFE0C8" class="ink" />
+
+      <ellipse cx="83" cy="119" rx="7" ry="4" fill="#FF7AA2" opacity="0.52" />
+      <ellipse cx="137" cy="119" rx="7" ry="4" fill="#FF7AA2" opacity="0.52" />
+
+      <!-- Curious peeking eyes shifted toward magnifying glass -->
+      <ellipse cx="92" cy="106" rx="8" ry="9" fill="#FFFFFF" />
+      <ellipse cx="95" cy="106" rx="5.5" ry="6.5" fill="var(--stix-secondary, #00C2FF)" />
+      <circle cx="96" cy="106" r="3" fill="#161824" />
+      <circle cx="93" cy="102" r="2.2" fill="#FFFFFF" />
+      <path d="M82 95 Q92 90 101 96" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.6" stroke-linecap="round" />
+
+      <ellipse cx="129" cy="106" rx="8" ry="9" fill="#FFFFFF" />
+      <ellipse cx="132" cy="106" rx="5.5" ry="6.5" fill="var(--stix-secondary, #00C2FF)" />
+      <circle cx="133" cy="106" r="3" fill="#161824" />
+      <circle cx="130" cy="102" r="2.2" fill="#FFFFFF" />
+      <path d="M120 97 L138 94" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.6" stroke-linecap="round" />
+
+      <!-- Curious small "o" mouth -->
+      <circle cx="111" cy="127" r="4" fill="#FF6B9A" class="ink-thin" />
+
+      <!-- Bangs + hairclip + ahoge -->
+      <path d="M62 95 C62 56, 88 42, 110 42 C132 42, 158 56, 158 95 C152 84, 145 79, 140 92 C134 77, 124 74, 117 91 C110 74, 98 75, 91 92 C84 77, 74 80, 68 93 Z" fill="#2B2F4C" class="ink" />
+      <rect x="131" y="70" width="16" height="6" rx="3" transform="rotate(18 139 73)" fill="var(--stix-accent, #FFD60A)" class="ink-thin" />
+      <g class="ahoge">
+        <path d="M108 44 C106 27, 122 20, 128 30 C119 31, 114 37, 113 44 Z" fill="#2B2F4C" class="ink" />
+      </g>
+    </g>
+
+    <!-- Magnifying glass & sweeping arm -->
+    <g class="lens-arm">
+      <!-- Sleeve with crisp cel outline (thick ink under-stroke + colored inner fill) -->
+      <path d="M140 152 C154 146, 166 138, 174 128" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="21" stroke-linecap="round" />
+      <path d="M140 152 C154 146, 166 138, 174 128" fill="none" stroke="var(--stix-primary, #FF3D6E)" stroke-width="13" stroke-linecap="round" />
+      <!-- Handle -->
+      <path d="M167 150 L178 122" stroke="var(--stix-ink, #161824)" stroke-width="14" stroke-linecap="round" />
+      <path d="M167 150 L178 122" stroke="#23263A" stroke-width="8" stroke-linecap="round" />
+      <!-- Hand holding handle -->
+      <circle cx="172" cy="134" r="8.5" fill="#FFE0C8" class="ink" />
+      <!-- Oversized anime lens -->
+      <circle cx="186" cy="96" r="24" fill="var(--stix-fx, #00C2FF)" fill-opacity="0.28" stroke="var(--stix-accent, #FFD60A)" stroke-width="7" />
+      <circle cx="186" cy="96" r="27" fill="none" class="ink" />
+      <circle cx="186" cy="96" r="20" fill="none" class="ink-thin" />
+      <path d="M174 88 Q182 78 194 82" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.9" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+{
+  "id": "kira-love",
+  "name": "Kira Love",
+  "componentName": "KiraLove",
+  "description": "Warm blushing anime reaction with sparkling eyes, clasped hands, and floating hearts.",
+  "pack": "kira",
+  "mascot": "Kira",
+  "world": "anime",
+  "tags": ["love", "reaction", "like", "heart", "happy"],
+  "triggers": ["hover", "click", "loop", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 1800,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Heart Pop",
+      "tokens": { "primary": "#FF3D6E", "secondary": "#00C2FF", "accent": "#FFD60A", "ink": "#161824", "fx": "#FF4D79" }
+    },
+    {
+      "id": "sakura",
+      "name": "Sakura Bloom",
+      "tokens": { "primary": "#F472B6", "secondary": "#FBCFE8", "accent": "#FDE047", "ink": "#3B0764", "fx": "#EC4899" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

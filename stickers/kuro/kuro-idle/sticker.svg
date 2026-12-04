@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .idle-bob { transform-box: fill-box; transform-origin: 50% 90%; }
+    .scarf { transform-box: fill-box; transform-origin: 100% 35%; }
+    .eyes { transform-box: fill-box; transform-origin: 50% 55%; }
+    .spark { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .idle-bob {
+      animation: calmBob calc(2000ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .scarf {
+      animation: windScarf calc(1600ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .eyes {
+      animation: coolBlink calc(3400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .spark {
+      animation: glintTwinkle calc(2000ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes calmBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes windScarf {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg) translateY(-2px); }
+    }
+    @keyframes coolBlink {
+      0%, 46%, 52%, 100% { transform: scaleY(1); }
+      49% { transform: scaleY(0.08); }
+    }
+    @keyframes glintTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(0.55) rotate(22deg); opacity: 0.35; }
+    }
+  </style>
+
+  <ellipse cx="118" cy="212" rx="46" ry="8.5" fill="#161824" opacity="0.14" />
+
+  <g class="spark">
+    <path d="M188 64 L191 72 L199 75 L191 78 L188 86 L185 78 L177 75 L185 72 Z" fill="var(--stix-fx, #38BDF8)" stroke="var(--stix-ink, #161824)" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+
+  <g class="idle-bob">
+    <!-- Sheathed katana angled behind back -->
+    <path d="M68 176 L176 74 L182 82 L76 184 Z" fill="#334155" class="ink" />
+    <circle cx="179" cy="78" r="5" fill="var(--stix-accent, #FACC15)" class="ink-thin" />
+
+    <!-- Wind-swept scarf -->
+    <g class="scarf">
+      <path d="M88 140 C62 136, 40 124, 30 138 C46 148, 66 154, 90 150 Z" fill="var(--stix-primary, #E11D48)" class="ink" />
+    </g>
+
+    <path d="M98 184 L96 205 L108 205 L110 184 Z" fill="#1E2235" class="ink" />
+    <path d="M126 184 L128 205 L140 205 L136 184 Z" fill="#1E2235" class="ink" />
+    <path d="M94 201 L109 201 L109 207 L94 207 Z" fill="var(--stix-primary, #E11D48)" class="ink-thin" />
+    <path d="M126 201 L141 201 L141 207 L126 207 Z" fill="var(--stix-primary, #E11D48)" class="ink-thin" />
+
+    <!-- Torso -->
+    <path d="M86 144 C82 164, 84 182, 90 186 L146 186 C152 182, 154 164, 150 144 Z" fill="#23263A" class="ink" />
+    <rect x="86" y="172" width="64" height="10" rx="4" fill="var(--stix-primary, #E11D48)" class="ink-thin" />
+
+    <!-- Folded arms crossed coolly -->
+    <rect x="82" y="152" width="72" height="18" rx="9" fill="#2D324D" class="ink" />
+    <line x1="118" y1="154" x2="118" y2="168" class="ink-thin" />
+
+    <!-- Scarf collar -->
+    <path d="M92 138 Q118 152 144 138 L140 148 Q118 160 96 148 Z" fill="var(--stix-primary, #E11D48)" class="ink" />
+
+    <!-- Head -->
+    <ellipse cx="77" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+    <ellipse cx="159" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+    <path d="M78 96 C78 66, 158 66, 158 96 C158 124, 140 142, 118 142 C96 142, 78 124, 78 96 Z" fill="#FFE0C8" class="ink" />
+
+    <!-- Cool calm anime eyes -->
+    <g class="eyes">
+      <path d="M91 102 L109 104 L107 112 L91 110 Z" fill="#FFFFFF" class="ink-thin" />
+      <circle cx="101" cy="107" r="4" fill="var(--stix-secondary, #38BDF8)" />
+      <circle cx="101" cy="107" r="2" fill="#161824" />
+      <path d="M89 96 L110 99" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.6" stroke-linecap="round" />
+
+      <path d="M145 102 L127 104 L129 112 L145 110 Z" fill="#FFFFFF" class="ink-thin" />
+      <circle cx="135" cy="107" r="4" fill="var(--stix-secondary, #38BDF8)" />
+      <circle cx="135" cy="107" r="2" fill="#161824" />
+      <path d="M147 96 L126 99" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.6" stroke-linecap="round" />
+    </g>
+
+    <!-- Subtle calm smirk -->
+    <path d="M111 126 Q119 129 127 125" fill="none" class="ink-thin" />
+
+    <!-- Hair + headband -->
+    <path d="M72 96 L64 76 L80 78 L74 54 L96 64 L104 36 L120 56 L136 32 L142 58 L164 48 L156 74 L174 76 L162 96 C154 84, 146 80, 138 92 C130 78, 120 78, 112 92 C104 78, 94 78, 86 92 Z" fill="#1E2235" class="ink" />
+    <path d="M80 79 Q118 72 156 79" fill="none" stroke="var(--stix-primary, #E11D48)" stroke-width="5.5" stroke-linecap="round" />
+  </g>
+</svg>
+

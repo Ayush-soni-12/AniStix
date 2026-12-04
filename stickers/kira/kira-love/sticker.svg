@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sway { transform-box: fill-box; transform-origin: 50% 85%; }
+    .heart-1, .heart-2, .heart-3 { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .sway {
+      animation: loveSway calc(1800ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .heart-1 {
+      animation: floatHeart calc(1800ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .heart-2 {
+      animation: floatHeart calc(1800ms / var(--stix-speed, 1)) ease-in-out calc(-600ms / var(--stix-speed, 1)) var(--stix-iterations, infinite);
+    }
+    .anistix-play .heart-3 {
+      animation: floatHeart calc(1800ms / var(--stix-speed, 1)) ease-in-out calc(-1200ms / var(--stix-speed, 1)) var(--stix-iterations, infinite);
+    }
+
+    @keyframes loveSway {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(2.5deg) translateY(-4px); }
+    }
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.95; }
+      50% { transform: translateY(-12px) scale(1.12); opacity: 0.6; }
+    }
+  </style>
+
+  <!-- Floating anime hearts -->
+  <path class="heart-1" d="M52 72 C47 64, 34 66, 35 76 C36 85, 52 94, 52 94 C52 94, 68 85, 69 76 C70 66, 57 64, 52 72 Z" fill="var(--stix-fx, #FF4D79)" stroke="var(--stix-ink, #161824)" stroke-width="2.8" stroke-linejoin="round" />
+  <path class="heart-2" d="M188 64 C184 57, 173 59, 174 67 C175 74, 188 82, 188 82 C188 82, 201 74, 202 67 C203 59, 192 57, 188 64 Z" fill="var(--stix-fx, #FF4D79)" stroke="var(--stix-ink, #161824)" stroke-width="2.8" stroke-linejoin="round" />
+  <path class="heart-3" d="M196 124 C193 119, 185 120, 186 126 C187 131, 196 137, 196 137 C196 137, 205 131, 206 126 C207 120, 199 119, 196 124 Z" fill="var(--stix-accent, #FFD60A)" stroke="var(--stix-ink, #161824)" stroke-width="2.4" stroke-linejoin="round" />
+
+  <ellipse cx="120" cy="212" rx="44" ry="8" fill="#161824" opacity="0.12" />
+
+  <g class="sway">
+    <!-- Legs -->
+    <path d="M100 184 L98 204 C98 208, 110 208, 110 204 L110 184 Z" fill="#23263A" class="ink" />
+    <path d="M130 184 L130 204 C130 208, 142 208, 142 204 L140 184 Z" fill="#23263A" class="ink" />
+
+    <!-- Torso -->
+    <path d="M88 148 C84 168, 86 184, 92 188 L148 188 C154 184, 156 168, 152 148 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <path d="M98 146 Q120 159 142 146 L137 139 Q120 147 103 139 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+
+    <!-- Head -->
+    <path d="M72 88 C66 115, 69 138, 81 146 C90 138, 92 122, 90 106 Z" fill="#262944" class="ink" />
+    <path d="M168 88 C174 115, 171 138, 159 146 C150 138, 148 122, 150 106 Z" fill="#262944" class="ink" />
+    <path d="M78 96 C78 66, 162 66, 162 96 C162 126, 143 144, 120 144 C97 144, 78 126, 78 96 Z" fill="#FFE0C8" class="ink" />
+
+    <!-- Warm anime cheek blush + hatch marks -->
+    <ellipse cx="92" cy="120" rx="9" ry="5" fill="#FF6B9A" opacity="0.65" />
+    <ellipse cx="148" cy="120" rx="9" ry="5" fill="#FF6B9A" opacity="0.65" />
+    <path d="M87 122 L90 118 M93 122 L96 118 M143 122 L146 118 M149 122 L152 118" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- Sparkling eyes -->
+    <ellipse cx="101" cy="107" rx="8.5" ry="10.5" fill="#FFFFFF" />
+    <ellipse cx="102" cy="108" rx="6.5" ry="8.5" fill="#1F2442" />
+    <ellipse cx="102" cy="111" rx="5" ry="4.5" fill="var(--stix-fx, #FF4D79)" opacity="0.85" />
+    <circle cx="99" cy="104" r="3.2" fill="#FFFFFF" />
+    <circle cx="105" cy="112" r="1.8" fill="#FFFFFF" />
+    <path d="M91 101 Q101 93 111 101" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="4" stroke-linecap="round" />
+
+    <ellipse cx="139" cy="107" rx="8.5" ry="10.5" fill="#FFFFFF" />
+    <ellipse cx="138" cy="108" rx="6.5" ry="8.5" fill="#1F2442" />
+    <ellipse cx="138" cy="111" rx="5" ry="4.5" fill="var(--stix-fx, #FF4D79)" opacity="0.85" />
+    <circle cx="135" cy="104" r="3.2" fill="#FFFFFF" />
+    <circle cx="141" cy="112" r="1.8" fill="#FFFFFF" />
+    <path d="M129 101 Q139 93 149 101" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Sweet cat-smile :3 -->
+    <path d="M113 124 Q116.5 129 120 124 Q123.5 129 127 124" fill="none" class="ink-thin" />
+
+    <!-- Bangs & bouncing heart-bent ahoge -->
+    <path d="M72 95 C72 56, 98 42, 120 42 C142 42, 168 56, 168 95 C162 84, 155 79, 150 92 C144 77, 134 74, 127 91 C120 74, 108 75, 101 92 C94 77, 84 80, 78 93 Z" fill="#2B2F4C" class="ink" />
+    <rect x="141" y="70" width="16" height="6" rx="3" transform="rotate(18 149 73)" fill="var(--stix-accent, #FFD60A)" class="ink-thin" />
+    <path d="M118 44 C116 26, 130 20, 138 29 C129 30, 124 36, 123 44 Z" fill="#2B2F4C" class="ink" />
+
+    <!-- Clasped hands near chin -->
+    <path d="M88 152 C80 158, 86 170, 104 166" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <path d="M152 152 C160 158, 154 170, 136 166" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <ellipse cx="115" cy="156" rx="9" ry="8" fill="#FFE0C8" class="ink" />
+    <ellipse cx="125" cy="156" rx="9" ry="8" fill="#FFE0C8" class="ink" />
+  </g>
+</svg>
+

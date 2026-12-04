@@ -1,0 +1,31 @@
+{
+  "id": "kira-lock",
+  "name": "Kira Lock",
+  "componentName": "KiraLock",
+  "description": "Vigilant Kira making a crossed-arms deny gesture beneath a jiggling padlock for 403/auth and paywall states.",
+  "pack": "kira",
+  "mascot": "Kira",
+  "world": "anime",
+  "tags": ["security", "error", "403", "locked", "denied"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 1400,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Guard Amber",
+      "tokens": { "primary": "#FF3D6E", "secondary": "#00C2FF", "accent": "#FFD60A", "ink": "#161824", "fx": "#FFD60A" }
+    },
+    {
+      "id": "crimson",
+      "name": "Alert Red",
+      "tokens": { "primary": "#E11D48", "secondary": "#38BDF8", "accent": "#FBBF24", "ink": "#18181B", "fx": "#FB7185" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

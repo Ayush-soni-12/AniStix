@@ -1,0 +1,31 @@
+{
+  "id": "kuro-guard",
+  "name": "Kuro Guard",
+  "componentName": "KuroGuard",
+  "description": "Defensive katana parry stance behind a crackling cyber energy shield for 403, paywall, and security states.",
+  "pack": "kuro",
+  "mascot": "Kuro",
+  "world": "gaming",
+  "tags": ["security", "403", "locked", "guard", "error"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 1400,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Aegis Cyan",
+      "tokens": { "primary": "#E11D48", "secondary": "#38BDF8", "accent": "#FACC15", "ink": "#161824", "fx": "#38BDF8" }
+    },
+    {
+      "id": "amber-wall",
+      "name": "Amber Barrier",
+      "tokens": { "primary": "#E11D48", "secondary": "#FACC15", "accent": "#FFFFFF", "ink": "#18181B", "fx": "#F59E0B" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

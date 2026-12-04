@@ -1,0 +1,36 @@
+{
+  "id": "kira-wave",
+  "name": "Kira Wave",
+  "componentName": "KiraWave",
+  "description": "Cheerful waving welcome pose with bouncing ahoge, natural eye blink, and twinkling anime sparkles.",
+  "pack": "kira",
+  "mascot": "Kira",
+  "world": "anime",
+  "tags": ["welcome", "onboarding", "happy", "wave", "sparkle"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 1600,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Coral Pop",
+      "tokens": { "primary": "#FF3D6E", "secondary": "#00C2FF", "accent": "#FFD60A", "ink": "#161824", "fx": "#FFD60A" }
+    },
+    {
+      "id": "cyber",
+      "name": "Cyber Mint",
+      "tokens": { "primary": "#0EA5E9", "secondary": "#2DD4BF", "accent": "#FDE047", "ink": "#0F172A", "fx": "#38BDF8" }
+    },
+    {
+      "id": "manga",
+      "name": "Manga Ink",
+      "tokens": { "primary": "#3F3F46", "secondary": "#A1A1AA", "accent": "#F4F4F5", "ink": "#09090B", "fx": "#71717A" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

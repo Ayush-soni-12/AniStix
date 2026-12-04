@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .aura-back { transform-box: fill-box; transform-origin: 50% 85%; }
+    .aura-inner { transform-box: fill-box; transform-origin: 50% 85%; }
+    .stance { transform-box: fill-box; transform-origin: 50% 90%; }
+    .scarf { transform-box: fill-box; transform-origin: 100% 35%; }
+    .ember-1 { transform-box: fill-box; transform-origin: center; }
+    .ember-2 { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .aura-back {
+      animation: auraFlare calc(1300ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .aura-inner {
+      animation: auraFlare calc(1300ms / var(--stix-speed, 1)) ease-in-out calc(-500ms / var(--stix-speed, 1)) var(--stix-iterations, infinite);
+    }
+    .anistix-play .stance {
+      animation: chargeFloat calc(1300ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .scarf {
+      animation: scarfFlutter calc(520ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .ember-1 {
+      animation: emberRise calc(1300ms / var(--stix-speed, 1)) ease-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .ember-2 {
+      animation: emberRise calc(1300ms / var(--stix-speed, 1)) ease-out calc(-650ms / var(--stix-speed, 1)) var(--stix-iterations, infinite);
+    }
+
+    @keyframes auraFlare {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50% { transform: scale(1.09, 1.12); opacity: 0.35; }
+    }
+    @keyframes chargeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes scarfFlutter {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(14deg); }
+    }
+    @keyframes emberRise {
+      0% { transform: translateY(10px) scale(0.9); opacity: 0.95; }
+      85% { transform: translateY(-30px) scale(1.1); opacity: 0.15; }
+      100% { transform: translateY(10px) scale(0.9); opacity: 0; }
+    }
+  </style>
+
+  <!-- Jagged shonen aura flames -->
+  <g class="aura-back">
+    <path d="M56 202 C44 166, 46 128, 66 98 L56 80 L84 86 L92 40 L114 66 L128 24 L142 66 L164 42 L170 86 L194 82 L182 104 C202 134, 200 172, 184 202 Z" fill="var(--stix-fx, #E11D48)" opacity="0.25" stroke="var(--stix-fx, #E11D48)" stroke-width="3" stroke-linejoin="round" />
+  </g>
+  <g class="aura-inner">
+    <path d="M74 202 C66 172, 70 138, 86 114 L98 70 L118 88 L128 52 L140 88 L160 72 L164 114 C180 140, 180 174, 168 202 Z" fill="var(--stix-secondary, #38BDF8)" opacity="0.24" />
+  </g>
+
+  <ellipse cx="120" cy="212" rx="54" ry="9" fill="none" stroke="var(--stix-fx, #E11D48)" stroke-width="3" stroke-dasharray="10 6" opacity="0.65" />
+
+  <!-- Rising embers -->
+  <polygon points="56,160 62,146 68,160 62,166" fill="var(--stix-accent, #FACC15)" stroke="var(--stix-ink, #161824)" stroke-width="2" class="ember-1" />
+  <polygon points="180,152 186,136 192,152 186,158" fill="var(--stix-secondary, #38BDF8)" stroke="var(--stix-ink, #161824)" stroke-width="2" class="ember-2" />
+
+  <g class="stance">
+    <g class="scarf">
+      <path d="M88 140 C64 134, 44 120, 34 136 C50 146, 68 152, 90 150 Z" fill="var(--stix-primary, #E11D48)" class="ink" />
+    </g>
+
+    <!-- Legs braced -->
+    <path d="M98 184 L92 204 L106 204 L110 184 Z" fill="#1E2235" class="ink" />
+    <path d="M142 184 L148 204 L134 204 L130 184 Z" fill="#1E2235" class="ink" />
+
+    <!-- Torso -->
+    <path d="M88 144 C84 164, 86 182, 92 186 L148 186 C154 182, 156 164, 152 144 Z" fill="#23263A" class="ink" />
+    <rect x="88" y="172" width="64" height="10" rx="4" fill="var(--stix-primary, #E11D48)" class="ink-thin" />
+    <rect x="114" y="171" width="12" height="12" rx="3" fill="var(--stix-accent, #FACC15)" class="ink-thin" />
+
+    <!-- Scarf collar -->
+    <path d="M94 138 Q120 152 146 138 L142 148 Q120 160 98 148 Z" fill="var(--stix-primary, #E11D48)" class="ink" />
+
+    <!-- Head -->
+    <ellipse cx="79" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+    <ellipse cx="161" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+    <path d="M80 96 C80 66, 160 66, 160 96 C160 124, 142 142, 120 142 C98 142, 80 124, 80 96 Z" fill="#FFE0C8" class="ink" />
+
+    <!-- Intense glowing eyes -->
+    <path d="M94 100 L112 104 L110 112 L94 110 Z" fill="#FFFFFF" class="ink-thin" />
+    <circle cx="104" cy="107" r="4" fill="var(--stix-secondary, #38BDF8)" />
+    <circle cx="104" cy="107" r="2" fill="#161824" />
+    <path d="M91 93 L114 100" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.8" stroke-linecap="round" />
+
+    <path d="M146 100 L128 104 L130 112 L146 110 Z" fill="#FFFFFF" class="ink-thin" />
+    <circle cx="136" cy="107" r="4" fill="var(--stix-secondary, #38BDF8)" />
+    <circle cx="136" cy="107" r="2" fill="#161824" />
+    <path d="M149 93 L126 100" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.8" stroke-linecap="round" />
+
+    <!-- Clenched power grit -->
+    <rect x="110" y="123" width="20" height="7" rx="3" fill="#FFFFFF" class="ink-thin" />
+
+    <!-- Hair + headband -->
+    <path d="M74 96 L66 76 L82 78 L76 54 L98 64 L106 36 L122 56 L138 32 L144 58 L166 48 L158 74 L176 76 L164 96 C156 84, 148 80, 140 92 C132 78, 122 78, 114 92 C106 78, 96 78, 88 92 Z" fill="#1E2235" class="ink" />
+    <path d="M82 79 Q120 72 158 79" fill="none" stroke="var(--stix-primary, #E11D48)" stroke-width="5.5" stroke-linecap="round" />
+
+    <!-- Upright centered blade held with both hands -->
+    <path d="M115 154 L125 154 L123 76 L120 56 L117 76 Z" fill="var(--stix-secondary, #38BDF8)" class="ink" />
+    <line x1="108" y1="154" x2="132" y2="154" stroke="var(--stix-accent, #FACC15)" stroke-width="5" stroke-linecap="round" />
+    <circle cx="114" cy="164" r="8" fill="#FFE0C8" class="ink" />
+    <circle cx="126" cy="164" r="8" fill="#FFE0C8" class="ink" />
+  </g>
+</svg>
+

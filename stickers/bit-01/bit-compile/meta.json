@@ -1,0 +1,31 @@
+{
+  "id": "bit-compile",
+  "name": "BIT-01 Compile",
+  "componentName": "BitCompile",
+  "description": "Cyber-bot typing at a hovering terminal window with pulsing code lines for AI prompts, builds, and coding indicators.",
+  "pack": "bit-01",
+  "mascot": "BIT-01",
+  "world": "fantasy-scifi",
+  "tags": ["loading", "typing", "ai", "coding", "build"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 1400,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Dev Terminal",
+      "tokens": { "primary": "#38BDF8", "secondary": "#6366F1", "accent": "#FACC15", "ink": "#161824", "fx": "#22D3EE" }
+    },
+    {
+      "id": "amber-crt",
+      "name": "Amber CRT",
+      "tokens": { "primary": "#F59E0B", "secondary": "#475569", "accent": "#FDE047", "ink": "#18181B", "fx": "#FBBF24" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

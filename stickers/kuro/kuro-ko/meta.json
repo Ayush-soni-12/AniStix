@@ -1,0 +1,31 @@
+{
+  "id": "kuro-ko",
+  "name": "Kuro KO",
+  "componentName": "KuroKo",
+  "description": "Dizzy bandaged anime swordsman with spinning @_@ spiral eyes and orbiting KO stars for crash, 500, and defeat states.",
+  "pack": "kuro",
+  "mascot": "Kuro",
+  "world": "gaming",
+  "tags": ["error", "500", "ko", "bug"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 1800,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "KO Dizzy",
+      "tokens": { "primary": "#E11D48", "secondary": "#38BDF8", "accent": "#FACC15", "ink": "#161824", "fx": "#FACC15" }
+    },
+    {
+      "id": "purple-daze",
+      "name": "Stun Violet",
+      "tokens": { "primary": "#A855F7", "secondary": "#38BDF8", "accent": "#FDE047", "ink": "#1E1B4B", "fx": "#C084FC" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

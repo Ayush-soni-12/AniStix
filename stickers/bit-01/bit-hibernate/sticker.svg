@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .standby-bob { transform-box: fill-box; transform-origin: 50% 90%; }
+    .head-nod { transform-box: fill-box; transform-origin: 50% 90%; }
+    .z-1 { transform-box: fill-box; transform-origin: center; }
+    .z-2 { transform-box: fill-box; transform-origin: center; }
+    .z-3 { transform-box: fill-box; transform-origin: center; }
+    .power-dot { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .standby-bob {
+      animation: restBreathe calc(2600ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .head-nod {
+      animation: restNod calc(2600ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .z-1 {
+      animation: zzzRise calc(2600ms / var(--stix-speed, 1)) ease-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .z-2 {
+      animation: zzzRise calc(2600ms / var(--stix-speed, 1)) ease-out calc(-850ms / var(--stix-speed, 1)) var(--stix-iterations, infinite);
+    }
+    .anistix-play .z-3 {
+      animation: zzzRise calc(2600ms / var(--stix-speed, 1)) ease-out calc(-1700ms / var(--stix-speed, 1)) var(--stix-iterations, infinite);
+    }
+    .anistix-play .power-dot {
+      animation: standbyPulse calc(2600ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes restBreathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.03); }
+    }
+    @keyframes restNod {
+      0%, 100% { transform: rotate(-1deg) translateY(0px); }
+      55% { transform: rotate(4deg) translateY(4px); }
+    }
+    @keyframes zzzRise {
+      0% { transform: translate(0px, 6px) scale(0.75); opacity: 0; }
+      25% { opacity: 0.95; }
+      85% { transform: translate(10px, -24px) scale(1.1); opacity: 0.2; }
+      100% { transform: translate(12px, -28px) scale(0.8); opacity: 0; }
+    }
+    @keyframes standbyPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <ellipse cx="116" cy="208" rx="48" ry="8" fill="#161824" opacity="0.14" />
+
+  <!-- Floating vector Zzz -->
+  <g class="z-1">
+    <path d="M162 64 L174 64 L162 76 L174 76" fill="none" stroke="var(--stix-fx, #A855F7)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g class="z-2">
+    <path d="M176 46 L191 46 L176 61 L191 61" fill="none" stroke="var(--stix-primary, #38BDF8)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g class="z-3">
+    <path d="M188 26 L206 26 L188 44 L206 44" fill="none" stroke="var(--stix-fx, #A855F7)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <g class="standby-bob">
+    <!-- Resting base -->
+    <path d="M98 186 L134 186 L130 198 L102 198 Z" fill="#334155" class="ink" />
+
+    <!-- Tucked arms -->
+    <path d="M74 146 C60 152, 60 170, 74 174 L82 170 Z" fill="var(--stix-secondary, #6366F1)" class="ink" />
+    <path d="M158 146 C172 152, 172 170, 158 174 L150 170 Z" fill="var(--stix-secondary, #6366F1)" class="ink" />
+
+    <!-- Body -->
+    <rect x="78" y="138" width="76" height="50" rx="22" fill="#E2E8F0" class="ink" />
+    <rect x="92" y="148" width="48" height="28" rx="12" fill="var(--stix-primary, #38BDF8)" class="ink-thin" />
+    <circle cx="116" cy="162" r="6" fill="var(--stix-accent, #FACC15)" class="ink-thin power-dot" />
+
+    <!-- Head slumped slightly in sleep -->
+    <g class="head-nod">
+      <line x1="116" y1="64" x2="116" y2="48" class="ink" />
+      <circle cx="116" cy="43" r="6.5" fill="var(--stix-fx, #A855F7)" class="ink power-dot" />
+
+      <rect x="60" y="90" width="12" height="24" rx="6" fill="var(--stix-secondary, #6366F1)" class="ink" />
+      <rect x="160" y="90" width="12" height="24" rx="6" fill="var(--stix-secondary, #6366F1)" class="ink" />
+      <rect x="70" y="64" width="92" height="72" rx="30" fill="var(--stix-primary, #38BDF8)" class="ink" />
+      <rect x="80" y="78" width="72" height="44" rx="18" fill="#1E293B" class="ink" />
+
+      <!-- Sleepy curved closed visor eyes -->
+      <path d="M92 98 Q100 105 108 98" fill="none" stroke="var(--stix-fx, #A855F7)" stroke-width="3.8" stroke-linecap="round" />
+      <path d="M124 98 Q132 105 140 98" fill="none" stroke="var(--stix-fx, #A855F7)" stroke-width="3.8" stroke-linecap="round" />
+      <circle cx="116" cy="110" r="2.8" fill="var(--stix-accent, #FACC15)" />
+    </g>
+  </g>
+</svg>
+
