@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .head-tilt { transform-box: fill-box; transform-origin: 50% 82%; }
+    .q-mark { transform-box: fill-box; transform-origin: center; }
+    .scratch-arm { transform-box: fill-box; transform-origin: 80% 80%; }
+
+    .anistix-play .head-tilt {
+      animation: tiltPuzzle calc(2000ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .q-mark {
+      animation: qFloat calc(2000ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .scratch-arm {
+      animation: scratchHead calc(1000ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes tiltPuzzle {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(9deg); }
+    }
+    @keyframes qFloat {
+      0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-9px) rotate(8deg) scale(1.1); }
+    }
+    @keyframes scratchHead {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-8deg); }
+    }
+  </style>
+
+  <ellipse cx="116" cy="212" rx="44" ry="8" fill="#161824" opacity="0.12" />
+
+  <!-- Floating anime question mark -->
+  <g class="q-mark">
+    <path d="M174 44 C174 31, 194 30, 195 42 C196 51, 184 53, 184 61" fill="none" stroke="var(--stix-fx, #FFD60A)" stroke-width="10" stroke-linecap="round" />
+    <path d="M174 44 C174 31, 194 30, 195 42 C196 51, 184 53, 184 61" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.6" stroke-linecap="round" />
+    <circle cx="184" cy="73" r="4.5" fill="var(--stix-fx, #FFD60A)" stroke="var(--stix-ink, #161824)" stroke-width="2.5" />
+  </g>
+
+  <!-- Legs -->
+  <path d="M98 184 L96 204 C96 208, 108 208, 108 204 L108 184 Z" fill="#23263A" class="ink" />
+  <path d="M124 184 L124 204 C124 208, 136 208, 136 204 L134 184 Z" fill="#23263A" class="ink" />
+
+  <!-- Torso -->
+  <path d="M84 148 C80 168, 82 184, 88 188 L144 188 C150 184, 152 168, 148 148 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+  <path d="M116 150 L116 186" class="ink-thin" />
+  <path d="M94 146 Q116 159 138 146 L133 139 Q116 147 99 139 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+
+  <!-- Right arm relaxed -->
+  <path d="M148 150 C160 158, 162 174, 154 180 C148 184, 142 178, 144 170" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+  <circle cx="152" cy="179" r="7.5" fill="#FFE0C8" class="ink-thin" />
+
+  <!-- Head tilted -->
+  <g class="head-tilt">
+    <path d="M68 88 C62 115, 65 138, 77 146 C86 138, 88 122, 86 106 Z" fill="#262944" class="ink" />
+    <path d="M164 88 C170 115, 167 138, 155 146 C146 138, 144 122, 146 106 Z" fill="#262944" class="ink" />
+    <path d="M74 96 C74 66, 158 66, 158 96 C158 126, 139 144, 116 144 C93 144, 74 126, 74 96 Z" fill="#FFE0C8" class="ink" />
+
+    <!-- Asymmetric confused anime eyes (one big, one squinted) -->
+    <ellipse cx="97" cy="107" rx="8.5" ry="10.5" fill="#FFFFFF" />
+    <circle cx="98" cy="105" r="4.5" fill="#1F2442" />
+    <circle cx="96" cy="103" r="1.8" fill="#FFFFFF" />
+    <path d="M87 95 Q97 89 107 96" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.6" stroke-linecap="round" />
+
+    <ellipse cx="135" cy="109" rx="7.5" ry="7.5" fill="#FFFFFF" />
+    <circle cx="135" cy="109" r="3.8" fill="#1F2442" />
+    <circle cx="133" cy="107" r="1.5" fill="#FFFFFF" />
+    <path d="M126 100 L144 103" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.6" stroke-linecap="round" />
+
+    <!-- Wavy confused cat-mouth -->
+    <path d="M108 127 Q112 123 116 127 Q120 131 124 126" fill="none" class="ink-thin" />
+
+    <!-- Bangs & drooped question-shaped ahoge -->
+    <path d="M68 95 C68 56, 94 42, 116 42 C138 42, 164 56, 164 95 C158 84, 151 79, 146 92 C140 77, 130 74, 123 91 C116 74, 104 75, 97 92 C90 77, 80 80, 74 93 Z" fill="#2B2F4C" class="ink" />
+    <rect x="137" y="70" width="16" height="6" rx="3" transform="rotate(18 145 73)" fill="var(--stix-accent, #FFD60A)" class="ink-thin" />
+    <path d="M114 44 C112 24, 136 22, 134 35 C133 41, 125 38, 122 44 Z" fill="#2B2F4C" class="ink" />
+  </g>
+
+  <!-- Left arm scratching cheek/head -->
+  <g class="scratch-arm">
+    <path d="M84 152 C68 142, 62 128, 66 116 C69 109, 79 112, 78 122 C76 132, 82 142, 92 152 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <circle cx="71" cy="112" r="8.5" fill="#FFE0C8" class="ink" />
+  </g>
+</svg>
+

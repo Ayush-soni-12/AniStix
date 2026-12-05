@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .body-bob { transform-box: fill-box; transform-origin: 50% 85%; }
+    .head-focus { transform-box: fill-box; transform-origin: 50% 82%; }
+    .ahoge { transform-box: fill-box; transform-origin: 35% 95%; }
+    .eyes { transform-box: fill-box; transform-origin: 50% 55%; }
+    .hand-l { transform-box: fill-box; transform-origin: 50% 60%; }
+    .hand-r { transform-box: fill-box; transform-origin: 50% 60%; }
+    .holo-glow { transform-box: fill-box; transform-origin: center; }
+    .dot-1 { transform-box: fill-box; transform-origin: center; }
+    .dot-2 { transform-box: fill-box; transform-origin: center; }
+    .dot-3 { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .body-bob {
+      animation: typeBob calc(1400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .head-focus {
+      animation: headNod calc(1400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .ahoge {
+      animation: ahogeTwitch calc(700ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .eyes {
+      animation: blink calc(3400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .hand-l {
+      animation: tapLeft calc(350ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .hand-r {
+      animation: tapRight calc(350ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .holo-glow {
+      animation: screenPulse calc(1400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .dot-1 {
+      animation: dotBounce calc(1050ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .dot-2 {
+      animation: dotBounce calc(1050ms / var(--stix-speed, 1)) ease-in-out calc(160ms / var(--stix-speed, 1)) var(--stix-iterations, infinite);
+    }
+    .anistix-play .dot-3 {
+      animation: dotBounce calc(1050ms / var(--stix-speed, 1)) ease-in-out calc(320ms / var(--stix-speed, 1)) var(--stix-iterations, infinite);
+    }
+
+    @keyframes typeBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes headNod {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @keyframes ahogeTwitch {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes blink {
+      0%, 46%, 52%, 100% { transform: scaleY(1); }
+      49% { transform: scaleY(0.08); }
+    }
+    @keyframes tapLeft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes tapRight {
+      0%, 100% { transform: translateY(-5px); }
+      50% { transform: translateY(0px); }
+    }
+    @keyframes screenPulse {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.48; transform: scale(1.04); }
+    }
+    @keyframes dotBounce {
+      0%, 60%, 100% { transform: translateY(0px) scale(1); }
+      30% { transform: translateY(-5px) scale(1.18); }
+    }
+  </style>
+
+  <!-- Ground shadow -->
+  <ellipse cx="120" cy="214" rx="56" ry="9" fill="#161824" opacity="0.12" />
+
+  <!-- Floating AI / Chat bubble with bouncing dots -->
+  <g>
+    <path d="M162 55 L154 66 L172 56 Z" fill="#FFFFFF" class="ink" />
+    <rect x="150" y="24" width="60" height="32" rx="14" fill="#FFFFFF" class="ink" />
+    <path d="M163 53 L156 63 L171 54 Z" fill="#FFFFFF" />
+    <circle cx="166" cy="40" r="4" fill="var(--stix-fx, #00C2FF)" class="dot-1" />
+    <circle cx="180" cy="40" r="4" fill="var(--stix-primary, #FF3D6E)" class="dot-2" />
+    <circle cx="194" cy="40" r="4" fill="var(--stix-accent, #FFD60A)" class="dot-3" />
+  </g>
+
+  <g class="body-bob">
+    <!-- Legs tucked behind laptop -->
+    <path d="M100 184 L98 205 C98 209, 110 209, 110 205 L110 184 Z" fill="#23263A" class="ink" />
+    <path d="M130 184 L130 205 C130 209, 142 209, 142 205 L140 184 Z" fill="#23263A" class="ink" />
+
+    <!-- Hoodie torso -->
+    <path d="M88 144 C84 164, 86 180, 92 184 L148 184 C154 180, 156 164, 152 144 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <path d="M90 152 C88 168, 90 178, 95 182 L108 182 C101 173, 98 162, 99 149 Z" fill="#000000" opacity="0.14" />
+    <path d="M120 146 L120 182" class="ink-thin" />
+    <path d="M98 142 Q120 155 142 142 L137 135 Q120 143 103 135 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+
+    <!-- Head group -->
+    <g class="head-focus">
+      <!-- Back hair -->
+      <path d="M72 86 C66 113, 69 136, 81 144 C90 136, 92 120, 90 104 Z" fill="#262944" class="ink" />
+      <path d="M168 86 C174 113, 171 136, 159 144 C150 136, 148 120, 150 104 Z" fill="#262944" class="ink" />
+
+      <!-- Ears -->
+      <ellipse cx="77" cy="106" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+      <ellipse cx="163" cy="106" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+
+      <!-- Face contour -->
+      <path d="M78 94 C78 64, 162 64, 162 94 C162 124, 143 142, 120 142 C97 142, 78 124, 78 94 Z" fill="#FFE0C8" class="ink" />
+
+      <!-- Cheek blush -->
+      <ellipse cx="93" cy="117" rx="7" ry="4" fill="#FF7AA2" opacity="0.52" />
+      <ellipse cx="147" cy="117" rx="7" ry="4" fill="#FF7AA2" opacity="0.52" />
+
+      <!-- Focused anime eyes looking slightly down at keyboard -->
+      <g class="eyes">
+        <ellipse cx="101" cy="105" rx="8" ry="9" fill="#FFFFFF" />
+        <ellipse cx="102" cy="107" rx="5.5" ry="6.5" fill="var(--stix-secondary, #00C2FF)" />
+        <circle cx="102" cy="107" r="3" fill="#161824" />
+        <circle cx="99" cy="103" r="2.2" fill="#FFFFFF" />
+        <path d="M91 96 Q101 91 110 97" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.6" stroke-linecap="round" />
+
+        <ellipse cx="139" cy="105" rx="8" ry="9" fill="#FFFFFF" />
+        <ellipse cx="138" cy="107" rx="5.5" ry="6.5" fill="var(--stix-secondary, #00C2FF)" />
+        <circle cx="138" cy="107" r="3" fill="#161824" />
+        <circle cx="135" cy="103" r="2.2" fill="#FFFFFF" />
+        <path d="M149 96 Q139 91 130 97" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.6" stroke-linecap="round" />
+      </g>
+
+      <!-- Focused cat mouth -->
+      <path d="M114 125 Q117 128 120 125 Q123 128 126 125" fill="none" class="ink-thin" />
+
+      <!-- Front bangs + hairclip + ahoge -->
+      <path d="M72 93 C72 54, 98 40, 120 40 C142 40, 168 54, 168 93 C162 82, 155 77, 150 90 C144 75, 134 72, 127 89 C120 72, 108 73, 101 90 C94 75, 84 78, 78 91 Z" fill="#2B2F4C" class="ink" />
+      <rect x="141" y="68" width="16" height="6" rx="3" transform="rotate(18 149 71)" fill="var(--stix-accent, #FFD60A)" class="ink-thin" />
+      <g class="ahoge">
+        <path d="M118 42 C116 25, 132 18, 138 28 C129 29, 124 35, 123 42 Z" fill="#2B2F4C" class="ink" />
+      </g>
+    </g>
+
+    <!-- Sleeves reaching onto desk keyboard -->
+    <path d="M88 148 C72 156, 68 172, 84 180 L96 174 C88 168, 88 158, 95 152 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <path d="M152 148 C168 156, 172 172, 156 180 L144 174 C152 168, 152 158, 145 152 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+
+    <!-- Holographic keyboard & glowing screen base -->
+    <g>
+      <polygon points="68,186 172,186 186,204 54,204" fill="#23263A" class="ink" />
+      <polygon points="74,189 166,189 175,199 65,199" fill="var(--stix-fx, #00C2FF)" class="holo-glow" />
+      <path d="M82 194 L158 194" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 5" opacity="0.85" />
+    </g>
+
+    <!-- Tapping hands -->
+    <g class="hand-l">
+      <circle cx="94" cy="182" r="8" fill="#FFE0C8" class="ink" />
+    </g>
+    <g class="hand-r">
+      <circle cx="146" cy="182" r="8" fill="#FFE0C8" class="ink" />
+    </g>
+  </g>
+</svg>
+

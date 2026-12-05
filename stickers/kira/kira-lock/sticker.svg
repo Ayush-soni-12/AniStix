@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .guard-shake { transform-box: fill-box; transform-origin: 50% 85%; }
+    .padlock { transform-box: fill-box; transform-origin: 50% 70%; }
+    .cross-arms { transform-box: fill-box; transform-origin: 50% 55%; }
+    .alert-spark { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .guard-shake {
+      animation: firmShake calc(1400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .padlock {
+      animation: lockJiggle calc(1400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .cross-arms {
+      animation: armsCross calc(1400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .alert-spark {
+      animation: sparkPop calc(1400ms / var(--stix-speed, 1)) ease-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes firmShake {
+      0%, 100% { transform: translateX(0px); }
+      18% { transform: translateX(-3.5px); }
+      34% { transform: translateX(3.5px); }
+      50% { transform: translateX(-2px); }
+      66% { transform: translateX(0px); }
+    }
+    @keyframes lockJiggle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      20% { transform: translateY(-4px) rotate(-10deg); }
+      38% { transform: translateY(-4px) rotate(10deg); }
+      55% { transform: translateY(0px) rotate(0deg); }
+    }
+    @keyframes armsCross {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.06); }
+      60% { transform: scale(1); }
+    }
+    @keyframes sparkPop {
+      0%, 100% { transform: scale(0.9); opacity: 0.75; }
+      30% { transform: scale(1.2); opacity: 1; }
+    }
+  </style>
+
+  <!-- Ground shadow -->
+  <ellipse cx="118" cy="214" rx="46" ry="8" fill="#161824" opacity="0.12" />
+
+  <!-- Floating golden padlock badge -->
+  <g class="padlock">
+    <path d="M168 42 C168 30, 186 30, 186 42 L186 50 L168 50 Z" fill="none" class="ink" />
+    <rect x="162" y="48" width="30" height="24" rx="6" fill="var(--stix-fx, #FFD60A)" class="ink" />
+    <circle cx="177" cy="58" r="3" fill="var(--stix-ink, #161824)" />
+    <path d="M177 60 L177 66" class="ink-thin" />
+  </g>
+
+  <!-- Alert spark -->
+  <g class="alert-spark">
+    <path d="M44 64 L52 72 M42 84 L54 84" stroke="var(--stix-primary, #FF3D6E)" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+
+  <g class="guard-shake">
+    <!-- Boots & legs -->
+    <path d="M98 185 L96 205 C96 209, 108 209, 108 205 L108 185 Z" fill="#23263A" class="ink" />
+    <path d="M126 185 L126 205 C126 209, 138 209, 138 205 L136 185 Z" fill="#23263A" class="ink" />
+    <path d="M94 202 L109 202 L109 208 C109 211, 93 211, 94 202 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+    <path d="M125 202 L140 202 C141 211, 125 211, 125 208 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+
+    <!-- Hoodie torso -->
+    <path d="M86 148 C82 168, 84 184, 90 188 L146 188 C152 184, 154 168, 150 148 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <path d="M96 146 Q118 159 140 146 L135 139 Q118 147 101 139 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+
+    <!-- Head group -->
+    <g>
+      <path d="M70 88 C64 115, 67 138, 79 146 C88 138, 90 122, 88 106 Z" fill="#262944" class="ink" />
+      <path d="M166 88 C172 115, 169 138, 157 146 C148 138, 146 122, 148 106 Z" fill="#262944" class="ink" />
+      <ellipse cx="75" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+      <ellipse cx="161" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+      <path d="M76 96 C76 66, 160 66, 160 96 C160 126, 141 144, 118 144 C95 144, 76 126, 76 96 Z" fill="#FFE0C8" class="ink" />
+
+      <ellipse cx="91" cy="119" rx="7" ry="4" fill="#FF7AA2" opacity="0.48" />
+      <ellipse cx="145" cy="119" rx="7" ry="4" fill="#FF7AA2" opacity="0.48" />
+
+      <!-- Determined anime glare eyes -->
+      <ellipse cx="99" cy="106" rx="8" ry="8.5" fill="#FFFFFF" />
+      <ellipse cx="100" cy="107" rx="5.5" ry="6" fill="var(--stix-secondary, #00C2FF)" />
+      <circle cx="100" cy="107" r="2.8" fill="#161824" />
+      <circle cx="97" cy="103" r="2" fill="#FFFFFF" />
+      <path d="M89 93 L109 99" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.8" stroke-linecap="round" />
+
+      <ellipse cx="137" cy="106" rx="8" ry="8.5" fill="#FFFFFF" />
+      <ellipse cx="136" cy="107" rx="5.5" ry="6" fill="var(--stix-secondary, #00C2FF)" />
+      <circle cx="136" cy="107" r="2.8" fill="#161824" />
+      <circle cx="133" cy="103" r="2" fill="#FFFFFF" />
+      <path d="M147 93 L127 99" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.8" stroke-linecap="round" />
+
+      <!-- Firm "nope" wavy frown -->
+      <path d="M108 128 Q113 123 118 127 Q123 131 128 126" fill="none" class="ink-thin" />
+
+      <!-- Bangs + hairclip + upright ahoge -->
+      <path d="M70 95 C70 56, 96 42, 118 42 C140 42, 166 56, 166 95 C160 84, 153 79, 148 92 C142 77, 132 74, 125 91 C118 74, 106 75, 99 92 C92 77, 82 80, 76 93 Z" fill="#2B2F4C" class="ink" />
+      <rect x="139" y="70" width="16" height="6" rx="3" transform="rotate(18 147 73)" fill="var(--stix-accent, #FFD60A)" class="ink-thin" />
+      <path d="M116 42 L113 24 L123 33 L130 22 L122 42 Z" fill="#2B2F4C" class="ink" />
+    </g>
+
+    <!-- Crossed "X" deny arms in front of chest -->
+    <g class="cross-arms">
+      <!-- Back forearm (crisp outer ink + primary sleeve fill) -->
+      <path d="M88 152 L144 176" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="20" stroke-linecap="round" />
+      <path d="M88 152 L144 176" fill="none" stroke="var(--stix-primary, #FF3D6E)" stroke-width="12" stroke-linecap="round" />
+      <!-- Front forearm overlapping cleanly in an X -->
+      <path d="M148 152 L92 176" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="20" stroke-linecap="round" />
+      <path d="M148 152 L92 176" fill="none" stroke="var(--stix-primary, #FF3D6E)" stroke-width="12" stroke-linecap="round" />
+      <!-- Cyan sleeve cuffs & hands at tips of X -->
+      <circle cx="91" cy="176" r="7.5" fill="#FFE0C8" class="ink-thin" />
+      <circle cx="145" cy="176" r="7.5" fill="#FFE0C8" class="ink-thin" />
+    </g>
+  </g>
+</svg>

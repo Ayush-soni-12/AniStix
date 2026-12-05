@@ -1,0 +1,31 @@
+{
+  "id": "kira-search",
+  "name": "Kira Search",
+  "componentName": "KiraSearch",
+  "description": "Curious Kira sweeping an anime magnifying glass side to side for empty search results and filtering.",
+  "pack": "kira",
+  "mascot": "Kira",
+  "world": "anime",
+  "tags": ["search", "empty-state", "filter", "explore", "404"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 2200,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Finder Blue",
+      "tokens": { "primary": "#FF3D6E", "secondary": "#00C2FF", "accent": "#FFD60A", "ink": "#161824", "fx": "#00C2FF" }
+    },
+    {
+      "id": "sunset",
+      "name": "Amber Lens",
+      "tokens": { "primary": "#F97316", "secondary": "#38BDF8", "accent": "#FACC15", "ink": "#1C1917", "fx": "#FACC15" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

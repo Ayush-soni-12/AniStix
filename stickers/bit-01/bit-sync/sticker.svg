@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bot-hover { transform-box: fill-box; transform-origin: center; }
+    .ring-spin { transform-box: fill-box; transform-origin: center; }
+    .beacon { transform-box: fill-box; transform-origin: center; }
+    .thruster { transform-box: fill-box; transform-origin: 50% 0%; }
+    .eyes { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .bot-hover {
+      animation: hoverFloat calc(1600ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .ring-spin {
+      animation: orbitSpin calc(2200ms / var(--stix-speed, 1)) linear var(--stix-iterations, infinite);
+    }
+    .anistix-play .beacon {
+      animation: orbBlink calc(800ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .thruster {
+      animation: jetFlicker calc(420ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .eyes {
+      animation: visorBlink calc(3200ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes hoverFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes orbBlink {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.7; }
+    }
+    @keyframes jetFlicker {
+      0%, 100% { transform: scaleY(1); opacity: 0.9; }
+      50% { transform: scaleY(1.28); opacity: 0.55; }
+    }
+    @keyframes visorBlink {
+      0%, 46%, 52%, 100% { transform: scaleY(1); }
+      49% { transform: scaleY(0.12); }
+    }
+  </style>
+
+  <!-- Ground shadow -->
+  <ellipse cx="120" cy="212" rx="44" ry="8" fill="#161824" opacity="0.14" />
+
+  <!-- Orbiting sync ring behind bot -->
+  <g class="ring-spin">
+    <path d="M52 124 A68 68 0 0 1 180 92" fill="none" stroke="var(--stix-fx, #22D3EE)" stroke-width="5" stroke-linecap="round" />
+    <polygon points="184,99 172,91 185,84" fill="var(--stix-fx, #22D3EE)" stroke="var(--stix-ink, #161824)" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M188 124 A68 68 0 0 1 60 156" fill="none" stroke="var(--stix-accent, #FACC15)" stroke-width="5" stroke-linecap="round" />
+    <polygon points="56,149 68,157 55,164" fill="var(--stix-accent, #FACC15)" stroke="var(--stix-ink, #161824)" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+
+  <g class="bot-hover">
+    <!-- Thruster flame -->
+    <g class="thruster">
+      <path d="M106 184 L120 206 L134 184 Z" fill="var(--stix-fx, #22D3EE)" class="ink-thin" />
+      <path d="M113 184 L120 198 L127 184 Z" fill="var(--stix-accent, #FACC15)" />
+    </g>
+
+    <!-- Thruster nozzle -->
+    <path d="M102 176 L138 176 L132 186 L108 186 Z" fill="#334155" class="ink" />
+
+    <!-- Side floating arms -->
+    <path d="M72 134 C58 138, 56 156, 68 160 C74 162, 78 154, 76 146 Z" fill="var(--stix-secondary, #6366F1)" class="ink" />
+    <path d="M168 134 C182 138, 184 156, 172 160 C166 162, 162 154, 164 146 Z" fill="var(--stix-secondary, #6366F1)" class="ink" />
+
+    <!-- Rounded mecha body -->
+    <rect x="82" y="128" width="76" height="50" rx="22" fill="#E2E8F0" class="ink" />
+    <rect x="96" y="138" width="48" height="28" rx="12" fill="var(--stix-primary, #38BDF8)" class="ink-thin" />
+    <circle cx="120" cy="152" r="7" fill="var(--stix-accent, #FACC15)" class="ink-thin" />
+
+    <!-- Antenna -->
+    <line x1="120" y1="54" x2="120" y2="36" class="ink" />
+    <circle cx="120" cy="31" r="7.5" fill="var(--stix-accent, #FACC15)" class="ink beacon" />
+
+    <!-- Head & ears -->
+    <rect x="64" y="80" width="12" height="26" rx="6" fill="var(--stix-secondary, #6366F1)" class="ink" />
+    <rect x="164" y="80" width="12" height="26" rx="6" fill="var(--stix-secondary, #6366F1)" class="ink" />
+    <rect x="74" y="54" width="92" height="72" rx="30" fill="var(--stix-primary, #38BDF8)" class="ink" />
+    <!-- Gloss highlight -->
+    <path d="M90 62 Q120 58 148 64" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.6" />
+
+    <!-- Dark visor screen -->
+    <rect x="84" y="68" width="72" height="44" rx="18" fill="#1E293B" class="ink" />
+
+    <!-- Happy digital visor eyes -->
+    <g class="eyes">
+      <ellipse cx="104" cy="89" rx="7" ry="9" fill="var(--stix-fx, #22D3EE)" />
+      <circle cx="102" cy="85" r="2.4" fill="#FFFFFF" />
+      <ellipse cx="136" cy="89" rx="7" ry="9" fill="var(--stix-fx, #22D3EE)" />
+      <circle cx="134" cy="85" r="2.4" fill="#FFFFFF" />
+    </g>
+    <!-- Cute visor smile -->
+    <path d="M113 100 Q120 105 127 100" fill="none" stroke="var(--stix-fx, #22D3EE)" stroke-width="2.8" stroke-linecap="round" />
+  </g>
+</svg>
+

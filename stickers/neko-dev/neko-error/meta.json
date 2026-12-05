@@ -1,0 +1,31 @@
+{
+  "id": "neko-error",
+  "name": "NekoDev Error",
+  "componentName": "NekoError",
+  "description": "Panicked >_< cat hacker shivering behind a laptop flashing a red X screen for failed builds, bugs, and error states.",
+  "pack": "neko-dev",
+  "mascot": "NekoDev",
+  "world": "anime",
+  "tags": ["error", "bug", "404", "failed"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 950,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Build Failed",
+      "tokens": { "primary": "#FF6B9A", "secondary": "#38BDF8", "accent": "#FACC15", "ink": "#161824", "fx": "#EF4444" }
+    },
+    {
+      "id": "crimson",
+      "name": "Critical Alert",
+      "tokens": { "primary": "#FB7185", "secondary": "#E11D48", "accent": "#FDE047", "ink": "#18181B", "fx": "#F43F5E" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

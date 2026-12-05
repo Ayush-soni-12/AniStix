@@ -1,0 +1,31 @@
+{
+  "id": "kira-sleep",
+  "name": "Kira Sleep",
+  "componentName": "KiraSleep",
+  "description": "Cozy sleepy Kira nodding off gently with floating anime Zzz bubbles for idle, offline, or maintenance screens.",
+  "pack": "kira",
+  "mascot": "Kira",
+  "world": "anime",
+  "tags": ["idle", "sleep", "offline", "afk", "maintenance"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 2600,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Midnight Cozy",
+      "tokens": { "primary": "#FF3D6E", "secondary": "#00C2FF", "accent": "#FFD60A", "ink": "#161824", "fx": "#A855F7" }
+    },
+    {
+      "id": "cloud",
+      "name": "Soft Lavender",
+      "tokens": { "primary": "#818CF8", "secondary": "#C4B5FD", "accent": "#FDE047", "ink": "#1E1B4B", "fx": "#C084FC" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .leap { transform-box: fill-box; transform-origin: 50% 85%; }
+    .shadow { transform-box: fill-box; transform-origin: center; }
+    .star-l, .star-r, .burst { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .leap {
+      animation: jumpJoy calc(1200ms / var(--stix-speed, 1)) cubic-bezier(0.34, 1.56, 0.64, 1) var(--stix-iterations, infinite);
+    }
+    .anistix-play .shadow {
+      animation: shadowShrink calc(1200ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .star-l {
+      animation: popStar calc(1200ms / var(--stix-speed, 1)) ease-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .star-r {
+      animation: popStar calc(1200ms / var(--stix-speed, 1)) ease-out calc(-600ms / var(--stix-speed, 1)) var(--stix-iterations, infinite);
+    }
+    .anistix-play .burst {
+      animation: burstSpin calc(2400ms / var(--stix-speed, 1)) linear var(--stix-iterations, infinite);
+    }
+
+    @keyframes jumpJoy {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      20% { transform: translateY(4px) scale(1.04, 0.94); }
+      52% { transform: translateY(-16px) scale(0.97, 1.03); }
+      82% { transform: translateY(2px) scale(1.02, 0.98); }
+    }
+    @keyframes shadowShrink {
+      0%, 100% { transform: scaleX(1); opacity: 0.14; }
+      52% { transform: scaleX(0.72); opacity: 0.08; }
+    }
+    @keyframes popStar {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.25) rotate(18deg); opacity: 0.65; }
+    }
+    @keyframes burstSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+
+  <!-- Subtle celebratory starburst ring -->
+  <g class="burst" opacity="0.35">
+    <line x1="120" y1="22" x2="120" y2="38" stroke="var(--stix-fx, #FFD60A)" stroke-width="4" stroke-linecap="round" />
+    <line x1="202" y1="74" x2="188" y2="82" stroke="var(--stix-secondary, #00C2FF)" stroke-width="4" stroke-linecap="round" />
+    <line x1="38" y1="74" x2="52" y2="82" stroke="var(--stix-secondary, #00C2FF)" stroke-width="4" stroke-linecap="round" />
+    <line x1="206" y1="148" x2="191" y2="142" stroke="var(--stix-fx, #FFD60A)" stroke-width="4" stroke-linecap="round" />
+    <line x1="34" y1="148" x2="49" y2="142" stroke="var(--stix-fx, #FFD60A)" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <path class="star-l" d="M46 48 L51 58 L62 60 L53 67 L56 78 L46 72 L36 78 L39 67 L30 60 L41 58 Z" fill="var(--stix-fx, #FFD60A)" stroke="var(--stix-ink, #161824)" stroke-width="2.5" stroke-linejoin="round" />
+  <path class="star-r" d="M194 46 L198 55 L208 57 L200 63 L202 73 L194 68 L186 73 L188 63 L180 57 L190 55 Z" fill="var(--stix-secondary, #00C2FF)" stroke="var(--stix-ink, #161824)" stroke-width="2.5" stroke-linejoin="round" />
+
+  <ellipse class="shadow" cx="120" cy="214" rx="46" ry="8" fill="#161824" opacity="0.14" />
+
+  <g class="leap">
+    <!-- Left & Right Victory Arms -->
+    <path d="M88 152 C70 138, 60 120, 56 100 C53 90, 65 88, 69 98 C74 114, 82 132, 96 146 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <circle cx="60" cy="91" r="9.5" fill="#FFE0C8" class="ink" />
+    <!-- Peace fingers -->
+    <path d="M55 83 L50 71 M62 82 L65 70" stroke="var(--stix-ink, #161824)" stroke-width="3.5" stroke-linecap="round" />
+
+    <path d="M152 152 C170 138, 180 120, 184 100 C187 90, 175 88, 171 98 C166 114, 158 132, 144 146 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <circle cx="180" cy="91" r="9.5" fill="#FFE0C8" class="ink" />
+    <path d="M178 82 L175 70 M185 83 L190 71" stroke="var(--stix-ink, #161824)" stroke-width="3.5" stroke-linecap="round" />
+
+    <!-- Happy bent legs -->
+    <path d="M98 182 L90 198 L104 202 L110 184 Z" fill="#23263A" class="ink" />
+    <path d="M142 182 L150 198 L136 202 L130 184 Z" fill="#23263A" class="ink" />
+
+    <!-- Torso -->
+    <path d="M88 144 C84 164, 86 180, 92 184 L148 184 C154 180, 156 164, 152 144 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <path d="M120 146 L120 182" class="ink-thin" />
+    <path d="M98 144 Q120 157 142 144 L137 137 Q120 145 103 137 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+
+    <!-- Head -->
+    <path d="M72 86 C66 114, 69 136, 81 144 C90 134, 92 120, 90 104 Z" fill="#262944" class="ink" />
+    <path d="M168 86 C174 114, 171 136, 159 144 C150 134, 148 120, 150 104 Z" fill="#262944" class="ink" />
+    <path d="M78 94 C78 64, 162 64, 162 94 C162 124, 143 142, 120 142 C97 142, 78 124, 78 94 Z" fill="#FFE0C8" class="ink" />
+
+    <!-- Blush -->
+    <ellipse cx="92" cy="117" rx="7.5" ry="4" fill="#FF7AA2" opacity="0.65" />
+    <ellipse cx="148" cy="117" rx="7.5" ry="4" fill="#FF7AA2" opacity="0.65" />
+
+    <!-- Happy ^_^ anime eyes -->
+    <path d="M89 109 Q100 96 110 109" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M130 109 Q140 96 151 109" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="4.2" stroke-linecap="round" />
+
+    <!-- Big happy D-mouth -->
+    <path d="M110 120 Q120 135 130 120 Z" fill="#FF5D8F" class="ink-thin" />
+    <path d="M114 126 Q120 122 126 126" fill="#FF9EBB" />
+
+    <!-- Hair + clip + ahoge -->
+    <path d="M72 93 C72 54, 98 40, 120 40 C142 40, 168 54, 168 93 C162 82, 155 77, 150 90 C144 75, 134 72, 127 89 C120 72, 108 73, 101 90 C94 75, 84 78, 78 91 Z" fill="#2B2F4C" class="ink" />
+    <rect x="141" y="68" width="16" height="6" rx="3" transform="rotate(18 149 71)" fill="var(--stix-accent, #FFD60A)" class="ink-thin" />
+    <path d="M118 42 C116 25, 131 18, 138 28 C129 29, 124 35, 123 42 Z" fill="#2B2F4C" class="ink" />
+  </g>
+</svg>
+

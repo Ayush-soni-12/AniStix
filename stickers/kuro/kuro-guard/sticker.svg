@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .guard-brace { transform-box: fill-box; transform-origin: 50% 85%; }
+    .shield { transform-box: fill-box; transform-origin: center; }
+    .impact { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .guard-brace {
+      animation: parryRecoil calc(1400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .shield {
+      animation: shieldPulse calc(1400ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .impact {
+      animation: deflectSpark calc(1400ms / var(--stix-speed, 1)) ease-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes parryRecoil {
+      0%, 100% { transform: translateX(0px); }
+      22% { transform: translateX(-4px); }
+      55% { transform: translateX(0px); }
+    }
+    @keyframes shieldPulse {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      25% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes deflectSpark {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      45% { transform: scale(0.7); opacity: 0.28; }
+      75% { transform: scale(1.22); opacity: 1; }
+    }
+  </style>
+
+  <ellipse cx="116" cy="214" rx="48" ry="8.5" fill="#161824" opacity="0.14" />
+
+  <g class="guard-brace">
+    <path d="M84 142 C62 140, 44 134, 34 148 C50 156, 68 158, 86 152 Z" fill="var(--stix-primary, #E11D48)" class="ink" />
+
+    <!-- Legs -->
+    <path d="M94 184 L88 205 L102 205 L108 184 Z" fill="#1E2235" class="ink" />
+    <path d="M138 184 L144 205 L130 205 L126 184 Z" fill="#1E2235" class="ink" />
+
+    <!-- Torso -->
+    <path d="M84 144 C80 164, 82 182, 88 186 L144 186 C150 182, 152 164, 148 144 Z" fill="#23263A" class="ink" />
+    <rect x="84" y="172" width="64" height="10" rx="4" fill="var(--stix-primary, #E11D48)" class="ink-thin" />
+    <path d="M90 138 Q116 152 142 138 L138 148 Q116 160 94 148 Z" fill="var(--stix-primary, #E11D48)" class="ink" />
+
+    <!-- Head -->
+    <ellipse cx="75" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+    <ellipse cx="157" cy="108" rx="6" ry="8" fill="#FFE0C8" class="ink-thin" />
+    <path d="M76 96 C76 66, 156 66, 156 96 C156 124, 138 142, 116 142 C94 142, 76 124, 76 96 Z" fill="#FFE0C8" class="ink" />
+
+    <!-- Focused eyes -->
+    <path d="M90 100 L108 104 L106 112 L90 110 Z" fill="#FFFFFF" class="ink-thin" />
+    <circle cx="101" cy="107" r="4" fill="var(--stix-secondary, #38BDF8)" />
+    <circle cx="101" cy="107" r="2" fill="#161824" />
+    <path d="M87 93 L110 100" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.8" stroke-linecap="round" />
+
+    <path d="M142 100 L124 104 L126 112 L142 110 Z" fill="#FFFFFF" class="ink-thin" />
+    <circle cx="133" cy="107" r="4" fill="var(--stix-secondary, #38BDF8)" />
+    <circle cx="133" cy="107" r="2" fill="#161824" />
+    <path d="M145 93 L122 100" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.8" stroke-linecap="round" />
+
+    <!-- Determined closed frown -->
+    <path d="M107 126 Q116 123 125 127" fill="none" class="ink-thin" />
+
+    <!-- Hair + headband -->
+    <path d="M70 96 L62 76 L78 78 L72 54 L94 64 L102 36 L118 56 L134 32 L140 58 L162 48 L154 74 L172 76 L160 96 C152 84, 144 80, 136 92 C128 78, 118 78, 110 92 C102 78, 92 78, 84 92 Z" fill="#1E2235" class="ink" />
+    <path d="M78 79 Q116 72 154 79" fill="none" stroke="var(--stix-primary, #E11D48)" stroke-width="5.5" stroke-linecap="round" />
+
+    <!-- Diagonal defensive katana across chest -->
+    <path d="M78 176 L158 122 L168 126 L86 184 Z" fill="var(--stix-secondary, #38BDF8)" class="ink" />
+    <line x1="92" y1="164" x2="104" y2="180" stroke="var(--stix-accent, #FACC15)" stroke-width="6" stroke-linecap="round" />
+    <circle cx="90" cy="176" r="8" fill="#FFE0C8" class="ink" />
+    <circle cx="132" cy="156" r="8" fill="#FFE0C8" class="ink" />
+  </g>
+
+  <!-- Translucent hex energy barrier in front -->
+  <g class="shield">
+    <polygon points="168,78 202,98 202,158 168,178 134,158 134,98" fill="var(--stix-fx, #38BDF8)" fill-opacity="0.22" stroke="var(--stix-fx, #38BDF8)" stroke-width="4" stroke-linejoin="round" />
+    <polygon points="168,90 192,104 192,152 168,166 144,152 144,104" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.65" />
+  </g>
+
+  <!-- Deflection spark -->
+  <g class="impact">
+    <path d="M196 106 L212 96 M198 128 L218 128 M196 150 L212 160" stroke="var(--stix-accent, #FACC15)" stroke-width="4" stroke-linecap="round" />
+  </g>
+</svg>
+

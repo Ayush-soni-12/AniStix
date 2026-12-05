@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tremble { transform-box: fill-box; transform-origin: 50% 80%; }
+    .sweatdrop { transform-box: fill-box; transform-origin: center; }
+    .shock-marks { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .tremble {
+      animation: comicShake calc(900ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .sweatdrop {
+      animation: dropSlide calc(1800ms / var(--stix-speed, 1)) ease-in var(--stix-iterations, infinite);
+    }
+    .anistix-play .shock-marks {
+      animation: shockPop calc(900ms / var(--stix-speed, 1)) ease-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes comicShake {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      20% { transform: translate(-3px, -2px) scale(1.01, 0.99); }
+      40% { transform: translate(3px, 1px) scale(0.99, 1.01); }
+      60% { transform: translate(-2px, 1px) scale(1.01, 0.99); }
+      80% { transform: translate(2px, -1px) scale(1); }
+    }
+    @keyframes dropSlide {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.95; }
+      75% { transform: translateY(14px) scale(0.92, 1.08); opacity: 0.35; }
+    }
+    @keyframes shockPop {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.1); opacity: 0.55; }
+    }
+  </style>
+
+  <!-- Anime shock lines -->
+  <g class="shock-marks">
+    <path d="M40 54 L58 66 M30 82 L52 84 M42 110 L58 102" stroke="var(--stix-accent, #FFD60A)" stroke-width="5" stroke-linecap="round" />
+    <path d="M200 54 L182 66 M210 82 L188 84 M198 110 L182 102" stroke="var(--stix-accent, #FFD60A)" stroke-width="5" stroke-linecap="round" />
+    <!-- Manga exclamation spark -->
+    <path d="M188 30 L182 48" stroke="var(--stix-primary, #FF3D6E)" stroke-width="6" stroke-linecap="round" />
+    <circle cx="180" cy="57" r="3.5" fill="var(--stix-primary, #FF3D6E)" />
+  </g>
+
+  <ellipse cx="120" cy="212" rx="46" ry="8" fill="#161824" opacity="0.12" />
+
+  <g class="tremble">
+    <!-- Arms thrown up in shock -->
+    <path d="M88 152 C70 144, 58 128, 56 112 C54 103, 66 101, 69 111 C72 124, 80 136, 94 146 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <circle cx="61" cy="104" r="8.5" fill="#FFE0C8" class="ink" />
+    <path d="M152 152 C170 144, 182 128, 184 112 C186 103, 174 101, 171 111 C168 124, 160 136, 146 146 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <circle cx="179" cy="104" r="8.5" fill="#FFE0C8" class="ink" />
+
+    <!-- Legs -->
+    <path d="M100 184 L96 204 L108 204 L110 184 Z" fill="#23263A" class="ink" />
+    <path d="M140 184 L144 204 L132 204 L130 184 Z" fill="#23263A" class="ink" />
+
+    <!-- Torso -->
+    <path d="M88 148 C84 168, 86 184, 92 188 L148 188 C154 184, 156 168, 152 148 Z" fill="var(--stix-primary, #FF3D6E)" class="ink" />
+    <path d="M120 150 L120 186" class="ink-thin" />
+    <path d="M98 146 Q120 159 142 146 L137 139 Q120 147 103 139 Z" fill="var(--stix-secondary, #00C2FF)" class="ink-thin" />
+
+    <!-- Head -->
+    <path d="M72 88 C66 115, 69 138, 81 146 C90 138, 92 122, 90 106 Z" fill="#262944" class="ink" />
+    <path d="M168 88 C174 115, 171 138, 159 146 C150 138, 148 122, 150 106 Z" fill="#262944" class="ink" />
+    <path d="M78 96 C78 66, 162 66, 162 96 C162 126, 143 144, 120 144 C97 144, 78 126, 78 96 Z" fill="#FFE0C8" class="ink" />
+
+    <!-- Pale upper-face manga shock shadow -->
+    <path d="M80 92 C82 70, 158 70, 160 92 L160 102 L80 102 Z" fill="#6366F1" opacity="0.18" />
+
+    <!-- Wide blank shocked anime eyes with tiny pinprick pupils -->
+    <ellipse cx="100" cy="107" rx="10" ry="11.5" fill="#FFFFFF" class="ink-thin" />
+    <circle cx="100" cy="107" r="2.6" fill="#161824" />
+    <ellipse cx="140" cy="107" rx="10" ry="11.5" fill="#FFFFFF" class="ink-thin" />
+    <circle cx="140" cy="107" r="2.6" fill="#161824" />
+
+    <!-- Shocked wavy diamond mouth -->
+    <path d="M111 128 Q120 120 129 128 Q120 138 111 128 Z" fill="#FF5D8F" class="ink-thin" />
+
+    <!-- Bangs + spiked ahoge -->
+    <path d="M72 95 C72 56, 98 42, 120 42 C142 42, 168 56, 168 95 C162 84, 155 79, 150 92 C144 77, 134 74, 127 91 C120 74, 108 75, 101 92 C94 77, 84 80, 78 93 Z" fill="#2B2F4C" class="ink" />
+    <rect x="141" y="70" width="16" height="6" rx="3" transform="rotate(18 149 73)" fill="var(--stix-accent, #FFD60A)" class="ink-thin" />
+    <path d="M119 42 L114 20 L125 32 L134 18 L124 42 Z" fill="#2B2F4C" class="ink" />
+
+    <!-- Classic anime sweatdrop -->
+    <g class="sweatdrop">
+      <path d="M153 86 C158 95, 160 102, 153 106 C146 102, 148 95, 153 86 Z" fill="var(--stix-fx, #00C2FF)" class="ink-thin" />
+      <circle cx="151" cy="99" r="1.5" fill="#FFFFFF" />
+    </g>
+  </g>
+</svg>
+
