@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" class="anistix-sticker anistix-bit-firewall">
+<style>
+.anistix-bit-firewall .ink {stroke:var(--stix-ink, #161824);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.anistix-bit-firewall .ink-thin {stroke:var(--stix-ink, #161824);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.anistix-bit-firewall .bot-guard {transform-box:fill-box;transform-origin:center}
+.anistix-bit-firewall .hex-shield {transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: no-preference) {
+.anistix-bit-firewall .bot-guard {animation:anistix-bit-firewall-guardHover calc(1600ms/var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite)}
+.anistix-bit-firewall .hex-shield {animation:anistix-bit-firewall-shieldPulse calc(1600ms/var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite)}
+}
+@keyframes anistix-bit-firewall-guardHover{0%,100%{transform:translateY(0px)}50%{transform:translateY(-3px)}}
+@keyframes anistix-bit-firewall-shieldPulse{0%,100%{transform:scale(1);opacity:0.96}50%{transform:scale(1.06);opacity:0.8}}
+</style>
+<ellipse cx="120" cy="214" fill="#161824" opacity=".14" rx="54" ry="8"/><g class="bot-guard"><path fill="#334155" d="M104 176h32l-5 10h-22Z" class="ink"/><rect width="76" height="48" x="82" y="128" fill="#e2e8f0" class="ink" rx="20"/><rect width="12" height="24" x="64" y="80" fill="var(--stix-secondary, #6366F1)" class="ink" rx="6"/><rect width="12" height="24" x="164" y="80" fill="var(--stix-secondary, #6366F1)" class="ink" rx="6"/><line x1="120" x2="120" y1="54" y2="38" class="ink"/><circle cx="120" cy="33" r="6.5" fill="var(--stix-accent, #FACC15)" class="ink"/><rect width="92" height="72" x="74" y="54" fill="var(--stix-primary, #38BDF8)" class="ink" rx="30"/><rect width="72" height="44" x="84" y="68" fill="#1e293b" class="ink" rx="18"/><path fill="var(--stix-fx, #22D3EE)" d="m94 82 18 4-2 6-16-2Z"/><path fill="var(--stix-fx, #22D3EE)" d="m146 82-18 4 2 6 16-2Z"/><path stroke="var(--stix-accent, #FACC15)" stroke-linecap="round" stroke-width="3" d="M112 100h16"/><circle cx="88" cy="172" r="9" fill="var(--stix-secondary, #6366F1)" class="ink"/><circle cx="152" cy="172" r="9" fill="var(--stix-secondary, #6366F1)" class="ink"/></g><g class="hex-shield"><polygon fill="var(--stix-secondary, #6366F1)" fill-opacity=".88" points="120,140 152,155 152,190 120,210 88,190 88,155" class="ink"/><polygon fill="var(--stix-fx, #22D3EE)" points="120,148 144,160 144,186 120,201 96,186 96,160" opacity=".32"/><path fill="none" stroke="var(--stix-accent, #FACC15)" stroke-linecap="round" stroke-width="3.6" d="M113 173v-6c0-5 14-5 14 0v6"/><rect width="22" height="17" x="109" y="172" fill="var(--stix-accent, #FACC15)" class="ink-thin" rx="4"/><circle cx="120" cy="180" r="2.2" fill="#161824"/></g>
+</svg>

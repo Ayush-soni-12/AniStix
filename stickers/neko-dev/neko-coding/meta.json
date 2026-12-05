@@ -6,7 +6,7 @@
   "pack": "neko-dev",
   "mascot": "NekoDev",
   "world": "anime",
-  "tags": ["loading", "action", "coding", "typing", "ai"],
+  "tags": ["action", "coding", "typing", "loading", "ai"],
   "triggers": ["loop", "hover", "click", "mount", "inView"],
   "defaultTrigger": "loop",
   "defaultDurationMs": 1400,

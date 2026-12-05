@@ -1,0 +1,31 @@
+{
+  "id": "kuro-lost",
+  "name": "Kuro Lost",
+  "componentName": "KuroLost",
+  "description": "Deadpan cyber-samurai squinting at an upside-down scroll map with a floating question mark for 404 and empty-state screens.",
+  "pack": "kuro",
+  "mascot": "Kuro",
+  "world": "gaming",
+  "tags": ["empty-state", "404", "confused", "question"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 2000,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Midnight Blade",
+      "tokens": { "primary": "#E11D48", "secondary": "#38BDF8", "accent": "#FACC15", "ink": "#161824", "fx": "#FACC15" }
+    },
+    {
+      "id": "cobalt",
+      "name": "Cobalt Mist",
+      "tokens": { "primary": "#2563EB", "secondary": "#38BDF8", "accent": "#FDE047", "ink": "#0F172A", "fx": "#60A5FA" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

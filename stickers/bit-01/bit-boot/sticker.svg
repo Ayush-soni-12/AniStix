@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bot-bob { transform-box: fill-box; transform-origin: center; }
+    .wave-arm { transform-box: fill-box; transform-origin: 20% 80%; }
+    .ping-dot { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .bot-bob {
+      animation: bootHover calc(1500ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .wave-arm {
+      animation: botWave calc(750ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .ping-dot {
+      animation: antennaPing calc(1500ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes bootHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes botWave {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(15deg); }
+    }
+    @keyframes antennaPing {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.6; }
+    }
+  </style>
+
+  <ellipse cx="118" cy="212" rx="46" ry="8" fill="#161824" opacity="0.14" />
+
+  <g class="bot-bob">
+    <!-- Hover nozzle -->
+    <path d="M100 176 L132 176 L127 186 L105 186 Z" fill="#334155" class="ink" />
+
+    <!-- Left arm resting -->
+    <path d="M74 140 C60 144, 58 158, 66 164 C73 166, 78 158, 76 148" fill="var(--stix-secondary, #6366F1)" class="ink" />
+
+    <!-- Waving right arm -->
+    <g class="wave-arm">
+      <path d="M158 140 C176 130, 184 108, 174 94 C166 90, 158 98, 156 122" fill="var(--stix-secondary, #6366F1)" class="ink" />
+      <circle cx="173" cy="94" r="8" fill="var(--stix-accent, #FACC15)" class="ink-thin" />
+    </g>
+
+    <!-- Mecha body -->
+    <rect x="78" y="128" width="76" height="50" rx="22" fill="#E2E8F0" class="ink" />
+    <rect x="92" y="138" width="48" height="28" rx="12" fill="var(--stix-primary, #38BDF8)" class="ink-thin" />
+    <path d="M108 152 L116 144 L124 152 L116 160 Z" fill="var(--stix-accent, #FACC15)" class="ink-thin" />
+
+    <!-- Antenna -->
+    <line x1="116" y1="54" x2="116" y2="36" class="ink" />
+    <circle cx="116" cy="31" r="7.5" fill="var(--stix-accent, #FACC15)" class="ink ping-dot" />
+
+    <!-- Head + visor -->
+    <rect x="60" y="80" width="12" height="26" rx="6" fill="var(--stix-secondary, #6366F1)" class="ink" />
+    <rect x="160" y="80" width="12" height="26" rx="6" fill="var(--stix-secondary, #6366F1)" class="ink" />
+    <rect x="70" y="54" width="92" height="72" rx="30" fill="var(--stix-primary, #38BDF8)" class="ink" />
+    <rect x="80" y="68" width="72" height="44" rx="18" fill="#1E293B" class="ink" />
+
+    <!-- Friendly winking visor eyes -->
+    <circle cx="99" cy="87" r="6" fill="var(--stix-fx, #22D3EE)" />
+    <path d="M124 89 Q132 80 140 89" fill="none" stroke="var(--stix-fx, #22D3EE)" stroke-width="4.2" stroke-linecap="round" />
+    <path d="M107 100 Q116 108 125 100" fill="none" stroke="var(--stix-accent, #FACC15)" stroke-width="3" stroke-linecap="round" />
+  </g>
+</svg>
+

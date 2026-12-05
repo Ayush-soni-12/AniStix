@@ -30,6 +30,12 @@ export default function Home() {
             >
               Stickers
             </a>
+            <Link
+              href="/studio"
+              className="hover:text-[var(--as-text-strong)] transition-colors"
+            >
+              Studio
+            </Link>
             <a
               href="#architecture"
               className="hover:text-[var(--as-text-strong)] transition-colors"
@@ -40,8 +46,14 @@ export default function Home() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/prototype"
+              href="/studio"
               className="inline-flex h-8.5 items-center rounded-md border border-[var(--as-accent)] bg-[var(--as-accent-soft)] px-2.5 font-mono text-[11px] font-medium text-[var(--as-accent)] hover:brightness-110 transition-all"
+            >
+              Create Studio
+            </Link>
+            <Link
+              href="/prototype"
+              className="hidden sm:inline-flex h-8.5 items-center rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-2.5 font-mono text-[11px] font-medium text-[var(--as-text-strong)] hover:bg-[var(--as-chrome)] transition-colors"
             >
               Hybrid Lab
             </Link>

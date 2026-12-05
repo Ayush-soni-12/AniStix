@@ -1,0 +1,31 @@
+{
+  "id": "neko-lock",
+  "name": "NekoDev Lock",
+  "componentName": "NekoLock",
+  "description": "Focused hoodie-wearing cat developer guarding a laptop showing an encrypted padlock badge for 403 and security states.",
+  "pack": "neko-dev",
+  "mascot": "NekoDev",
+  "world": "anime",
+  "tags": ["security", "403", "locked", "shield"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 1600,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Auth Gold",
+      "tokens": { "primary": "#FF6B9A", "secondary": "#38BDF8", "accent": "#FACC15", "ink": "#161824", "fx": "#FACC15" }
+    },
+    {
+      "id": "shield",
+      "name": "Cyber Guard",
+      "tokens": { "primary": "#38BDF8", "secondary": "#6366F1", "accent": "#22D3EE", "ink": "#0F172A", "fx": "#38BDF8" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+
