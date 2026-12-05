@@ -31,6 +31,16 @@ const ALL_TAGS = [
   "reaction",
 ] as const;
 
+const CATEGORY_TAGS = new Set<string>(ALL_TAGS.slice(1));
+
+function getPrimaryCategory(sticker: StickerMeta): string {
+  return (
+    sticker.tags.find((t) => CATEGORY_TAGS.has(t)) ??
+    sticker.tags[0] ??
+    "action"
+  );
+}
+
 const TRIGGERS: StickerTrigger[] = ["loop", "hover", "click", "mount", "inView"];
 
 const CONTEXT_MODES: Array<{ id: StageContextMode; label: string }> = [
@@ -64,11 +74,10 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
   const [presetId, setPresetId] = useState<string>("default");
   const [replayKey, setReplayKey] = useState(0);
 
-  const filteredStickers = useMemo(() => {
+  const packAndSearchStickers = useMemo(() => {
     const q = search.trim().toLowerCase();
     return stickers.filter((s) => {
       if (activePack !== "all" && s.pack !== activePack) return false;
-      if (activeTag !== "all" && !s.tags.includes(activeTag)) return false;
       if (!q) return true;
       return (
         s.name.toLowerCase().includes(q) ||
@@ -77,7 +86,25 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
         s.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [stickers, activePack, activeTag, search]);
+  }, [stickers, activePack, search]);
+
+  const tagCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      all: packAndSearchStickers.length,
+    };
+    for (const s of packAndSearchStickers) {
+      const category = getPrimaryCategory(s);
+      counts[category] = (counts[category] ?? 0) + 1;
+    }
+    return counts;
+  }, [packAndSearchStickers]);
+
+  const filteredStickers = useMemo(() => {
+    if (activeTag === "all") return packAndSearchStickers;
+    return packAndSearchStickers.filter(
+      (s) => getPrimaryCategory(s) === activeTag
+    );
+  }, [packAndSearchStickers, activeTag]);
 
   const activeSticker =
     stickers.find((s) => s.id === selectedId) ?? stickers[0];
@@ -96,6 +123,14 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
   function handleSelectPack(packId: string) {
     setActivePack(packId);
     if (packId !== "all") {
+      if (activeTag !== "all") {
+        const hasMatchInPack = stickers.some(
+          (s) => s.pack === packId && getPrimaryCategory(s) === activeTag
+        );
+        if (!hasMatchInPack) {
+          setActiveTag("all");
+        }
+      }
       const current = stickers.find((s) => s.id === selectedId);
       if (!current || current.pack !== packId) {
         const firstInPack = stickers.find((s) => s.pack === packId);
@@ -194,7 +229,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
           <p className="mt-1 max-w-xl text-sm text-[var(--as-text)]">
             {packInfo
               ? packInfo.tagline
-              : "Switch between Kira, BIT-01, Kuro, and NekoDev, or browse all stickers together."}
+              : "Switch between Ignis, Kira, BIT-01, Kuro, and NekoDev, or browse all stickers together."}
           </p>
         </div>
 
@@ -266,22 +301,28 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
       <div
         className="mt-4 flex flex-wrap items-center gap-1.5"
         role="group"
-        aria-label="Filter stickers by UI state or emotion"
+        aria-label="Filter stickers by primary UI state"
       >
         {ALL_TAGS.map((tag) => {
           const active = activeTag === tag;
+          const count = tagCounts[tag] ?? 0;
+          const disabled = count === 0 && !active;
           return (
             <button
               key={tag}
               type="button"
+              disabled={disabled}
               onClick={() => setActiveTag(tag)}
-              className={`h-7 rounded-full border px-3 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+              className={`inline-flex h-7 items-center gap-1 rounded-full border px-3 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                 active
-                  ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                  : "border-[var(--as-line)] bg-[var(--as-surface)] text-[var(--as-text)] hover:bg-[var(--as-chrome)]"
+                  ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)] cursor-pointer"
+                  : disabled
+                    ? "border-[var(--as-line-faint)] bg-[var(--as-surface)] text-[var(--as-text-faint)] opacity-45 cursor-not-allowed"
+                    : "border-[var(--as-line)] bg-[var(--as-surface)] text-[var(--as-text)] hover:bg-[var(--as-chrome)] cursor-pointer"
               }`}
             >
-              {tag}
+              <span>{tag}</span>
+              <span className="opacity-65">({count})</span>
             </button>
           );
         })}
@@ -313,6 +354,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
               {filteredStickers.map((sticker) => {
                 const Comp = STICKER_COMPONENTS[sticker.id];
                 const isSelected = activeSticker?.id === sticker.id;
+                const primaryCategory = getPrimaryCategory(sticker);
                 return (
                   <button
                     key={sticker.id}
@@ -350,7 +392,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                             : "bg-[var(--as-well)] text-[var(--as-text-faint)]"
                         }`}
                       >
-                        {sticker.tags[0]}
+                        {primaryCategory}
                       </span>
                     </div>
                   </button>
