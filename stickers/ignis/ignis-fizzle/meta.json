@@ -1,0 +1,31 @@
+{
+  "id": "ignis-fizzle",
+  "name": "Ignis Fizzle",
+  "componentName": "IgnisFizzle",
+  "description": "Puzzled kitsune pyro-alchemist tilting its head beside an empty smoking flask and floating question mark for 404 and empty-state screens.",
+  "pack": "ignis",
+  "mascot": "Ignis",
+  "world": "fantasy-scifi",
+  "tags": ["empty-state", "404", "confused", "question"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 2000,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Soot & Amber",
+      "tokens": { "primary": "#DC2626", "secondary": "#94A3B8", "accent": "#FACC15", "ink": "#161824", "fx": "#FB923C" }
+    },
+    {
+      "id": "violet",
+      "name": "Smoke Violet",
+      "tokens": { "primary": "#7C3AED", "secondary": "#A78BFA", "accent": "#FDE047", "ink": "#1E1B4B", "fx": "#C084FC" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

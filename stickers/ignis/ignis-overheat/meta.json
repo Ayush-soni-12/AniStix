@@ -1,0 +1,31 @@
+{
+  "id": "ignis-overheat",
+  "name": "Ignis Overheat",
+  "componentName": "IgnisOverheat",
+  "description": "Flustered kitsune pyro-alchemist shaking beside an overheating bubbling flask with warning sparks and steam puffs for error states.",
+  "pack": "ignis",
+  "mascot": "Ignis",
+  "world": "fantasy-scifi",
+  "tags": ["error", "reaction"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 1000,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Meltdown Red",
+      "tokens": { "primary": "#DC2626", "secondary": "#EF4444", "accent": "#FACC15", "ink": "#161824", "fx": "#FB923C" }
+    },
+    {
+      "id": "plasma",
+      "name": "Plasma Pink",
+      "tokens": { "primary": "#DB2777", "secondary": "#F43F5E", "accent": "#FDE047", "ink": "#18181B", "fx": "#FB7185" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

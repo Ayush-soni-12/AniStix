@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .mage-float { transform-box: fill-box; transform-origin: 50% 85%; }
+    .tails-sway { transform-box: fill-box; transform-origin: 50% 75%; }
+    .rune-ring { transform-box: fill-box; transform-origin: center; }
+    .gem-hover { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .mage-float {
+      animation: hoverFloat calc(1800ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .tails-sway {
+      animation: tailWave calc(1800ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .rune-ring {
+      animation: runeSpin calc(3600ms / var(--stix-speed, 1)) linear var(--stix-iterations, infinite);
+    }
+    .anistix-play .gem-hover {
+      animation: gemBob calc(1800ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes hoverFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes tailWave {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes runeSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes gemBob {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.08); }
+    }
+  </style>
+
+  <ellipse cx="120" cy="214" rx="64" ry="8.5" fill="#161824" opacity="0.14" />
+
+  <!-- Tails behind -->
+  <g class="tails-sway">
+    <path d="M96 168 C58 176, 36 146, 48 118 C58 126, 68 124, 68 110 C78 128, 88 146, 102 158 Z" fill="var(--stix-fx, #FB923C)" class="ink" />
+    <path d="M48 118 C58 126, 68 124, 68 110 C58 106, 50 110, 48 118 Z" fill="#FEF3C7" />
+    <path d="M144 168 C182 176, 204 146, 192 118 C182 126, 172 124, 172 110 C162 128, 152 146, 138 158 Z" fill="var(--stix-fx, #FB923C)" class="ink" />
+    <path d="M192 118 C182 126, 172 124, 172 110 C182 106, 190 110, 192 118 Z" fill="#FEF3C7" />
+  </g>
+
+  <g class="mage-float">
+    <!-- Robe -->
+    <path d="M86 134 C78 156, 78 178, 86 186 L154 186 C162 178, 162 156, 154 134 Z" fill="var(--stix-primary, #DC2626)" class="ink" />
+    <path d="M104 138 L120 184 L136 138 Z" fill="#450A0A" class="ink-thin" />
+    <path d="M98 138 L112 184 M142 138 L128 184" fill="none" stroke="var(--stix-accent, #FACC15)" stroke-width="3.2" stroke-linecap="round" />
+
+    <!-- Fluffy chest fur -->
+    <path d="M90 128 C96 144, 110 148, 120 142 C130 148, 144 144, 150 128 Z" fill="#FEF3C7" class="ink" />
+
+    <!-- Head & Ears -->
+    <path d="M78 82 L66 32 L102 58 C114 54, 126 54, 138 58 L174 32 L162 82 C168 100, 160 128, 120 130 C80 128, 72 100, 78 82 Z" fill="var(--stix-fx, #FB923C)" class="ink" />
+    <polygon points="73,58 66,32 87,47" fill="#1E1B18" class="ink-thin" />
+    <polygon points="167,58 174,32 153,47" fill="#1E1B18" class="ink-thin" />
+    <polygon points="79,68 75,48 94,61" fill="#FEF3C7" />
+    <polygon points="161,68 165,48 146,61" fill="#FEF3C7" />
+
+    <!-- Cream muzzle -->
+    <path d="M80 100 C92 94, 108 104, 120 104 C132 104, 148 94, 160 100 C155 121, 140 130, 120 130 C100 130, 85 121, 80 100 Z" fill="#FEF3C7" class="ink-thin" />
+    <path d="M120 62 C125 69, 125 77, 120 81 C115 77, 115 69, 120 62 Z" fill="var(--stix-accent, #FACC15)" class="ink-thin" />
+
+    <!-- Focused eyes -->
+    <path d="M90 89 L108 94 L104 102 L91 99 Z" fill="#FFFFFF" class="ink-thin" />
+    <circle cx="100" cy="96" r="3.8" fill="var(--stix-secondary, #A855F7)" />
+    <circle cx="100" cy="96" r="1.8" fill="#161824" />
+    <path d="M150 89 L132 94 L136 102 L149 99 Z" fill="#FFFFFF" class="ink-thin" />
+    <circle cx="140" cy="96" r="3.8" fill="var(--stix-secondary, #A855F7)" />
+    <circle cx="140" cy="96" r="1.8" fill="#161824" />
+    <path d="M88 84 L110 90 M152 84 L130 90" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="3.2" stroke-linecap="round" />
+    <polygon points="120,111 115,105 125,105" fill="#161824" />
+    <path d="M113 116 L127 116" fill="none" class="ink-thin" />
+
+    <!-- Outstretched casting paws -->
+    <path d="M84 142 C66 150, 66 164, 80 172 L88 164" fill="var(--stix-primary, #DC2626)" class="ink" />
+    <circle cx="80" cy="170" r="7" fill="#1E1B18" class="ink-thin" />
+    <path d="M156 142 C174 150, 174 164, 160 172 L152 164" fill="var(--stix-primary, #DC2626)" class="ink" />
+    <circle cx="160" cy="170" r="7" fill="#1E1B18" class="ink-thin" />
+  </g>
+
+  <!-- Rotating Alchemy Sigil & Levitating Crystal -->
+  <g transform="translate(120 186)">
+    <g class="rune-ring">
+      <circle cx="0" cy="0" r="24" fill="none" stroke="var(--stix-accent, #FACC15)" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round" />
+      <polygon points="0,-20 17,10 -17,10" fill="none" stroke="var(--stix-secondary, #A855F7)" stroke-width="2.2" />
+    </g>
+    <g class="gem-hover">
+      <polygon points="0,-16 11,0 0,16 -11,0" fill="var(--stix-secondary, #A855F7)" class="ink-thin" />
+      <polygon points="0,-16 11,0 0,0" fill="var(--stix-accent, #FACC15)" opacity="0.7" />
+    </g>
+  </g>
+</svg>
+

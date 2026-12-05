@@ -6,7 +6,7 @@
   "pack": "kira",
   "mascot": "Kira",
   "world": "anime",
-  "tags": ["loading", "power-up", "action", "energy", "focus"],
+  "tags": ["action", "power-up", "loading", "energy", "focus"],
   "triggers": ["loop", "hover", "click", "mount", "inView"],
   "defaultTrigger": "loop",
   "defaultDurationMs": 1400,

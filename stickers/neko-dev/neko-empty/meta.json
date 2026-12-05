@@ -1,0 +1,31 @@
+{
+  "id": "neko-empty",
+  "name": "NekoDev Empty Box",
+  "componentName": "NekoEmpty",
+  "description": "Puzzled hoodie-wearing cat developer peeking into an empty open box with a floating question mark for 404 and empty-state screens.",
+  "pack": "neko-dev",
+  "mascot": "NekoDev",
+  "world": "anime",
+  "tags": ["empty-state", "404", "confused", "question"],
+  "triggers": ["loop", "hover", "click", "mount", "inView"],
+  "defaultTrigger": "loop",
+  "defaultDurationMs": 2000,
+  "viewBox": "0 0 240 240",
+  "paletteTokens": ["primary", "secondary", "accent", "ink", "fx"],
+  "palettePresets": [
+    {
+      "id": "default",
+      "name": "Warm Kraft",
+      "tokens": { "primary": "#FF6B9A", "secondary": "#D97706", "accent": "#FACC15", "ink": "#161824", "fx": "#FACC15" }
+    },
+    {
+      "id": "slate",
+      "name": "Slate Repo",
+      "tokens": { "primary": "#38BDF8", "secondary": "#64748B", "accent": "#FDE047", "ink": "#0F172A", "fx": "#38BDF8" }
+    }
+  ],
+  "author": { "name": "AniStix Core", "github": "anistix" },
+  "license": "MIT",
+  "version": "0.1.0"
+}
+

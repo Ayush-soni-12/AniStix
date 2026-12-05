@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <style>
+    .ink { stroke: var(--stix-ink, #161824); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: var(--stix-ink, #161824); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .panic-shake { transform-box: fill-box; transform-origin: 50% 88%; }
+    .steam-puff { transform-box: fill-box; transform-origin: center; }
+    .alert-mark { transform-box: fill-box; transform-origin: center; }
+    .flask-pulse { transform-box: fill-box; transform-origin: center; }
+
+    .anistix-play .panic-shake {
+      animation: foxShake calc(1000ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .steam-puff {
+      animation: steamRise calc(1000ms / var(--stix-speed, 1)) ease-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .alert-mark {
+      animation: warnPop calc(1000ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+    .anistix-play .flask-pulse {
+      animation: flaskBoil calc(500ms / var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite);
+    }
+
+    @keyframes foxShake {
+      0%, 100% { transform: translate(0px, 0px); }
+      20% { transform: translate(-3px, -1px); }
+      45% { transform: translate(3px, 1px); }
+      70% { transform: translate(-2px, 1px); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(4px) scale(0.85); opacity: 0.95; }
+      80% { transform: translateY(-14px) scale(1.18); opacity: 0.2; }
+      100% { transform: translateY(4px) scale(0.85); opacity: 0; }
+    }
+    @keyframes warnPop {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.16); opacity: 0.5; }
+    }
+    @keyframes flaskBoil {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06, 0.96); }
+    }
+  </style>
+
+  <ellipse cx="120" cy="212" rx="60" ry="8.5" fill="#161824" opacity="0.14" />
+
+  <!-- Warning bangs & steam -->
+  <g class="alert-mark">
+    <path d="M40 62 L54 70 M36 82 L52 84" stroke="var(--stix-secondary, #EF4444)" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M192 40 L185 58" stroke="var(--stix-secondary, #EF4444)" stroke-width="6" stroke-linecap="round" />
+    <circle cx="183" cy="68" r="3.5" fill="var(--stix-secondary, #EF4444)" />
+  </g>
+
+  <g class="panic-shake">
+    <!-- Bristled startled tails -->
+    <path d="M96 174 C56 178, 34 148, 44 120 C52 128, 62 126, 62 112 C74 130, 86 150, 102 162 Z" fill="var(--stix-fx, #FB923C)" class="ink" />
+    <path d="M44 120 C52 128, 62 126, 62 112 C52 108, 46 112, 44 120 Z" fill="#FEF3C7" />
+    <path d="M144 174 C182 178, 204 148, 194 120 C186 128, 176 126, 176 112 C164 130, 152 150, 138 162 Z" fill="var(--stix-fx, #FB923C)" class="ink" />
+    <path d="M194 120 C186 128, 176 126, 176 112 C186 108, 192 112, 194 120 Z" fill="#FEF3C7" />
+
+    <!-- Robe -->
+    <path d="M84 140 C74 164, 72 192, 82 200 L158 200 C168 192, 166 164, 156 140 Z" fill="var(--stix-primary, #DC2626)" class="ink" />
+    <path d="M104 144 L120 198 L136 144 Z" fill="#450A0A" class="ink-thin" />
+    <rect x="84" y="164" width="72" height="11" rx="4" fill="#292524" class="ink-thin" />
+    <rect x="113" y="163" width="14" height="13" rx="3" fill="var(--stix-accent, #FACC15)" class="ink-thin" />
+
+    <!-- Chest fur -->
+    <path d="M90 134 C96 152, 110 156, 120 150 C130 156, 144 152, 150 134 Z" fill="#FEF3C7" class="ink" />
+
+    <!-- Fox Head & slightly pinned-back startled ears -->
+    <path d="M78 90 L58 46 L102 64 C114 60, 126 60, 138 64 L182 46 L162 90 C168 108, 160 136, 120 138 C80 136, 72 108, 78 90 Z" fill="var(--stix-fx, #FB923C)" class="ink" />
+    <polygon points="69,70 58,46 82,56" fill="#1E1B18" class="ink-thin" />
+    <polygon points="171,70 182,46 158,56" fill="#1E1B18" class="ink-thin" />
+    <polygon points="78,76 70,58 92,68" fill="#FEF3C7" />
+    <polygon points="162,76 170,58 148,68" fill="#FEF3C7" />
+
+    <!-- Cream fox muzzle -->
+    <path d="M79 108 C92 102, 108 112, 120 112 C132 112, 148 102, 161 108 C156 129, 140 138, 120 138 C100 138, 84 129, 79 108 Z" fill="#FEF3C7" class="ink-thin" />
+
+    <!-- Forehead rune glowing hot -->
+    <path d="M120 69 C125 76, 125 84, 120 88 C115 84, 115 76, 120 69 Z" fill="var(--stix-secondary, #EF4444)" class="ink-thin" />
+
+    <!-- Squeezed >_< panicked anime eyes & sweat drop -->
+    <path d="M90 98 L106 103 L90 109" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M150 98 L134 103 L150 109" fill="none" stroke="var(--stix-ink, #161824)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M152 80 C156 86, 156 91, 152 93 C148 91, 148 86, 152 80 Z" fill="#38BDF8" class="ink-thin" />
+    <polygon points="120,118 115,112 125,112" fill="#161824" />
+    <path d="M110 126 Q120 118 130 126 Q120 136 110 126 Z" fill="var(--stix-secondary, #EF4444)" class="ink-thin" />
+
+    <!-- Panicked left paw up -->
+    <path d="M84 146 C64 144, 58 130, 62 118 L74 122 C72 130, 76 136, 86 138 Z" fill="var(--stix-primary, #DC2626)" class="ink" />
+    <circle cx="65" cy="116" r="7" fill="#1E1B18" class="ink-thin" />
+
+    <!-- Right arm holding boiling flask away -->
+    <path d="M156 146 C174 148, 182 140, 180 128 L168 128 C168 136, 162 138, 154 138 Z" fill="var(--stix-primary, #DC2626)" class="ink" />
+    <circle cx="174" cy="128" r="7" fill="#1E1B18" class="ink-thin" />
+
+    <g class="flask-pulse">
+      <rect x="172" y="84" width="10" height="12" fill="#FEE2E2" class="ink-thin" />
+      <circle cx="177" cy="110" r="18" fill="#FEE2E2" class="ink" />
+      <path d="M161 106 C168 102, 186 110, 193 106 C194 120, 186 126, 177 126 C168 126, 160 120, 161 106 Z" fill="var(--stix-secondary, #EF4444)" />
+      <!-- Crackling heat lines on flask -->
+      <path d="M170 108 L175 114 L182 106" fill="none" stroke="var(--stix-accent, #FACC15)" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Bursting steam puffs from flask neck -->
+    <g class="steam-puff">
+      <circle cx="172" cy="74" r="6" fill="#FFFFFF" class="ink-thin" />
+      <circle cx="182" cy="68" r="5" fill="var(--stix-accent, #FACC15)" class="ink-thin" />
+    </g>
+  </g>
+</svg>
+

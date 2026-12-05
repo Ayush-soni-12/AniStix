@@ -9,12 +9,35 @@ export const STICKER_PACKS: StickerPackMeta[] = [
     "world": "fantasy-scifi",
     "tagline": "Expressive chibi cyber-bot built for developer tools, AI copilots, builds, radar search, and 404/glitch states.",
     "stickerIds": [
+      "bit-404",
+      "bit-boot",
       "bit-compile",
+      "bit-firewall",
       "bit-glitch",
+      "bit-heart",
       "bit-hibernate",
       "bit-scan",
       "bit-sync",
       "bit-verified"
+    ]
+  },
+  {
+    "id": "ignis",
+    "name": "Ignis // Pyro Alchemist",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tagline": "Clever kitsune pyro-alchemist brewing glowing potions, transmuting runes, overheating, and conjuring flame.",
+    "stickerIds": [
+      "ignis-brew",
+      "ignis-fizzle",
+      "ignis-greet",
+      "ignis-ignite",
+      "ignis-inspect",
+      "ignis-overheat",
+      "ignis-rest",
+      "ignis-sparkle",
+      "ignis-transmute",
+      "ignis-ward"
     ]
   },
   {
@@ -45,8 +68,12 @@ export const STICKER_PACKS: StickerPackMeta[] = [
     "stickerIds": [
       "kuro-charge",
       "kuro-guard",
+      "kuro-hype",
       "kuro-idle",
       "kuro-ko",
+      "kuro-lost",
+      "kuro-meditate",
+      "kuro-scout",
       "kuro-slash",
       "kuro-victory"
     ]
@@ -62,13 +89,141 @@ export const STICKER_PACKS: StickerPackMeta[] = [
       "neko-coffee",
       "neko-compiling",
       "neko-debug",
+      "neko-empty",
       "neko-error",
-      "neko-success"
+      "neko-lock",
+      "neko-love",
+      "neko-success",
+      "neko-wave"
     ]
   }
 ];
 
 export const STICKERS: StickerMeta[] = [
+  {
+    "id": "bit-404",
+    "name": "BIT-01 Not Found",
+    "componentName": "Bit404",
+    "description": "Puzzled sci-fi chibi mech tilting its head with an uneven visor and floating holographic question mark for 404 and empty-state screens.",
+    "pack": "bit-01",
+    "mascot": "BIT-01",
+    "world": "fantasy-scifi",
+    "tags": [
+      "empty-state",
+      "404",
+      "confused",
+      "question"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 2000,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Cyber Cyan",
+        "tokens": {
+          "primary": "#38BDF8",
+          "secondary": "#6366F1",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#22D3EE"
+        }
+      },
+      {
+        "id": "slate",
+        "name": "Signal Amber",
+        "tokens": {
+          "primary": "#64748B",
+          "secondary": "#475569",
+          "accent": "#FACC15",
+          "ink": "#0F172A",
+          "fx": "#FBBF24"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "bit-boot",
+    "name": "BIT-01 Boot",
+    "componentName": "BitBoot",
+    "description": "Friendly sci-fi chibi mech waving hello with a blinking antenna and winking visor for onboarding and welcome screens.",
+    "pack": "bit-01",
+    "mascot": "BIT-01",
+    "world": "fantasy-scifi",
+    "tags": [
+      "welcome",
+      "onboarding",
+      "happy",
+      "wave"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1500,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Cyber Cyan",
+        "tokens": {
+          "primary": "#38BDF8",
+          "secondary": "#6366F1",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#22D3EE"
+        }
+      },
+      {
+        "id": "mint-os",
+        "name": "Mint OS",
+        "tokens": {
+          "primary": "#10B981",
+          "secondary": "#0284C7",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#34D399"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
   {
     "id": "bit-compile",
     "name": "BIT-01 Compile",
@@ -133,6 +288,68 @@ export const STICKERS: StickerMeta[] = [
     "version": "0.1.0"
   },
   {
+    "id": "bit-firewall",
+    "name": "BIT-01 Firewall",
+    "componentName": "BitFirewall",
+    "description": "Sci-fi chibi mech projecting a glowing hexagonal energy barrier with a padlock badge for 403 and security states.",
+    "pack": "bit-01",
+    "mascot": "BIT-01",
+    "world": "fantasy-scifi",
+    "tags": [
+      "security",
+      "403",
+      "locked",
+      "shield"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1600,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Cyber Shield",
+        "tokens": {
+          "primary": "#38BDF8",
+          "secondary": "#6366F1",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#22D3EE"
+        }
+      },
+      {
+        "id": "amber-lock",
+        "name": "Vault Gold",
+        "tokens": {
+          "primary": "#0284C7",
+          "secondary": "#F59E0B",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#FBBF24"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
     "id": "bit-glitch",
     "name": "BIT-01 Glitch",
     "componentName": "BitGlitch",
@@ -184,6 +401,68 @@ export const STICKERS: StickerMeta[] = [
           "accent": "#FDE047",
           "ink": "#18181B",
           "fx": "#FACC15"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "bit-heart",
+    "name": "BIT-01 Heart",
+    "componentName": "BitHeart",
+    "description": "Delighted sci-fi chibi mech displaying glowing pixel-heart visor eyes and floating holo hearts for reaction and like states.",
+    "pack": "bit-01",
+    "mascot": "BIT-01",
+    "world": "fantasy-scifi",
+    "tags": [
+      "reaction",
+      "love",
+      "happy",
+      "heart"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1600,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Holo Heart",
+        "tokens": {
+          "primary": "#38BDF8",
+          "secondary": "#EC4899",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#F472B6"
+        }
+      },
+      {
+        "id": "crimson-core",
+        "name": "Crimson Core",
+        "tokens": {
+          "primary": "#6366F1",
+          "secondary": "#E11D48",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#FB7185"
         }
       }
     ],
@@ -327,10 +606,10 @@ export const STICKERS: StickerMeta[] = [
     "mascot": "BIT-01",
     "world": "fantasy-scifi",
     "tags": [
-      "loading",
+      "action",
       "sync",
       "deploy",
-      "action"
+      "loading"
     ],
     "triggers": [
       "loop",
@@ -432,6 +711,616 @@ export const STICKERS: StickerMeta[] = [
           "accent": "#FDE047",
           "ink": "#0F172A",
           "fx": "#FACC15"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-brew",
+    "name": "Ignis Brewing",
+    "componentName": "IgnisBrew",
+    "description": "Kitsune pyro-alchemist gently swirling a bubbling potion flask over an open flame for loading, AI generation, and build states.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "loading",
+      "action"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1600,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Pyro Crimson",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#A855F7",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FB923C"
+        }
+      },
+      {
+        "id": "arcane",
+        "name": "Arcane Cobalt",
+        "tokens": {
+          "primary": "#2563EB",
+          "secondary": "#EC4899",
+          "accent": "#38BDF8",
+          "ink": "#0F172A",
+          "fx": "#22D3EE"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-fizzle",
+    "name": "Ignis Fizzle",
+    "componentName": "IgnisFizzle",
+    "description": "Puzzled kitsune pyro-alchemist tilting its head beside an empty smoking flask and floating question mark for 404 and empty-state screens.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "empty-state",
+      "404",
+      "confused",
+      "question"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 2000,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Soot & Amber",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#94A3B8",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FB923C"
+        }
+      },
+      {
+        "id": "violet",
+        "name": "Smoke Violet",
+        "tokens": {
+          "primary": "#7C3AED",
+          "secondary": "#A78BFA",
+          "accent": "#FDE047",
+          "ink": "#1E1B4B",
+          "fx": "#C084FC"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-greet",
+    "name": "Ignis Greet",
+    "componentName": "IgnisGreet",
+    "description": "Cheerful kitsune pyro-alchemist waving a warm welcome with floating golden sparks for onboarding and hero greetings.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "welcome",
+      "onboarding",
+      "happy",
+      "wave"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1500,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Pyro Crimson",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#A855F7",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FB923C"
+        }
+      },
+      {
+        "id": "azure",
+        "name": "Azure Flame",
+        "tokens": {
+          "primary": "#0284C7",
+          "secondary": "#6366F1",
+          "accent": "#38BDF8",
+          "ink": "#0F172A",
+          "fx": "#22D3EE"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-ignite",
+    "name": "Ignis Ignite",
+    "componentName": "IgnisIgnite",
+    "description": "Triumphant kitsune pyro-alchemist launching a bright golden fireball overhead for success, launch, and celebration states.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "success",
+      "action",
+      "welcome"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1400,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Solar Flare",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#A855F7",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#F97316"
+        }
+      },
+      {
+        "id": "emerald-fire",
+        "name": "Wildfire Jade",
+        "tokens": {
+          "primary": "#0F766E",
+          "secondary": "#38BDF8",
+          "accent": "#4ADE80",
+          "ink": "#0F172A",
+          "fx": "#22C55E"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-inspect",
+    "name": "Ignis Inspect",
+    "componentName": "IgnisInspect",
+    "description": "Curious kitsune pyro-alchemist peering through a brass magnifying loupe at a glowing ember shard for search and audit states.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "search",
+      "security"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1600,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Brass & Ember",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#38BDF8",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FB923C"
+        }
+      },
+      {
+        "id": "alchemy-violet",
+        "name": "Runic Violet",
+        "tokens": {
+          "primary": "#7C3AED",
+          "secondary": "#A855F7",
+          "accent": "#FDE047",
+          "ink": "#1E1B4B",
+          "fx": "#F472B6"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-overheat",
+    "name": "Ignis Overheat",
+    "componentName": "IgnisOverheat",
+    "description": "Flustered kitsune pyro-alchemist shaking beside an overheating bubbling flask with warning sparks and steam puffs for error states.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "error",
+      "reaction"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1000,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Meltdown Red",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#EF4444",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FB923C"
+        }
+      },
+      {
+        "id": "plasma",
+        "name": "Plasma Pink",
+        "tokens": {
+          "primary": "#DB2777",
+          "secondary": "#F43F5E",
+          "accent": "#FDE047",
+          "ink": "#18181B",
+          "fx": "#FB7185"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-rest",
+    "name": "Ignis Rest",
+    "componentName": "IgnisRest",
+    "description": "Cozy kitsune pyro-alchemist napping beside a warm glowing ember lantern with swaying tails for idle and empty-state screens.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "idle",
+      "empty-state"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 2400,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Hearth Glow",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#A855F7",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FB923C"
+        }
+      },
+      {
+        "id": "moonlit",
+        "name": "Moonlit Ash",
+        "tokens": {
+          "primary": "#334155",
+          "secondary": "#38BDF8",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#60A5FA"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-sparkle",
+    "name": "Ignis Sparkle",
+    "componentName": "IgnisSparkle",
+    "description": "Charmed kitsune pyro-alchemist with glowing star-eyes and floating warm hearts for reaction, favorite, and delight states.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "reaction",
+      "love",
+      "happy",
+      "heart"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1600,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Warm Heart",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#EC4899",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FB923C"
+        }
+      },
+      {
+        "id": "rose",
+        "name": "Sakura Ember",
+        "tokens": {
+          "primary": "#E11D48",
+          "secondary": "#F472B6",
+          "accent": "#FDE047",
+          "ink": "#1E1B4B",
+          "fx": "#FB7185"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-transmute",
+    "name": "Ignis Transmute",
+    "componentName": "IgnisTransmute",
+    "description": "Kitsune pyro-alchemist channeling golden magic over a spinning alchemy sigil to transmute a glowing crystal core.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "action",
+      "loading",
+      "search"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1800,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Aether Gold",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#A855F7",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FB923C"
+        }
+      },
+      {
+        "id": "void",
+        "name": "Void Prism",
+        "tokens": {
+          "primary": "#4338CA",
+          "secondary": "#38BDF8",
+          "accent": "#E879F9",
+          "ink": "#0F172A",
+          "fx": "#818CF8"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "ignis-ward",
+    "name": "Ignis Ward",
+    "componentName": "IgnisWard",
+    "description": "Pyro-alchemist fox conjuring a glowing flame barrier shield with a lock sigil for 403, permissions, and security states.",
+    "pack": "ignis",
+    "mascot": "Ignis",
+    "world": "fantasy-scifi",
+    "tags": [
+      "security",
+      "403",
+      "locked",
+      "shield"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1600,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Bastion Amber",
+        "tokens": {
+          "primary": "#DC2626",
+          "secondary": "#A855F7",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FB923C"
+        }
+      },
+      {
+        "id": "iron-ward",
+        "name": "Runic Cyan",
+        "tokens": {
+          "primary": "#1E3A8A",
+          "secondary": "#38BDF8",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#22D3EE"
         }
       }
     ],
@@ -640,9 +1529,9 @@ export const STICKERS: StickerMeta[] = [
     "mascot": "Kira",
     "world": "anime",
     "tags": [
-      "loading",
-      "power-up",
       "action",
+      "power-up",
+      "loading",
       "energy",
       "focus"
     ],
@@ -1209,6 +2098,68 @@ export const STICKERS: StickerMeta[] = [
     "version": "0.1.0"
   },
   {
+    "id": "kuro-hype",
+    "name": "Kuro Hype",
+    "componentName": "KuroHype",
+    "description": "Hyped shonen cyber-samurai flashing a cool thumbs-up with glowing star eyes and anime impact sparks for reaction states.",
+    "pack": "kuro",
+    "mascot": "Kuro",
+    "world": "gaming",
+    "tags": [
+      "reaction",
+      "hype",
+      "happy",
+      "like"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1400,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Hype Pop",
+        "tokens": {
+          "primary": "#E11D48",
+          "secondary": "#38BDF8",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FACC15"
+        }
+      },
+      {
+        "id": "arcade",
+        "name": "Arcade Pink",
+        "tokens": {
+          "primary": "#EC4899",
+          "secondary": "#22D3EE",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#38BDF8"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
     "id": "kuro-idle",
     "name": "Kuro Idle",
     "componentName": "KuroIdle",
@@ -1322,6 +2273,192 @@ export const STICKERS: StickerMeta[] = [
           "accent": "#FDE047",
           "ink": "#1E1B4B",
           "fx": "#C084FC"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "kuro-lost",
+    "name": "Kuro Lost",
+    "componentName": "KuroLost",
+    "description": "Deadpan cyber-samurai squinting at an upside-down scroll map with a floating question mark for 404 and empty-state screens.",
+    "pack": "kuro",
+    "mascot": "Kuro",
+    "world": "gaming",
+    "tags": [
+      "empty-state",
+      "404",
+      "confused",
+      "question"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 2000,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Midnight Blade",
+        "tokens": {
+          "primary": "#E11D48",
+          "secondary": "#38BDF8",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FACC15"
+        }
+      },
+      {
+        "id": "cobalt",
+        "name": "Cobalt Mist",
+        "tokens": {
+          "primary": "#2563EB",
+          "secondary": "#38BDF8",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#60A5FA"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "kuro-meditate",
+    "name": "Kuro Meditate",
+    "componentName": "KuroMeditate",
+    "description": "Floating cross-legged cyber-samurai meditating calmly above a glowing katana for idle, sleep, and standby states.",
+    "pack": "kuro",
+    "mascot": "Kuro",
+    "world": "gaming",
+    "tags": [
+      "idle",
+      "sleep",
+      "offline",
+      "maintenance"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 2400,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Zen Indigo",
+        "tokens": {
+          "primary": "#E11D48",
+          "secondary": "#38BDF8",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#38BDF8"
+        }
+      },
+      {
+        "id": "lotus",
+        "name": "Lotus Gold",
+        "tokens": {
+          "primary": "#D97706",
+          "secondary": "#FACC15",
+          "accent": "#FEF08A",
+          "ink": "#1C1917",
+          "fx": "#FBBF24"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "kuro-scout",
+    "name": "Kuro Scout",
+    "componentName": "KuroScout",
+    "description": "Alert shonen cyber-samurai scanning ahead through a glowing holographic visor beam for search and discovery states.",
+    "pack": "kuro",
+    "mascot": "Kuro",
+    "world": "gaming",
+    "tags": [
+      "search",
+      "explore",
+      "filter",
+      "scan"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1700,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Cyber Scout",
+        "tokens": {
+          "primary": "#E11D48",
+          "secondary": "#38BDF8",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#22D3EE"
+        }
+      },
+      {
+        "id": "stealth",
+        "name": "Emerald Ops",
+        "tokens": {
+          "primary": "#10B981",
+          "secondary": "#34D399",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#34D399"
         }
       }
     ],
@@ -1465,10 +2602,10 @@ export const STICKERS: StickerMeta[] = [
     "mascot": "NekoDev",
     "world": "anime",
     "tags": [
-      "loading",
       "action",
       "coding",
       "typing",
+      "loading",
       "ai"
     ],
     "triggers": [
@@ -1706,6 +2843,68 @@ export const STICKERS: StickerMeta[] = [
     "version": "0.1.0"
   },
   {
+    "id": "neko-empty",
+    "name": "NekoDev Empty Box",
+    "componentName": "NekoEmpty",
+    "description": "Puzzled hoodie-wearing cat developer peeking into an empty open box with a floating question mark for 404 and empty-state screens.",
+    "pack": "neko-dev",
+    "mascot": "NekoDev",
+    "world": "anime",
+    "tags": [
+      "empty-state",
+      "404",
+      "confused",
+      "question"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 2000,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Warm Kraft",
+        "tokens": {
+          "primary": "#FF6B9A",
+          "secondary": "#D97706",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FACC15"
+        }
+      },
+      {
+        "id": "slate",
+        "name": "Slate Repo",
+        "tokens": {
+          "primary": "#38BDF8",
+          "secondary": "#64748B",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#38BDF8"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
     "id": "neko-error",
     "name": "NekoDev Error",
     "componentName": "NekoError",
@@ -1757,6 +2956,130 @@ export const STICKERS: StickerMeta[] = [
           "accent": "#FDE047",
           "ink": "#18181B",
           "fx": "#F43F5E"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "neko-lock",
+    "name": "NekoDev Lock",
+    "componentName": "NekoLock",
+    "description": "Focused hoodie-wearing cat developer guarding a laptop showing an encrypted padlock badge for 403 and security states.",
+    "pack": "neko-dev",
+    "mascot": "NekoDev",
+    "world": "anime",
+    "tags": [
+      "security",
+      "403",
+      "locked",
+      "shield"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1600,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Auth Gold",
+        "tokens": {
+          "primary": "#FF6B9A",
+          "secondary": "#38BDF8",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FACC15"
+        }
+      },
+      {
+        "id": "shield",
+        "name": "Cyber Guard",
+        "tokens": {
+          "primary": "#38BDF8",
+          "secondary": "#6366F1",
+          "accent": "#22D3EE",
+          "ink": "#0F172A",
+          "fx": "#38BDF8"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "neko-love",
+    "name": "NekoDev Love",
+    "componentName": "NekoLove",
+    "description": "Delighted hoodie-wearing cat developer with sparkling eyes and floating hearts around a glowing heart screen for reaction and favorite states.",
+    "pack": "neko-dev",
+    "mascot": "NekoDev",
+    "world": "anime",
+    "tags": [
+      "reaction",
+      "love",
+      "happy",
+      "heart"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1600,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Heart Pop",
+        "tokens": {
+          "primary": "#FF6B9A",
+          "secondary": "#EC4899",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#FF4D79"
+        }
+      },
+      {
+        "id": "lavender",
+        "name": "Lavender Love",
+        "tokens": {
+          "primary": "#C084FC",
+          "secondary": "#F472B6",
+          "accent": "#FDE047",
+          "ink": "#1E1B4B",
+          "fx": "#EC4899"
         }
       }
     ],
@@ -1820,6 +3143,68 @@ export const STICKERS: StickerMeta[] = [
           "accent": "#38BDF8",
           "ink": "#18181B",
           "fx": "#FACC15"
+        }
+      }
+    ],
+    "author": {
+      "name": "AniStix Core",
+      "github": "anistix"
+    },
+    "license": "MIT",
+    "version": "0.1.0"
+  },
+  {
+    "id": "neko-wave",
+    "name": "NekoDev Wave",
+    "componentName": "NekoWave",
+    "description": "Cheerful hoodie-wearing cat developer waving hello with a wagging tail and floating code sparkle for onboarding and welcome screens.",
+    "pack": "neko-dev",
+    "mascot": "NekoDev",
+    "world": "anime",
+    "tags": [
+      "welcome",
+      "onboarding",
+      "happy",
+      "wave"
+    ],
+    "triggers": [
+      "loop",
+      "hover",
+      "click",
+      "mount",
+      "inView"
+    ],
+    "defaultTrigger": "loop",
+    "defaultDurationMs": 1500,
+    "viewBox": "0 0 240 240",
+    "paletteTokens": [
+      "primary",
+      "secondary",
+      "accent",
+      "ink",
+      "fx"
+    ],
+    "palettePresets": [
+      {
+        "id": "default",
+        "name": "Dev Neon",
+        "tokens": {
+          "primary": "#FF6B9A",
+          "secondary": "#38BDF8",
+          "accent": "#FACC15",
+          "ink": "#161824",
+          "fx": "#38BDF8"
+        }
+      },
+      {
+        "id": "mint",
+        "name": "Mint Wave",
+        "tokens": {
+          "primary": "#F472B6",
+          "secondary": "#34D399",
+          "accent": "#FDE047",
+          "ink": "#0F172A",
+          "fx": "#34D399"
         }
       }
     ],
