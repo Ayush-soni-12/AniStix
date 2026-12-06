@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { StickerTrigger } from "@anistix/core";
-import { NekoCoding, NekoSuccess, NekoWave } from "@anistix/react";
+import { NekoCoding, NekoSuccess, NekoWave, type StickerTrigger } from "anistix";
 
 const HERO_TRIGGERS: Array<{ id: StickerTrigger; label: string }> = [
   { id: "loop", label: "loop" },
@@ -51,7 +50,7 @@ export function HeroStage() {
             <span className="font-medium text-(--as-text-strong)">
               {componentTag}
             </span>{" "}
-            &#125; from &quot;@anistix/react&quot;;
+            &#125; from &quot;anistix&quot;;
           </div>
           <div className="mt-2">
             <span className="text-(--as-accent)">&lt;{componentTag}</span>

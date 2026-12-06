@@ -17,9 +17,8 @@ import {
   normalizeStickerSize,
   normalizeStickerSpeed,
   resolveStickerIterations,
-  type StickerOptions,
-  type StickerTrigger,
-} from "@anistix/core";
+} from "./runtime";
+import type { StickerOptions, StickerTrigger } from "./types";
 
 export interface StickerProps
   extends StickerOptions,

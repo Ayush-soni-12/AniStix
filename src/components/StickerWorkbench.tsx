@@ -1,16 +1,38 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type {
-  ReducedMotionMode,
-  StickerMeta,
-  StickerPackMeta,
-  StickerTrigger,
-} from "@anistix/core";
-import { STICKER_SVG_SOURCES } from "@/lib/sticker-sources";
-import { STICKER_COMPONENTS } from "@/lib/sticker-registry";
+import { useEffect, useMemo, useState, type ComponentType } from "react";
+import {
+  NekoCoding,
+  NekoCoffee,
+  NekoCompiling,
+  NekoDebug,
+  NekoEmpty,
+  NekoError,
+  NekoLock,
+  NekoLove,
+  NekoSuccess,
+  NekoWave,
+  type ReducedMotionMode,
+  type StickerMeta,
+  type StickerPackMeta,
+  type StickerProps,
+  type StickerTrigger,
+} from "anistix";
 import { CopyButton } from "./CopyButton";
 import { FauxUiMockup, type StageContextMode } from "./FauxUiMockups";
+
+const STICKER_COMPONENTS: Record<string, ComponentType<StickerProps>> = {
+  "neko-wave": NekoWave,
+  "neko-coding": NekoCoding,
+  "neko-compiling": NekoCompiling,
+  "neko-success": NekoSuccess,
+  "neko-error": NekoError,
+  "neko-debug": NekoDebug,
+  "neko-coffee": NekoCoffee,
+  "neko-lock": NekoLock,
+  "neko-empty": NekoEmpty,
+  "neko-love": NekoLove,
+};
 
 interface StickerWorkbenchProps {
   stickers: StickerMeta[];
@@ -162,13 +184,27 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
     }
     props.push(`label="${activeSticker.name}"`);
 
-    return `import { ${activeSticker.componentName} } from "@anistix/react";\n\n<${activeSticker.componentName} ${props.join(" ")} />`;
+    return `import { ${activeSticker.componentName} } from "anistix";\n\n<${activeSticker.componentName} ${props.join(" ")} />`;
   }
 
   const tsxSnippet = buildTsxSnippet();
-  const svgSnippet = activeSticker
-    ? (STICKER_SVG_SOURCES[activeSticker.id] ?? "")
-    : "";
+  const [svgSnippet, setSvgSnippet] = useState("");
+
+  useEffect(() => {
+    if (!activeSticker) return;
+    let cancelled = false;
+    fetch(`/stickers/${activeSticker.id}.svg`)
+      .then((res) => (res.ok ? res.text() : ""))
+      .then((text) => {
+        if (!cancelled) setSvgSnippet(text);
+      })
+      .catch(() => {
+        if (!cancelled) setSvgSnippet("");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeSticker]);
 
   const isMockupContext =
     contextMode === "empty-state" ||

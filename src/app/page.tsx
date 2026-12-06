@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { STICKER_PACKS, STICKERS } from "@anistix/core/manifest";
+import { STICKER_PACKS, STICKERS } from "anistix/manifest";
 import { CopyButton } from "@/components/CopyButton";
 import { HeroStage } from "@/components/HeroStage";
 import { StickerWorkbench } from "@/components/StickerWorkbench";
@@ -30,12 +29,6 @@ export default function Home() {
             >
               Stickers
             </a>
-            <Link
-              href="/studio"
-              className="hover:text-(--as-text-strong) transition-colors"
-            >
-              Studio
-            </Link>
             <a
               href="#architecture"
               className="hover:text-(--as-text-strong) transition-colors"
@@ -45,21 +38,9 @@ export default function Home() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/studio"
-              className="inline-flex h-8.5 items-center rounded-md border border-(--as-accent) bg-(--as-accent-soft) px-2.5 font-mono text-[11px] font-medium text-(--as-accent) hover:brightness-110 transition-all"
-            >
-              Create Studio
-            </Link>
-            <Link
-              href="/prototype"
-              className="hidden sm:inline-flex h-8.5 items-center rounded-md border border-(--as-line) bg-(--as-surface) px-2.5 font-mono text-[11px] font-medium text-(--as-text-strong) hover:bg-(--as-chrome) transition-colors"
-            >
-              Hybrid Lab
-            </Link>
             <CopyButton
-              text="pnpm add @anistix/react"
-              label="pnpm add @anistix/react"
+              text="pnpm add anistix"
+              label="pnpm add anistix"
               copiedLabel="Copied install"
               className="hidden sm:inline-flex font-mono"
             />
@@ -102,8 +83,8 @@ export default function Home() {
                   Explore Stickers ({STICKERS.length})
                 </a>
                 <CopyButton
-                  text="pnpm add @anistix/react"
-                  label="pnpm add @anistix/react"
+                  text="pnpm add anistix"
+                  label="pnpm add anistix"
                   className="h-10 px-4 font-mono"
                 />
               </div>
