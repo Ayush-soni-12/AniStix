@@ -2,16 +2,19 @@ import { CopyButton } from "@/components/CopyButton";
 import { HeroStage } from "@/components/HeroStage";
 import { StickerWorkbench } from "@/components/StickerWorkbench";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import Image from "next/image";
 
 export default function Home() {
   return (
     <div className="min-h-full flex flex-col">
-      <header className="sticky top-0 z-30 h-16 border-b border-as-line-faint bg-background/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 h-16 border-b border-as-line-faint bg-as-surface/95 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <img
+            <Image
               src="/icon.svg"
               alt="AniStix logo"
+              height={32}
+              width={32}
               className="size-8 rounded-lg"
             />
             <span className="text-lg font-bold tracking-tight text-as-text-strong">
@@ -21,28 +24,28 @@ export default function Home() {
 
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-6 text-xs font-medium text-as-text sm:flex"
+            className="hidden items-center gap-1 rounded-full bg-as-well p-1 text-xs font-medium text-as-text sm:flex"
           >
             <a
               href="#workbench"
-              className="hover:text-as-text-strong transition-colors"
+              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong transition-colors"
             >
               Stickers
             </a>
             <a
               href="#architecture"
-              className="hover:text-as-text-strong transition-colors"
+              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong transition-colors"
             >
               Architecture
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <CopyButton
               text="pnpm add anistix"
               label="pnpm add anistix"
               copiedLabel="Copied install"
-              className="hidden sm:inline-flex font-mono"
+              className="hidden sm:inline-flex rounded-full font-mono"
             />
             <ThemeToggle />
           </div>
@@ -54,14 +57,6 @@ export default function Home() {
           <div className="rounded-2xl border border-as-line-faint bg-as-surface p-6 sm:p-8">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-as-line-faint bg-background px-3 py-1 font-mono text-xs uppercase tracking-wider text-as-text-strong">
-                  <span
-                    className="size-2 rounded-full bg-as-accent"
-                    aria-hidden="true"
-                  />
-                  Curated Sticker Playlist
-                </div>
-
                 <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-as-text-strong sm:text-5xl leading-tight">
                   Anime stickers on repeat for your UI.
                 </h1>
