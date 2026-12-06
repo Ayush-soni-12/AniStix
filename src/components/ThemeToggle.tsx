@@ -1,106 +1,37 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
-
-const STORAGE_KEY = "anistix-color-scheme";
-
-function getEffectiveScheme(): "light" | "dark" {
-  if (typeof document === "undefined") return "light";
-  const attr = document.documentElement.getAttribute("data-theme");
-  if (attr === "light" || attr === "dark") return attr;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
-function subscribeScheme(callback: () => void): () => void {
-  if (typeof window === "undefined") return () => {};
-
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const observer = new MutationObserver(() => callback());
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
-
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) {
-      const meta = document.querySelector('meta[name="color-scheme"]');
-      if (e.newValue === "light" || e.newValue === "dark") {
-        document.documentElement.setAttribute("data-theme", e.newValue);
-        meta?.setAttribute("content", e.newValue);
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        meta?.setAttribute("content", "light dark");
-      }
-      callback();
-    }
-  };
-
-  media.addEventListener("change", callback);
-  window.addEventListener("storage", onStorage);
-
-  return () => {
-    observer.disconnect();
-    media.removeEventListener("change", callback);
-    window.removeEventListener("storage", onStorage);
-  };
-}
+import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const effective = useSyncExternalStore(
-    subscribeScheme,
-    getEffectiveScheme,
-    () => "light"
+  const [dark, setDark] = useState(
+    () => typeof window !== "undefined" && localStorage.getItem("theme") === "dark"
   );
 
-  const toggle = useCallback(() => {
-    const current = getEffectiveScheme();
-    const target: "light" | "dark" = current === "dark" ? "light" : "dark";
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const systemScheme = systemDark ? "dark" : "light";
-    const meta = document.querySelector('meta[name="color-scheme"]');
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
 
-    if (target === systemScheme) {
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignore storage errors
-      }
-      document.documentElement.removeAttribute("data-theme");
-      meta?.setAttribute("content", "light dark");
-    } else {
-      try {
-        localStorage.setItem(STORAGE_KEY, target);
-      } catch {
-        // Ignore storage errors
-      }
-      document.documentElement.setAttribute("data-theme", target);
-      meta?.setAttribute("content", target);
-    }
-  }, []);
-
-  const nextLabel =
-    effective === "dark" ? "Switch to light theme" : "Switch to dark theme";
+  function toggle() {
+    const next = !dark;
+    setDark(next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+  }
 
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={nextLabel}
-      title={nextLabel}
+      aria-label="Toggle theme"
       className="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-(--as-line) bg-(--as-surface) px-2.5 text-xs font-medium text-(--as-text-strong) transition-colors hover:bg-(--as-chrome) cursor-pointer"
     >
       <span
         aria-hidden="true"
+        suppressHydrationWarning
         className="inline-block size-2.5 rounded-full border border-(--as-line)"
-        style={{
-          background:
-            effective === "dark" ? "var(--as-accent-2)" : "var(--as-text-strong)",
-        }}
+        style={{ background: dark ? "var(--as-accent-2)" : "var(--as-text-strong)" }}
       />
-      <span className="font-mono text-[11px] uppercase tracking-wider">
-        {effective === "dark" ? "Dark" : "Light"}
+      <span suppressHydrationWarning className="font-mono text-[11px] uppercase tracking-wider">
+        {dark ? "Dark" : "Light"}
       </span>
     </button>
   );

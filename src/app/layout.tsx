@@ -18,21 +18,12 @@ export const metadata: Metadata = {
     "Open-source, tree-shakeable animated anime character stickers for React and the web. Preview, customize, copy TSX, or download sanitized SVGs.",
 };
 
-const COLOR_SCHEME_INIT_SCRIPT = `try{var s=localStorage.getItem("anistix-color-scheme");if(s==="light"||s==="dark"){document.documentElement.setAttribute("data-theme",s);document.querySelector('meta[name="color-scheme"]').setAttribute("content",s);}}catch(e){}`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
     >
-      <head>
-        <meta name="color-scheme" content="light dark" />
-        <script
-          dangerouslySetInnerHTML={{ __html: COLOR_SCHEME_INIT_SCRIPT }}
-        />
-      </head>
       <body className="min-h-full flex flex-col selection:bg-(--as-accent-soft) selection:text-(--as-text-strong)">
         {children}
       </body>

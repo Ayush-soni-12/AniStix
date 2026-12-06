@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+  --background: #faf8f4;
+  --foreground: #3d404d;
 
-  --as-canvas: #faf8f4;
+  --as-canvas: var(--background);
   --as-surface: #ffffff;
   --as-chrome: #f2efe9;
   --as-well: #efece4;
@@ -24,52 +26,12 @@
   --as-shadow-satellite: 0 1px 0 var(--as-line), 0 14px 32px -10px rgba(18, 19, 26, 0.22);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --as-canvas: #0e0f13;
-    --as-surface: #161820;
-    --as-chrome: #1c1f29;
-    --as-well: #111319;
-    --as-raised: #222633;
-    --as-line: rgba(255, 255, 255, 0.15);
-    --as-line-faint: rgba(255, 255, 255, 0.08);
-    --as-text-strong: #f4f5f7;
-    --as-text: #b5b9c6;
-    --as-text-faint: #84899b;
-    --as-accent: #ff4d79;
-    --as-accent-soft: rgba(255, 77, 121, 0.18);
-    --as-bar: rgba(255, 255, 255, 0.11);
-
-    --as-shadow-ground: 0 0 0 1px var(--as-line), 0 10px 26px -10px rgba(0, 0, 0, 0.55);
-    --as-shadow-hero: 0 0 0 1px var(--as-line), 0 24px 48px -16px rgba(0, 0, 0, 0.7);
-    --as-shadow-satellite: 0 0 0 1px var(--as-line), 0 16px 36px -10px rgba(0, 0, 0, 0.8);
-  }
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --as-canvas: #faf8f4;
-  --as-surface: #ffffff;
-  --as-chrome: #f2efe9;
-  --as-well: #efece4;
-  --as-raised: #ffffff;
-  --as-line: rgba(18, 19, 26, 0.16);
-  --as-line-faint: rgba(18, 19, 26, 0.08);
-  --as-text-strong: #12131a;
-  --as-text: #3d404d;
-  --as-text-faint: #6c7080;
-  --as-accent: #ff3d6e;
-  --as-accent-soft: rgba(255, 61, 110, 0.12);
-  --as-bar: rgba(18, 19, 26, 0.1);
-
-  --as-shadow-ground: 0 1px 0 var(--as-line), 0 8px 24px -8px rgba(18, 19, 26, 0.08);
-  --as-shadow-hero: 0 1px 0 var(--as-line), 0 20px 44px -16px rgba(18, 19, 26, 0.18);
-  --as-shadow-satellite: 0 1px 0 var(--as-line), 0 14px 32px -10px rgba(18, 19, 26, 0.22);
-}
-
-:root[data-theme="dark"] {
+:root.dark {
   color-scheme: dark;
-  --as-canvas: #0e0f13;
+  --background: #0e0f13;
+  --foreground: #b5b9c6;
+
+  --as-canvas: var(--background);
   --as-surface: #161820;
   --as-chrome: #1c1f29;
   --as-well: #111319;
@@ -89,13 +51,15 @@
 }
 
 @theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background-color: var(--as-canvas);
-  color: var(--as-text);
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   accent-color: var(--as-accent);
 }
