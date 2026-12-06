@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { NekoCoding, NekoSuccess, NekoWave, type StickerTrigger } from "anistix";
+import { NekoCoding, NekoSuccess, NekoWave } from "anistix";
 
-const HERO_TRIGGERS: Array<{ id: StickerTrigger; label: string }> = [
+type HeroTrigger = "loop" | "hover" | "click";
+
+const HERO_TRIGGERS: Array<{ id: HeroTrigger; label: string }> = [
   { id: "loop", label: "loop" },
   { id: "hover", label: "hover" },
   { id: "click", label: "click" },
 ];
 
 export function HeroStage() {
-  const [activeTrigger, setActiveTrigger] = useState<StickerTrigger>("loop");
+  const [activeTrigger, setActiveTrigger] = useState<HeroTrigger>("loop");
   const [activeSticker, setActiveSticker] = useState<"wave" | "power" | "victory">("wave");
 
   const componentTag =
@@ -27,7 +29,7 @@ export function HeroStage() {
     >
       {/* Stageshow Corner-Bleed Hero Window (sits in upper-left, satellite covers only lower-right filler) */}
       <div
-        className="rounded-xl border border-(--as-line) bg-(--as-surface) sm:absolute sm:left-6 sm:top-6 sm:right-[-28px] sm:bottom-[-28px] sm:rounded-tl-xl sm:rounded-tr-none sm:rounded-b-none"
+        className="rounded-xl border border-(--as-line) bg-(--as-surface) sm:absolute sm:left-6 sm:top-6 sm:right-7 sm:bottom-7 sm:rounded-tl-xl sm:rounded-tr-none sm:rounded-b-none"
         style={{ boxShadow: "var(--as-shadow-hero)" }}
       >
         {/* Window Chrome */}
@@ -95,7 +97,7 @@ export function HeroStage() {
 
       {/* Straddling Satellite Card — placed cleanly on lower-right over quiet space */}
       <div
-        className="z-10 w-full rounded-xl border border-(--as-line) bg-(--as-raised) p-3 sm:absolute sm:bottom-4 sm:right-4 sm:w-[228px]"
+        className="z-10 w-full rounded-xl border border-(--as-line) bg-(--as-raised) p-3 sm:absolute sm:bottom-4 sm:right-4 sm:w-57"
         style={{ boxShadow: "var(--as-shadow-satellite)" }}
       >
         <div className="flex items-center justify-between gap-2 pb-2">
@@ -130,27 +132,15 @@ export function HeroStage() {
           </div>
         </div>
 
-        <div className="flex h-[138px] items-center justify-center rounded-lg border border-(--as-line-faint) bg-(--as-well)">
+        <div className="flex h-34.5 items-center justify-center rounded-lg border border-(--as-line-faint) bg-(--as-well)">
           {activeSticker === "wave" && (
-            <NekoWave
-              size={122}
-              trigger={activeTrigger}
-              label="NekoDev waving hello"
-            />
+            <NekoWave size={122} aria-label="NekoDev waving hello" />
           )}
           {activeSticker === "power" && (
-            <NekoCoding
-              size={122}
-              trigger={activeTrigger}
-              label="NekoDev coding"
-            />
+            <NekoCoding size={122} aria-label="NekoDev coding" />
           )}
           {activeSticker === "victory" && (
-            <NekoSuccess
-              size={122}
-              trigger={activeTrigger}
-              label="NekoDev celebrating success"
-            />
+            <NekoSuccess size={122} aria-label="NekoDev celebrating success" />
           )}
         </div>
       </div>

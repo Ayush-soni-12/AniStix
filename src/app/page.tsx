@@ -1,4 +1,3 @@
-import { STICKER_PACKS, STICKERS } from "anistix/manifest";
 import { CopyButton } from "@/components/CopyButton";
 import { HeroStage } from "@/components/HeroStage";
 import { StickerWorkbench } from "@/components/StickerWorkbench";
@@ -7,15 +6,11 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 export default function Home() {
   return (
     <div className="min-h-full flex flex-col">
-      {/* Sticky Minimal Header (56px) */}
       <header className="sticky top-0 z-30 h-14 border-b border-(--as-line) bg-(--as-canvas)/90 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center">
             <span className="text-base font-bold tracking-tight text-(--as-text-strong)">
               AniStix
-            </span>
-            <span className="rounded border border-(--as-line) bg-(--as-surface) px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-(--as-text-faint)">
-              v0.1 // Anime
             </span>
           </div>
 
@@ -50,7 +45,6 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        {/* Hero Section with Stageshow Corner-Bleed + Satellite Stage */}
         <section className="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 lg:pt-14">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
             <div>
@@ -80,7 +74,7 @@ export default function Home() {
                   href="#workbench"
                   className="inline-flex h-10 items-center justify-center rounded-md bg-(--as-accent) px-4 text-sm font-medium text-white transition-all hover:brightness-110"
                 >
-                  Explore Stickers ({STICKERS.length})
+                  Explore Stickers
                 </a>
                 <CopyButton
                   text="pnpm add anistix"
@@ -100,10 +94,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Interactive Pack Grid + Playground Workbench */}
-        <StickerWorkbench stickers={STICKERS} packs={STICKER_PACKS} />
+        <StickerWorkbench />
 
-        {/* Lightweight Architecture Strip */}
         <section
           id="architecture"
           className="mx-auto max-w-6xl px-4 pb-14 sm:px-6"
