@@ -22,15 +22,15 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Toggle theme"
-      className="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-(--as-line) bg-(--as-surface) px-2.5 text-xs font-medium text-(--as-text-strong) transition-colors hover:bg-(--as-chrome) cursor-pointer"
+      className="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-as-line bg-as-surface px-2.5 text-xs font-medium text-as-text-strong transition-colors hover:bg-as-chrome cursor-pointer"
     >
       <span
         aria-hidden="true"
         suppressHydrationWarning
-        className="inline-block size-2.5 rounded-full border border-(--as-line)"
-        style={{ background: dark ? "var(--as-accent-2)" : "var(--as-text-strong)" }}
+        className="inline-block size-2.5 rounded-full border border-as-line"
+        style={{ background: dark ? "varas-accent-2" : "varas-text-strong" }}
       />
-      <span suppressHydrationWarning className="font-mono text-[11px] uppercase tracking-wider">
+      <span suppressHydrationWarning className="font-mono text-xs uppercase tracking-wider">
         {dark ? "Dark" : "Light"}
       </span>
     </button>

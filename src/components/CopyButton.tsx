@@ -39,8 +39,8 @@ export function CopyButton({
 
   const baseStyles =
     variant === "primary"
-      ? "bg-(--as-accent) text-(--as-accent-text) border-transparent hover:brightness-110"
-      : "bg-(--as-surface) text-(--as-text-strong) border-(--as-line) hover:bg-(--as-chrome)";
+      ? "bg-as-accent text-as-accent-text border-transparent hover:brightness-110"
+      : "bg-as-surface text-as-text-strong border-as-line hover:bg-as-chrome";
 
   return (
     <button
@@ -48,7 +48,7 @@ export function CopyButton({
       onClick={handleCopy}
       className={`inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors cursor-pointer ${baseStyles} ${className}`}
     >
-      <span className="font-mono text-[11px]">{copied ? "✓" : "⧉"}</span>
+      <span className="font-mono text-xs">{copied ? "✓" : "⧉"}</span>
       <span>{copied ? copiedLabel : label}</span>
     </button>
   );
