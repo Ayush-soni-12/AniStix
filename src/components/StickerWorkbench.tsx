@@ -60,7 +60,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
   const [activeTag, setActiveTag] = useState<string>("all");
   const [gridLivePlay, setGridLivePlay] = useState(true);
   const [selectedId, setSelectedId] = useState<string>(
-    stickers[0]?.id ?? "kira-wave"
+    stickers[0]?.id ?? "neko-wave"
   );
 
   // Playground state
@@ -191,7 +191,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
         ? "as-ground-studio"
         : contextMode === "grid"
           ? "as-checkerboard"
-          : "bg-[var(--as-well)] as-halftone";
+          : "bg-(--as-well) as-halftone";
 
   const stickerElement = ActiveComponent ? (
     <ActiveComponent
@@ -212,24 +212,24 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
       className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:py-14"
     >
       {/* Section header */}
-      <div className="flex flex-col gap-4 border-b border-[var(--as-line)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-(--as-line) pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--as-line)] bg-[var(--as-surface)] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-(--as-line) bg-(--as-surface) px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
             <span
-              className="size-1.5 rounded-full bg-[var(--as-accent)]"
+              className="size-1.5 rounded-full bg-(--as-accent)"
               aria-hidden="true"
             />
             {packInfo
               ? `Pack 0${selectedPackIndex + 1} // ${packInfo.world}`
               : `${packs.length} Packs // anime · sci-fi · gaming`}
           </div>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--as-text-strong)] sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-(--as-text-strong) sm:text-3xl">
             {packInfo ? packInfo.name : "Original Mascot Packs"}
           </h2>
-          <p className="mt-1 max-w-xl text-sm text-[var(--as-text)]">
+          <p className="mt-1 max-w-xl text-sm text-(--as-text)">
             {packInfo
               ? packInfo.tagline
-              : "Switch between Ignis, Kira, BIT-01, Kuro, and NekoDev, or browse all stickers together."}
+              : "Browse the NekoDev anime sticker pack — coding, compiling, debugging, coffee breaks, and build results."}
           </p>
         </div>
 
@@ -242,17 +242,17 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search stickers..."
               aria-label="Search stickers"
-              className="h-8.5 w-48 rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-3 text-xs text-[var(--as-text-strong)] placeholder:text-[var(--as-text-faint)] focus:outline-2 focus:outline-offset-1 focus:outline-[var(--as-accent)] sm:w-56"
+              className="h-8.5 w-48 rounded-md border border-(--as-line) bg-(--as-surface) px-3 text-xs text-(--as-text-strong) placeholder:text-(--as-text-faint) focus:outline-2 focus:outline-offset-1 focus:outline-(--as-accent) sm:w-56"
             />
           </div>
           <button
             type="button"
             onClick={() => setGridLivePlay((v) => !v)}
-            className="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-3 text-xs font-medium text-[var(--as-text-strong)] hover:bg-[var(--as-chrome)] cursor-pointer"
+            className="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-(--as-line) bg-(--as-surface) px-3 text-xs font-medium text-(--as-text-strong) hover:bg-(--as-chrome) cursor-pointer"
           >
             <span
               className={`size-2 rounded-full ${
-                gridLivePlay ? "bg-emerald-500" : "bg-[var(--as-text-faint)]"
+                gridLivePlay ? "bg-emerald-500" : "bg-(--as-text-faint)"
               }`}
               aria-hidden="true"
             />
@@ -272,8 +272,8 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
           onClick={() => handleSelectPack("all")}
           className={`h-8 rounded-lg border px-3 font-mono text-xs transition-colors cursor-pointer ${
             activePack === "all"
-              ? "border-transparent bg-[var(--as-accent)] text-white"
-              : "border-[var(--as-line)] bg-[var(--as-surface)] text-[var(--as-text-strong)] hover:bg-[var(--as-chrome)]"
+              ? "border-transparent bg-(--as-accent) text-white"
+              : "border-(--as-line) bg-(--as-surface) text-(--as-text-strong) hover:bg-(--as-chrome)"
           }`}
         >
           All Packs ({stickers.length})
@@ -287,8 +287,8 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
               onClick={() => handleSelectPack(pack.id)}
               className={`h-8 rounded-lg border px-3 font-mono text-xs transition-colors cursor-pointer ${
                 active
-                  ? "border-transparent bg-[var(--as-accent)] text-white"
-                  : "border-[var(--as-line)] bg-[var(--as-surface)] text-[var(--as-text-strong)] hover:bg-[var(--as-chrome)]"
+                  ? "border-transparent bg-(--as-accent) text-white"
+                  : "border-(--as-line) bg-(--as-surface) text-(--as-text-strong) hover:bg-(--as-chrome)"
               }`}
             >
               {pack.mascot} ({pack.stickerIds.length})
@@ -315,10 +315,10 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
               onClick={() => setActiveTag(tag)}
               className={`inline-flex h-7 items-center gap-1 rounded-full border px-3 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                 active
-                  ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)] cursor-pointer"
+                  ? "border-transparent bg-(--as-text-strong) text-(--as-surface) cursor-pointer"
                   : disabled
-                    ? "border-[var(--as-line-faint)] bg-[var(--as-surface)] text-[var(--as-text-faint)] opacity-45 cursor-not-allowed"
-                    : "border-[var(--as-line)] bg-[var(--as-surface)] text-[var(--as-text)] hover:bg-[var(--as-chrome)] cursor-pointer"
+                    ? "border-(--as-line-faint) bg-(--as-surface) text-(--as-text-faint) opacity-45 cursor-not-allowed"
+                    : "border-(--as-line) bg-(--as-surface) text-(--as-text) hover:bg-(--as-chrome) cursor-pointer"
               }`}
             >
               <span>{tag}</span>
@@ -333,8 +333,8 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
         {/* Left: Sticker Grid */}
         <div>
           {filteredStickers.length === 0 ? (
-            <div className="flex min-h-[260px] flex-col items-center justify-center rounded-[12px] border border-dashed border-[var(--as-line)] bg-[var(--as-surface)] p-6 text-center">
-              <p className="text-sm font-medium text-[var(--as-text-strong)]">
+            <div className="flex min-h-65 flex-col items-center justify-center rounded-xl border border-dashed border-(--as-line) bg-(--as-surface) p-6 text-center">
+              <p className="text-sm font-medium text-(--as-text-strong)">
                 No stickers match &quot;{search || activeTag}&quot;
               </p>
               <button
@@ -344,7 +344,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                   setActiveTag("all");
                   setActivePack("all");
                 }}
-                className="mt-3 rounded-md border border-[var(--as-line)] bg-[var(--as-well)] px-3 py-1.5 text-xs font-medium text-[var(--as-text-strong)] cursor-pointer"
+                className="mt-3 rounded-md border border-(--as-line) bg-(--as-well) px-3 py-1.5 text-xs font-medium text-(--as-text-strong) cursor-pointer"
               >
                 Reset filters
               </button>
@@ -360,14 +360,14 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                     key={sticker.id}
                     type="button"
                     onClick={() => selectSticker(sticker)}
-                    className={`group flex flex-col overflow-hidden rounded-[12px] border text-left transition-all cursor-pointer ${
+                    className={`group flex flex-col overflow-hidden rounded-xl border text-left transition-all cursor-pointer ${
                       isSelected
-                        ? "border-[var(--as-accent)] bg-[var(--as-surface)] ring-2 ring-[var(--as-accent-soft)]"
-                        : "border-[var(--as-line)] bg-[var(--as-surface)] hover:border-[var(--as-text-faint)]"
+                        ? "border-(--as-accent) bg-(--as-surface) ring-2 ring-(--as-accent-soft)"
+                        : "border-(--as-line) bg-(--as-surface) hover:border-(--as-text-faint)"
                     }`}
                     style={{ boxShadow: "var(--as-shadow-ground)" }}
                   >
-                    <div className="flex h-[156px] w-full items-center justify-center bg-[var(--as-well)] p-4">
+                    <div className="flex h-[156px] w-full items-center justify-center bg-(--as-well) p-4">
                       {Comp && (
                         <Comp
                           size={112}
@@ -376,20 +376,20 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                         />
                       )}
                     </div>
-                    <div className="flex items-center justify-between gap-2 border-t border-[var(--as-line-faint)] px-3.5 py-2.5">
+                    <div className="flex items-center justify-between gap-2 border-t border-(--as-line-faint) px-3.5 py-2.5">
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-[var(--as-text-strong)]">
+                        <div className="truncate text-sm font-semibold text-(--as-text-strong)">
                           {sticker.name}
                         </div>
-                        <div className="truncate font-mono text-[11px] text-[var(--as-text-faint)]">
+                        <div className="truncate font-mono text-[11px] text-(--as-text-faint)">
                           &lt;{sticker.componentName} /&gt;
                         </div>
                       </div>
                       <span
                         className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] uppercase ${
                           isSelected
-                            ? "bg-[var(--as-accent)] text-white"
-                            : "bg-[var(--as-well)] text-[var(--as-text-faint)]"
+                            ? "bg-(--as-accent) text-white"
+                            : "bg-(--as-well) text-(--as-text-faint)"
                         }`}
                       >
                         {primaryCategory}
@@ -405,11 +405,11 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
         {/* Right: Interactive Playground */}
         {activeSticker && (
           <div
-            className="rounded-[14px] border border-[var(--as-line)] bg-[var(--as-surface)] overflow-hidden"
+            className="rounded-[14px] border border-(--as-line) bg-(--as-surface) overflow-hidden"
             style={{ boxShadow: "var(--as-shadow-ground)" }}
           >
             {/* Playground Top Bar: Ground / UI Context Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--as-line-faint)] bg-[var(--as-chrome)] px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--as-line-faint) bg-(--as-chrome) px-4 py-2.5">
               <div className="flex flex-wrap items-center gap-1">
                 {CONTEXT_MODES.map((mode) => (
                   <button
@@ -418,8 +418,8 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                     onClick={() => setContextMode(mode.id)}
                     className={`rounded px-2 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
                       contextMode === mode.id
-                        ? "bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                        : "text-[var(--as-text)] hover:bg-[var(--as-surface)]"
+                        ? "bg-(--as-text-strong) text-(--as-surface)"
+                        : "text-(--as-text) hover:bg-(--as-surface)"
                     }`}
                   >
                     {mode.label}
@@ -429,7 +429,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
               <button
                 type="button"
                 onClick={() => setReplayKey((k) => k + 1)}
-                className="rounded border border-[var(--as-line)] bg-[var(--as-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--as-text-strong)] hover:bg-[var(--as-well)] cursor-pointer"
+                className="rounded border border-(--as-line) bg-(--as-surface) px-2.5 py-1 font-mono text-[11px] text-(--as-text-strong) hover:bg-(--as-well) cursor-pointer"
               >
                 ↻ Replay
               </button>
@@ -448,12 +448,12 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                 <div className="flex flex-col items-center justify-center gap-3">
                   {stickerElement}
                   {trigger === "hover" && (
-                    <span className="rounded-full border border-[var(--as-line)] bg-[var(--as-surface)]/90 px-2.5 py-0.5 font-mono text-[10px] text-[var(--as-text-faint)]">
+                    <span className="rounded-full border border-(--as-line) bg-(--as-surface)/90 px-2.5 py-0.5 font-mono text-[10px] text-(--as-text-faint)">
                       Hover or focus sticker to animate
                     </span>
                   )}
                   {trigger === "click" && (
-                    <span className="rounded-full border border-[var(--as-line)] bg-[var(--as-surface)]/90 px-2.5 py-0.5 font-mono text-[10px] text-[var(--as-text-faint)]">
+                    <span className="rounded-full border border-(--as-line) bg-(--as-surface)/90 px-2.5 py-0.5 font-mono text-[10px] text-(--as-text-faint)">
                       Click sticker to trigger animation
                     </span>
                   )}
@@ -462,29 +462,29 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
             </div>
 
             {/* Controls Panel */}
-            <div className="border-t border-[var(--as-line-faint)] p-4 sm:p-5 space-y-4">
+            <div className="border-t border-(--as-line-faint) p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-base font-semibold text-[var(--as-text-strong)]">
+                  <h3 className="text-base font-semibold text-(--as-text-strong)">
                     {activeSticker.name}
                   </h3>
-                  <p className="mt-0.5 text-xs text-[var(--as-text)]">
+                  <p className="mt-0.5 text-xs text-(--as-text)">
                     {activeSticker.description}
                   </p>
                 </div>
-                <span className="rounded border border-[var(--as-line)] bg-[var(--as-well)] px-2 py-0.5 font-mono text-[10px] text-[var(--as-text-faint)]">
+                <span className="rounded border border-(--as-line) bg-(--as-well) px-2 py-0.5 font-mono text-[10px] text-(--as-text-faint)">
                   {activeSticker.license} · {activeSticker.defaultDurationMs}ms
                 </span>
               </div>
 
               {/* Sliders: Size & Speed */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <label className="flex flex-col gap-1.5 rounded-lg border border-[var(--as-line-faint)] bg-[var(--as-well)] p-3">
+                <label className="flex flex-col gap-1.5 rounded-lg border border-(--as-line-faint) bg-(--as-well) p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[var(--as-text-strong)]">
+                    <span className="font-medium text-(--as-text-strong)">
                       Size
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--as-text-faint)]">
+                    <span className="font-mono text-[11px] text-(--as-text-faint)">
                       {size}px
                     </span>
                   </div>
@@ -498,12 +498,12 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                   />
                 </label>
 
-                <label className="flex flex-col gap-1.5 rounded-lg border border-[var(--as-line-faint)] bg-[var(--as-well)] p-3">
+                <label className="flex flex-col gap-1.5 rounded-lg border border-(--as-line-faint) bg-(--as-well) p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[var(--as-text-strong)]">
+                    <span className="font-medium text-(--as-text-strong)">
                       Speed
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--as-text-faint)]">
+                    <span className="font-mono text-[11px] text-(--as-text-faint)">
                       {speed.toFixed(2)}x
                     </span>
                   </div>
@@ -520,7 +520,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
 
               {/* Trigger + Loop + Reduced Motion */}
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[var(--as-line)] bg-[var(--as-well)] p-1">
+                <div className="flex flex-wrap items-center gap-1 rounded-lg border border-(--as-line) bg-(--as-well) p-1">
                   {TRIGGERS.map((item) => (
                     <button
                       key={item}
@@ -532,8 +532,8 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                       }}
                       className={`rounded-md px-2 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
                         trigger === item
-                          ? "bg-[var(--as-surface)] text-[var(--as-text-strong)] shadow-xs"
-                          : "text-[var(--as-text-faint)] hover:text-[var(--as-text-strong)]"
+                          ? "bg-(--as-surface) text-(--as-text-strong) shadow-xs"
+                          : "text-(--as-text-faint) hover:text-(--as-text-strong)"
                       }`}
                     >
                       {item}
@@ -542,7 +542,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--as-text-strong)] cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 text-xs font-medium text-(--as-text-strong) cursor-pointer">
                     <input
                       type="checkbox"
                       checked={loop}
@@ -557,7 +557,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                     onChange={(e) =>
                       setReducedMotion(e.target.value as ReducedMotionMode)
                     }
-                    className="h-7 rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-2 font-mono text-[11px] text-[var(--as-text-strong)]"
+                    className="h-7 rounded-md border border-(--as-line) bg-(--as-surface) px-2 font-mono text-[11px] text-(--as-text-strong)"
                   >
                     <option value="auto">RM: auto</option>
                     <option value="never">RM: force play</option>
@@ -569,7 +569,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
               {/* Palette Presets */}
               {activeSticker.palettePresets.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                     Palette:
                   </span>
                   {activeSticker.palettePresets.map((preset) => {
@@ -581,8 +581,8 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                         onClick={() => setPresetId(preset.id)}
                         className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors cursor-pointer ${
                           isCurrent
-                            ? "border-[var(--as-accent)] bg-[var(--as-accent-soft)] text-[var(--as-text-strong)]"
-                            : "border-[var(--as-line)] bg-[var(--as-surface)] text-[var(--as-text)] hover:bg-[var(--as-chrome)]"
+                            ? "border-(--as-accent) bg-(--as-accent-soft) text-(--as-text-strong)"
+                            : "border-(--as-line) bg-(--as-surface) text-(--as-text) hover:bg-(--as-chrome)"
                         }`}
                       >
                         <span
@@ -598,8 +598,8 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
               )}
 
               {/* Generated Code Snippet */}
-              <div className="overflow-hidden rounded-lg border border-[var(--as-line)] bg-[var(--as-well)]">
-                <pre className="overflow-x-auto p-3 font-mono text-[11px] leading-5 text-[var(--as-text-strong)]">
+              <div className="overflow-hidden rounded-lg border border-(--as-line) bg-(--as-well)">
+                <pre className="overflow-x-auto p-3 font-mono text-[11px] leading-5 text-(--as-text-strong)">
                   <code>{tsxSnippet}</code>
                 </pre>
               </div>
@@ -615,7 +615,7 @@ export function StickerWorkbench({ stickers, packs }: StickerWorkbenchProps) {
                 <a
                   href={`/stickers/${activeSticker.id}.svg`}
                   download={`${activeSticker.id}.svg`}
-                  className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-3 text-xs font-medium text-[var(--as-text-strong)] hover:bg-[var(--as-chrome)]"
+                  className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border border-(--as-line) bg-(--as-surface) px-3 text-xs font-medium text-(--as-text-strong) hover:bg-(--as-chrome)"
                 >
                   <span className="font-mono text-[11px]">↓</span>
                   <span>Download SVG</span>

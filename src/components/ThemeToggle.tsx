@@ -89,11 +89,11 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={nextLabel}
       title={nextLabel}
-      className="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-2.5 text-xs font-medium text-[var(--as-text-strong)] transition-colors hover:bg-[var(--as-chrome)] cursor-pointer"
+      className="inline-flex h-8.5 items-center gap-1.5 rounded-md border border-(--as-line) bg-(--as-surface) px-2.5 text-xs font-medium text-(--as-text-strong) transition-colors hover:bg-(--as-chrome) cursor-pointer"
     >
       <span
         aria-hidden="true"
-        className="inline-block size-2.5 rounded-full border border-[var(--as-line)]"
+        className="inline-block size-2.5 rounded-full border border-(--as-line)"
         style={{
           background:
             effective === "dark" ? "var(--as-accent-2)" : "var(--as-text-strong)",

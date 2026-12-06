@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: COLOR_SCHEME_INIT_SCRIPT }}
         />
       </head>
-      <body className="min-h-full flex flex-col selection:bg-[var(--as-accent-soft)] selection:text-[var(--as-text-strong)]">
+      <body className="min-h-full flex flex-col selection:bg-(--as-accent-soft) selection:text-(--as-text-strong)">
         {children}
       </body>
     </html>

@@ -11,23 +11,23 @@ export function StudioWorkspace() {
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
-      <div className="flex flex-col gap-4 border-b border-[var(--as-line)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-(--as-line) pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--as-line)] bg-[var(--as-surface)] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-(--as-line) bg-(--as-surface) px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
             <span
-              className="size-1.5 rounded-full bg-[var(--as-accent)]"
+              className="size-1.5 rounded-full bg-(--as-accent)"
               aria-hidden="true"
             />
             {mode === "mixer"
               ? "Phase 1 // Mascot Mixer & Palette Studio"
               : "Phase 2 // Bring Your Own SVG Animator"}
           </div>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--as-text-strong)] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-(--as-text-strong) sm:text-3xl">
             {mode === "mixer"
               ? "Build Your Own AniStix Sticker"
               : "Animate Any Custom SVG"}
           </h1>
-          <p className="mt-1 max-w-2xl text-sm text-[var(--as-text)]">
+          <p className="mt-1 max-w-2xl text-sm text-(--as-text)">
             {mode === "mixer"
               ? "Mix a mascot base, facial expression, prop overlay, motion rig, and custom 5-token palette—then export a React component or standalone SVG."
               : "Paste or upload any vector SVG, pick a target layer or whole frame, attach a reduced-motion-safe CSS rig, and export ready-to-use TSX or SVG."}
@@ -36,7 +36,7 @@ export function StudioWorkspace() {
 
         {/* Mode Switcher */}
         <div
-          className="inline-flex rounded-lg border border-[var(--as-line)] bg-[var(--as-well)] p-1 self-start sm:self-auto"
+          className="inline-flex rounded-lg border border-(--as-line) bg-(--as-well) p-1 self-start sm:self-auto"
           role="tablist"
           aria-label="AniStix Studio mode"
         >
@@ -47,8 +47,8 @@ export function StudioWorkspace() {
             onClick={() => setMode("mixer")}
             className={`rounded-md px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
               mode === "mixer"
-                ? "bg-[var(--as-surface)] font-medium text-[var(--as-text-strong)] shadow-xs"
-                : "text-[var(--as-text-faint)] hover:text-[var(--as-text-strong)]"
+                ? "bg-(--as-surface) font-medium text-(--as-text-strong) shadow-xs"
+                : "text-(--as-text-faint) hover:text-(--as-text-strong)"
             }`}
           >
             01 · Mascot Mixer
@@ -60,8 +60,8 @@ export function StudioWorkspace() {
             onClick={() => setMode("svg-animator")}
             className={`rounded-md px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
               mode === "svg-animator"
-                ? "bg-[var(--as-surface)] font-medium text-[var(--as-text-strong)] shadow-xs"
-                : "text-[var(--as-text-faint)] hover:text-[var(--as-text-strong)]"
+                ? "bg-(--as-surface) font-medium text-(--as-text-strong) shadow-xs"
+                : "text-(--as-text-faint) hover:text-(--as-text-strong)"
             }`}
           >
             02 · Animate Your SVG

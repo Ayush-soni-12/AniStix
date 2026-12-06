@@ -190,7 +190,7 @@ export function StudioEditor() {
         ? "as-ground-studio"
         : contextMode === "grid"
           ? "as-checkerboard"
-          : "bg-[var(--as-well)] as-halftone";
+          : "bg-(--as-well) as-halftone";
 
   const stickerPreview = (
     <StickerBase
@@ -215,15 +215,15 @@ export function StudioEditor() {
   return (
     <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
       {/* Left: Modular Controls */}
-      <div className="space-y-5 rounded-[14px] border border-[var(--as-line)] bg-[var(--as-surface)] p-5">
-        <div className="flex items-center justify-between border-b border-[var(--as-line-faint)] pb-3">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+      <div className="space-y-5 rounded-[14px] border border-(--as-line) bg-(--as-surface) p-5">
+        <div className="flex items-center justify-between border-b border-(--as-line-faint) pb-3">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
             Modular Mascot Builder
           </span>
           <button
             type="button"
             onClick={handleRandomize}
-            className="inline-flex h-7.5 items-center gap-1.5 rounded-md border border-[var(--as-accent)] bg-[var(--as-accent-soft)] px-2.5 font-mono text-[11px] font-medium text-[var(--as-accent)] hover:brightness-110 transition-all cursor-pointer"
+            className="inline-flex h-7.5 items-center gap-1.5 rounded-md border border-(--as-accent) bg-(--as-accent-soft) px-2.5 font-mono text-[11px] font-medium text-(--as-accent) hover:brightness-110 transition-all cursor-pointer"
           >
             <span>✦</span>
             <span>Randomize Remix</span>
@@ -233,7 +233,7 @@ export function StudioEditor() {
         {/* Sticker Identity */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
           <label className="block space-y-1.5">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
               Sticker Name
             </span>
             <input
@@ -242,17 +242,17 @@ export function StudioEditor() {
                 onChange={(e) => setName(e.target.value)}
                 maxLength={40}
                 placeholder="e.g. Ignis Turbo"
-                className="h-9 w-full rounded-md border border-[var(--as-line)] bg-[var(--as-well)] px-3 text-sm text-[var(--as-text-strong)] focus:outline-2 focus:outline-offset-1 focus:outline-[var(--as-accent)]"
+                className="h-9 w-full rounded-md border border-(--as-line) bg-(--as-well) px-3 text-sm text-(--as-text-strong) focus:outline-2 focus:outline-offset-1 focus:outline-(--as-accent)"
               />
             </label>
-            <div className="rounded-md border border-[var(--as-line-faint)] bg-[var(--as-well)] px-3 py-2 font-mono text-[11px] text-[var(--as-text-faint)]">
+            <div className="rounded-md border border-(--as-line-faint) bg-(--as-well) px-3 py-2 font-mono text-[11px] text-(--as-text-faint)">
               &lt;{componentName} /&gt;
             </div>
           </div>
 
           {/* 1. Mascot Base */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
               01 // Mascot Base
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -265,14 +265,14 @@ export function StudioEditor() {
                     onClick={() => handleSelectMascot(item.id)}
                     className={`rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer ${
                       active
-                        ? "border-[var(--as-accent)] bg-[var(--as-accent-soft)] text-[var(--as-text-strong)]"
-                        : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)] hover:bg-[var(--as-chrome)]"
+                        ? "border-(--as-accent) bg-(--as-accent-soft) text-(--as-text-strong)"
+                        : "border-(--as-line) bg-(--as-well) text-(--as-text) hover:bg-(--as-chrome)"
                     }`}
                   >
-                    <div className="text-xs font-semibold text-[var(--as-text-strong)]">
+                    <div className="text-xs font-semibold text-(--as-text-strong)">
                       {item.label}
                     </div>
-                    <div className="truncate font-mono text-[10px] text-[var(--as-text-faint)]">
+                    <div className="truncate font-mono text-[10px] text-(--as-text-faint)">
                       {item.role}
                     </div>
                   </button>
@@ -283,7 +283,7 @@ export function StudioEditor() {
 
           {/* 2. Expression */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
               02 // Facial Expression
             </div>
             <div className="mt-2 grid grid-cols-3 gap-2">
@@ -296,12 +296,12 @@ export function StudioEditor() {
                     onClick={() => setExpression(item.id)}
                     className={`flex items-center justify-between rounded-lg border px-2.5 py-2 text-xs transition-colors cursor-pointer ${
                       active
-                        ? "border-[var(--as-accent)] bg-[var(--as-accent-soft)] font-semibold text-[var(--as-text-strong)]"
-                        : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)] hover:bg-[var(--as-chrome)]"
+                        ? "border-(--as-accent) bg-(--as-accent-soft) font-semibold text-(--as-text-strong)"
+                        : "border-(--as-line) bg-(--as-well) text-(--as-text) hover:bg-(--as-chrome)"
                     }`}
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-[10px] text-[var(--as-text-faint)]">
+                    <span className="font-mono text-[10px] text-(--as-text-faint)">
                       {item.glyph}
                     </span>
                   </button>
@@ -312,7 +312,7 @@ export function StudioEditor() {
 
           {/* 3. Prop Overlay */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
               03 // Prop &amp; FX Overlay
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -325,8 +325,8 @@ export function StudioEditor() {
                     onClick={() => setProp(item.id)}
                     className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
                       active
-                        ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                        : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)] hover:bg-[var(--as-chrome)]"
+                        ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                        : "border-(--as-line) bg-(--as-well) text-(--as-text) hover:bg-(--as-chrome)"
                     }`}
                   >
                     {item.label}
@@ -338,7 +338,7 @@ export function StudioEditor() {
 
           {/* 4. Motion Rig */}
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
               04 // Animation Rig
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -354,12 +354,12 @@ export function StudioEditor() {
                     }}
                     className={`rounded-lg border px-2.5 py-2 text-left transition-colors cursor-pointer ${
                       active
-                        ? "border-[var(--as-accent)] bg-[var(--as-accent-soft)] text-[var(--as-text-strong)]"
-                        : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)] hover:bg-[var(--as-chrome)]"
+                        ? "border-(--as-accent) bg-(--as-accent-soft) text-(--as-text-strong)"
+                        : "border-(--as-line) bg-(--as-well) text-(--as-text) hover:bg-(--as-chrome)"
                     }`}
                   >
                     <div className="text-xs font-medium">{item.label}</div>
-                    <div className="font-mono text-[10px] text-[var(--as-text-faint)]">
+                    <div className="font-mono text-[10px] text-(--as-text-faint)">
                       {item.durationMs}ms
                     </div>
                   </button>
@@ -371,7 +371,7 @@ export function StudioEditor() {
           {/* 5. Custom 5-Token Palette */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                 05 // Palette Tokens
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -380,7 +380,7 @@ export function StudioEditor() {
                     key={preset.id}
                     type="button"
                     onClick={() => setPalette(preset.palette)}
-                    className="inline-flex items-center gap-1 rounded-full border border-[var(--as-line)] bg-[var(--as-well)] px-2 py-0.5 text-[11px] text-[var(--as-text)] hover:bg-[var(--as-chrome)] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-full border border-(--as-line) bg-(--as-well) px-2 py-0.5 text-[11px] text-(--as-text) hover:bg-(--as-chrome) cursor-pointer"
                   >
                     <span
                       className="size-2 rounded-full"
@@ -397,9 +397,9 @@ export function StudioEditor() {
               {PALETTE_FIELDS.map(({ key, label }) => (
                 <label
                   key={key}
-                  className="flex flex-col gap-1 rounded-lg border border-[var(--as-line)] bg-[var(--as-well)] p-2 cursor-pointer"
+                  className="flex flex-col gap-1 rounded-lg border border-(--as-line) bg-(--as-well) p-2 cursor-pointer"
                 >
-                  <span className="font-mono text-[10px] uppercase text-[var(--as-text-faint)]">
+                  <span className="font-mono text-[10px] uppercase text-(--as-text-faint)">
                     {label}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -410,7 +410,7 @@ export function StudioEditor() {
                       aria-label={`${label} color`}
                       className="h-6 w-7 cursor-pointer rounded border-0 bg-transparent p-0"
                     />
-                    <span className="font-mono text-[10px] uppercase text-[var(--as-text-strong)]">
+                    <span className="font-mono text-[10px] uppercase text-(--as-text-strong)">
                       {palette[key]}
                     </span>
                   </div>
@@ -422,11 +422,11 @@ export function StudioEditor() {
 
         {/* Right: Live Stage + Playback + Code Export */}
         <div
-          className="overflow-hidden rounded-[14px] border border-[var(--as-line)] bg-[var(--as-surface)]"
+          className="overflow-hidden rounded-[14px] border border-(--as-line) bg-(--as-surface)"
           style={{ boxShadow: "var(--as-shadow-ground)" }}
         >
           {/* Context Ground Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--as-line-faint)] bg-[var(--as-chrome)] px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--as-line-faint) bg-(--as-chrome) px-4 py-2.5">
             <div className="flex flex-wrap items-center gap-1">
               {CONTEXT_MODES.map((mode) => (
                 <button
@@ -435,8 +435,8 @@ export function StudioEditor() {
                   onClick={() => setContextMode(mode.id)}
                   className={`rounded-md px-2 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
                     contextMode === mode.id
-                      ? "bg-[var(--as-surface)] text-[var(--as-text-strong)] shadow-xs"
-                      : "text-[var(--as-text-faint)] hover:text-[var(--as-text-strong)]"
+                      ? "bg-(--as-surface) text-(--as-text-strong) shadow-xs"
+                      : "text-(--as-text-faint) hover:text-(--as-text-strong)"
                   }`}
                 >
                   {mode.label}
@@ -446,7 +446,7 @@ export function StudioEditor() {
             <button
               type="button"
               onClick={() => setReplayKey((k) => k + 1)}
-              className="rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--as-text-strong)] hover:bg-[var(--as-well)] cursor-pointer"
+              className="rounded-md border border-(--as-line) bg-(--as-surface) px-2.5 py-1 font-mono text-[11px] text-(--as-text-strong) hover:bg-(--as-well) cursor-pointer"
             >
               ↻ Replay
             </button>
@@ -472,14 +472,14 @@ export function StudioEditor() {
           </div>
 
           {/* Playback Controls + Export */}
-          <div className="space-y-4 border-t border-[var(--as-line-faint)] p-5">
+          <div className="space-y-4 border-t border-(--as-line-faint) p-5">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block rounded-lg border border-[var(--as-line)] bg-[var(--as-well)] p-3">
+              <label className="block rounded-lg border border-(--as-line) bg-(--as-well) p-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[var(--as-text-strong)]">
+                  <span className="font-medium text-(--as-text-strong)">
                     Size
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--as-text-faint)]">
+                  <span className="font-mono text-[11px] text-(--as-text-faint)">
                     {size}px
                   </span>
                 </div>
@@ -494,12 +494,12 @@ export function StudioEditor() {
                 />
               </label>
 
-              <label className="block rounded-lg border border-[var(--as-line)] bg-[var(--as-well)] p-3">
+              <label className="block rounded-lg border border-(--as-line) bg-(--as-well) p-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[var(--as-text-strong)]">
+                  <span className="font-medium text-(--as-text-strong)">
                     Speed
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--as-text-faint)]">
+                  <span className="font-mono text-[11px] text-(--as-text-faint)">
                     {speed.toFixed(2)}x
                   </span>
                 </div>
@@ -516,7 +516,7 @@ export function StudioEditor() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[var(--as-line)] bg-[var(--as-well)] p-1">
+              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-(--as-line) bg-(--as-well) p-1">
                 {TRIGGERS.map((item) => (
                   <button
                     key={item}
@@ -528,8 +528,8 @@ export function StudioEditor() {
                     }}
                     className={`rounded-md px-2 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
                       trigger === item
-                        ? "bg-[var(--as-surface)] text-[var(--as-text-strong)] shadow-xs"
-                        : "text-[var(--as-text-faint)] hover:text-[var(--as-text-strong)]"
+                        ? "bg-(--as-surface) text-(--as-text-strong) shadow-xs"
+                        : "text-(--as-text-faint) hover:text-(--as-text-strong)"
                     }`}
                   >
                     {item}
@@ -538,7 +538,7 @@ export function StudioEditor() {
               </div>
 
               <div className="flex items-center gap-3">
-                <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--as-text-strong)] cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 text-xs font-medium text-(--as-text-strong) cursor-pointer">
                   <input
                     type="checkbox"
                     checked={loop}
@@ -553,7 +553,7 @@ export function StudioEditor() {
                   onChange={(e) =>
                     setReducedMotion(e.target.value as ReducedMotionMode)
                   }
-                  className="h-7 rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-2 font-mono text-[11px] text-[var(--as-text-strong)]"
+                  className="h-7 rounded-md border border-(--as-line) bg-(--as-surface) px-2 font-mono text-[11px] text-(--as-text-strong)"
                 >
                   <option value="auto">RM: auto</option>
                   <option value="never">RM: force play</option>
@@ -565,7 +565,7 @@ export function StudioEditor() {
             {/* Export Tabs */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
-                <div className="flex items-center gap-1 rounded-lg border border-[var(--as-line)] bg-[var(--as-well)] p-1">
+                <div className="flex items-center gap-1 rounded-lg border border-(--as-line) bg-(--as-well) p-1">
                   {(
                     [
                       { id: "tsx", label: "TSX Component" },
@@ -579,21 +579,21 @@ export function StudioEditor() {
                       onClick={() => setExportTab(tab.id)}
                       className={`rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
                         exportTab === tab.id
-                          ? "bg-[var(--as-surface)] text-[var(--as-text-strong)] shadow-xs"
-                          : "text-[var(--as-text-faint)] hover:text-[var(--as-text-strong)]"
+                          ? "bg-(--as-surface) text-(--as-text-strong) shadow-xs"
+                          : "text-(--as-text-faint) hover:text-(--as-text-strong)"
                       }`}
                     >
                       {tab.label}
                     </button>
                   ))}
                 </div>
-                <span className="font-mono text-[10px] text-[var(--as-text-faint)]">
+                <span className="font-mono text-[10px] text-(--as-text-faint)">
                   id: {stickerId}
                 </span>
               </div>
 
-              <div className="max-h-52 overflow-auto rounded-lg border border-[var(--as-line)] bg-[var(--as-well)]">
-                <pre className="p-3 font-mono text-[11px] leading-5 text-[var(--as-text-strong)]">
+              <div className="max-h-52 overflow-auto rounded-lg border border-(--as-line) bg-(--as-well)">
+                <pre className="p-3 font-mono text-[11px] leading-5 text-(--as-text-strong)">
                   <code>{activeSnippet}</code>
                 </pre>
               </div>
@@ -619,7 +619,7 @@ export function StudioEditor() {
                       "image/svg+xml"
                     )
                   }
-                  className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-3 text-xs font-medium text-[var(--as-text-strong)] hover:bg-[var(--as-chrome)] cursor-pointer"
+                  className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border border-(--as-line) bg-(--as-surface) px-3 text-xs font-medium text-(--as-text-strong) hover:bg-(--as-chrome) cursor-pointer"
                 >
                   <span className="font-mono text-[11px]">↓</span>
                   <span>Download .svg</span>
@@ -633,7 +633,7 @@ export function StudioEditor() {
                       "application/json"
                     )
                   }
-                  className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border border-[var(--as-line)] bg-[var(--as-surface)] px-3 text-xs font-medium text-[var(--as-text-strong)] hover:bg-[var(--as-chrome)] cursor-pointer"
+                  className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border border-(--as-line) bg-(--as-surface) px-3 text-xs font-medium text-(--as-text-strong) hover:bg-(--as-chrome) cursor-pointer"
                 >
                   <span className="font-mono text-[11px]">↓</span>
                   <span>Download meta.json</span>

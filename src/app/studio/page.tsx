@@ -5,16 +5,16 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 export default function StudioPage() {
   return (
     <div className="min-h-full flex flex-col">
-      <header className="sticky top-0 z-30 h-14 border-b border-[var(--as-line)] bg-[var(--as-canvas)]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 h-14 border-b border-(--as-line) bg-(--as-canvas)/90 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <Link
               href="/"
-              className="text-base font-bold tracking-tight text-[var(--as-text-strong)]"
+              className="text-base font-bold tracking-tight text-(--as-text-strong)"
             >
               AniStix
             </Link>
-            <span className="rounded border border-[var(--as-accent)] bg-[var(--as-accent-soft)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--as-accent)]">
+            <span className="rounded border border-(--as-accent) bg-(--as-accent-soft) px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-(--as-accent)">
               Studio // Create
             </span>
           </div>
@@ -22,13 +22,13 @@ export default function StudioPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/prototype"
-              className="hidden text-xs font-medium text-[var(--as-text)] hover:text-[var(--as-text-strong)] sm:inline"
+              className="hidden text-xs font-medium text-(--as-text) hover:text-(--as-text-strong) sm:inline"
             >
               Hybrid Lab
             </Link>
             <Link
               href="/"
-              className="text-xs font-medium text-[var(--as-text)] hover:text-[var(--as-text-strong)]"
+              className="text-xs font-medium text-(--as-text) hover:text-(--as-text-strong)"
             >
               ← Back to Stickers
             </Link>

@@ -220,22 +220,22 @@ export function PrototypeLab() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
       {/* Header Banner */}
-      <div className="flex flex-col gap-4 border-b border-[var(--as-line)] pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-(--as-line) pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--as-line)] bg-[var(--as-surface)] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--as-accent)]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-(--as-line) bg-(--as-surface) px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-(--as-accent)">
             Local R&amp;D // Body-Part Rig &amp; SVG FX
           </div>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[var(--as-text-strong)] sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-(--as-text-strong) sm:text-3xl">
             Modular Character &amp; Flame Lab
           </h1>
-          <p className="mt-1 max-w-lg text-sm text-[var(--as-text)]">
+          <p className="mt-1 max-w-lg text-sm text-(--as-text)">
             Separate modular body-part rigs for Ryomen Sukuna, Goku (Base &amp; Super Saiyan),
             and Light Kira, plus a standalone pure-SVG Anime Flame sticker.
           </p>
         </div>
 
         {/* Character / Sticker Tab Switcher */}
-        <div className="flex max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-lg border border-[var(--as-line)] bg-[var(--as-well)] p-1">
+        <div className="flex max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-lg border border-(--as-line) bg-(--as-well) p-1">
           {(
             [
               { id: "sukuna", label: "Sukuna Rig" },
@@ -250,8 +250,8 @@ export function PrototypeLab() {
               onClick={() => setActiveTab(tab.id)}
               className={`whitespace-nowrap rounded-md px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
                 activeTab === tab.id
-                  ? "bg-[var(--as-accent)] text-white"
-                  : "text-[var(--as-text)] hover:text-[var(--as-text-strong)]"
+                  ? "bg-(--as-accent) text-white"
+                  : "text-(--as-text) hover:text-(--as-text-strong)"
               }`}
             >
               {tab.label}
@@ -264,10 +264,10 @@ export function PrototypeLab() {
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.05fr_1fr] lg:items-start">
         {/* Left: Live Stage */}
         <div
-          className="overflow-hidden rounded-[14px] border border-[var(--as-line)] bg-[var(--as-surface)]"
+          className="overflow-hidden rounded-[14px] border border-(--as-line) bg-(--as-surface)"
           style={{ boxShadow: "var(--as-shadow-ground)" }}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--as-line-faint)] bg-[var(--as-chrome)] px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--as-line-faint) bg-(--as-chrome) px-4 py-2.5">
             <div className="flex items-center gap-1">
               {(["studio", "paper", "grid"] as const).map((g) => (
                 <button
@@ -276,15 +276,15 @@ export function PrototypeLab() {
                   onClick={() => setGround(g)}
                   className={`rounded px-2.5 py-1 font-mono text-[11px] capitalize cursor-pointer ${
                     ground === g
-                      ? "bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                      : "text-[var(--as-text)] hover:bg-[var(--as-surface)]"
+                      ? "bg-(--as-text-strong) text-(--as-surface)"
+                      : "text-(--as-text) hover:bg-(--as-surface)"
                   }`}
                 >
                   {g}
                 </button>
               ))}
             </div>
-            <span className="font-mono text-[11px] text-[var(--as-text-faint)]">
+            <span className="font-mono text-[11px] text-(--as-text-faint)">
               {activeTab === "sukuna"
                 ? `sukuna-local/rig · ${skStance}`
                 : activeTab === "goku"
@@ -296,7 +296,7 @@ export function PrototypeLab() {
           </div>
 
           <div
-            className={`flex min-h-[400px] items-center justify-center p-6 transition-colors ${groundClass}`}
+            className={`flex min-h-100 items-center justify-center p-6 transition-colors ${groundClass}`}
           >
             {activeTab === "sukuna" && (
               <ModularSukunaRigSticker
@@ -358,11 +358,11 @@ export function PrototypeLab() {
         {/* Right: Tab-Specific Controls */}
         {activeTab === "sukuna" && (
           <div
-            className="rounded-[14px] border border-[var(--as-line)] bg-[var(--as-surface)] p-5 space-y-5"
+            className="rounded-[14px] border border-(--as-line) bg-(--as-surface) p-5 space-y-5"
             style={{ boxShadow: "var(--as-shadow-ground)" }}
           >
             <div className="space-y-2.5">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                 Quick Sukuna Presets
               </span>
               <div className="flex flex-wrap gap-2">
@@ -378,7 +378,7 @@ export function PrototypeLab() {
                       setSkScreenBlood(p.screenBlood);
                       setFxThemeId(p.themeId);
                     }}
-                    className="rounded-md border border-[var(--as-line)] bg-[var(--as-well)] px-3 py-1.5 text-xs font-medium text-[var(--as-text-strong)] hover:border-[var(--as-accent)] cursor-pointer"
+                    className="rounded-md border border-(--as-line) bg-(--as-well) px-3 py-1.5 text-xs font-medium text-(--as-text-strong) hover:border-(--as-accent) cursor-pointer"
                   >
                     {p.name}
                   </button>
@@ -388,10 +388,10 @@ export function PrototypeLab() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                   Stance Layer
                 </span>
-                <label className="inline-flex items-center gap-1.5 text-xs text-[var(--as-text-strong)] cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 text-xs text-(--as-text-strong) cursor-pointer">
                   <input
                     type="checkbox"
                     checked={skScreenBlood}
@@ -409,8 +409,8 @@ export function PrototypeLab() {
                       onClick={() => setSkStance(item)}
                       className={`rounded-md border px-2.5 py-1.5 font-mono text-xs capitalize cursor-pointer ${
                         skStance === item
-                          ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -423,10 +423,10 @@ export function PrototypeLab() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                     Eyes Layer
                   </span>
-                  <label className="inline-flex items-center gap-1.5 text-xs text-[var(--as-text-strong)] cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 text-xs text-(--as-text-strong) cursor-pointer">
                     <input
                       type="checkbox"
                       checked={skAutoBlink}
@@ -444,8 +444,8 @@ export function PrototypeLab() {
                       onClick={() => setSkEyes(item)}
                       className={`rounded-md border px-2.5 py-1 font-mono text-xs capitalize cursor-pointer disabled:opacity-40 ${
                         skEyes === item
-                          ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -455,7 +455,7 @@ export function PrototypeLab() {
               </div>
 
               <div className="space-y-2">
-                <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                   Mouth Layer
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -467,8 +467,8 @@ export function PrototypeLab() {
                       onClick={() => setSkMouth(item)}
                       className={`rounded-md border px-2.5 py-1 font-mono text-xs capitalize cursor-pointer disabled:opacity-40 ${
                         skMouth === item
-                          ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -479,7 +479,7 @@ export function PrototypeLab() {
             </div>
 
             <div className="space-y-2">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                 SVG FX Layer
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -491,8 +491,8 @@ export function PrototypeLab() {
                       onClick={() => setSkFx(item)}
                       className={`rounded-md border px-2.5 py-1 font-mono text-xs capitalize cursor-pointer ${
                         skFx === item
-                          ? "border-transparent bg-[var(--as-accent)] text-white"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-accent) text-white"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -515,13 +515,13 @@ export function PrototypeLab() {
 
         {activeTab === "goku" && (
           <div
-            className="rounded-[14px] border border-[var(--as-line)] bg-[var(--as-surface)] p-5 space-y-5"
+            className="rounded-[14px] border border-(--as-line) bg-(--as-surface) p-5 space-y-5"
             style={{ boxShadow: "var(--as-shadow-ground)" }}
           >
             {/* Presets + Transform button */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                   Quick Goku Presets
                 </span>
                 <button
@@ -547,7 +547,7 @@ export function PrototypeLab() {
                       setGkLightning(p.showLightning);
                       setFxThemeId(p.themeId);
                     }}
-                    className="rounded-md border border-[var(--as-line)] bg-[var(--as-well)] px-3 py-1.5 text-xs font-medium text-[var(--as-text-strong)] hover:border-[var(--as-accent)] cursor-pointer"
+                    className="rounded-md border border-(--as-line) bg-(--as-well) px-3 py-1.5 text-xs font-medium text-(--as-text-strong) hover:border-(--as-accent) cursor-pointer"
                   >
                     {p.name}
                   </button>
@@ -557,7 +557,7 @@ export function PrototypeLab() {
 
             {/* Form (Base vs SSJ) */}
             <div className="space-y-2">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                 Form &amp; Hair Layer
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -573,8 +573,8 @@ export function PrototypeLab() {
                     onClick={() => setGkForm(item.id)}
                     className={`rounded-md border px-3 py-1.5 font-mono text-xs cursor-pointer ${
                       gkForm === item.id
-                        ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                        : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                        ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                        : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                     }`}
                   >
                     {item.label}
@@ -586,10 +586,10 @@ export function PrototypeLab() {
             {/* Eyes */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                   Eyes Layer
                 </span>
-                <label className="inline-flex items-center gap-1.5 text-xs text-[var(--as-text-strong)] cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 text-xs text-(--as-text-strong) cursor-pointer">
                   <input
                     type="checkbox"
                     checked={gkAutoBlink}
@@ -607,8 +607,8 @@ export function PrototypeLab() {
                       onClick={() => setGkEyes(item)}
                       className={`rounded-md border px-2.5 py-1.5 font-mono text-xs uppercase cursor-pointer ${
                         gkEyes === item
-                          ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -621,7 +621,7 @@ export function PrototypeLab() {
             {/* Mouth & Arms */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                   Mouth Layer
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -632,8 +632,8 @@ export function PrototypeLab() {
                       onClick={() => setGkMouth(item)}
                       className={`rounded-md border px-2.5 py-1 font-mono text-xs capitalize cursor-pointer ${
                         gkMouth === item
-                          ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -643,7 +643,7 @@ export function PrototypeLab() {
               </div>
 
               <div className="space-y-2">
-                <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                   Stance / Arms
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -654,8 +654,8 @@ export function PrototypeLab() {
                       onClick={() => setGkArms(item)}
                       className={`rounded-md border px-2.5 py-1 font-mono text-xs capitalize cursor-pointer ${
                         gkArms === item
-                          ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -668,11 +668,11 @@ export function PrototypeLab() {
             {/* SVG FX */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                   SVG FX Layer
                 </span>
                 {gkFx === "flame" && (
-                  <label className="inline-flex items-center gap-1.5 text-xs text-[var(--as-text-strong)] cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 text-xs text-(--as-text-strong) cursor-pointer">
                     <input
                       type="checkbox"
                       checked={gkLightning}
@@ -691,8 +691,8 @@ export function PrototypeLab() {
                       onClick={() => setGkFx(item)}
                       className={`rounded-md border px-2.5 py-1 font-mono text-xs capitalize cursor-pointer ${
                         gkFx === item
-                          ? "border-transparent bg-[var(--as-accent)] text-white"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-accent) text-white"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -715,21 +715,21 @@ export function PrototypeLab() {
 
         {activeTab === "flame" && (
           <div
-            className="rounded-[14px] border border-[var(--as-line)] bg-[var(--as-surface)] p-5 space-y-5"
+            className="rounded-[14px] border border-(--as-line) bg-(--as-surface) p-5 space-y-5"
             style={{ boxShadow: "var(--as-shadow-ground)" }}
           >
             <div>
-              <h2 className="text-base font-semibold text-[var(--as-text-strong)]">
+              <h2 className="text-base font-semibold text-(--as-text-strong)">
                 Anime Flame // Pure SVG Sticker
               </h2>
-              <p className="mt-1 text-xs text-[var(--as-text)]">
+              <p className="mt-1 text-xs text-(--as-text)">
                 Zero-dependency cel-shaded flame sticker with multi-layer
                 billowing flame tongues, rising sparks, and instant SVG export.
               </p>
             </div>
 
             <div className="space-y-2">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                 Flame Palette
               </span>
               <div className="flex flex-wrap gap-2">
@@ -740,8 +740,8 @@ export function PrototypeLab() {
                     onClick={() => setFlamePaletteId(pal.id)}
                     className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs cursor-pointer ${
                       flamePaletteId === pal.id
-                        ? "border-[var(--as-accent)] bg-[var(--as-accent-soft)] text-[var(--as-text-strong)]"
-                        : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                        ? "border-(--as-accent) bg-(--as-accent-soft) text-(--as-text-strong)"
+                        : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                     }`}
                   >
                     <span
@@ -756,7 +756,7 @@ export function PrototypeLab() {
             </div>
 
             <div className="space-y-2">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                 Trigger Mode
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -767,8 +767,8 @@ export function PrototypeLab() {
                     onClick={() => setFlameTrigger(t)}
                     className={`rounded-md border px-3 py-1 font-mono text-xs cursor-pointer ${
                       flameTrigger === t
-                        ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                        : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                        ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                        : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                     }`}
                   >
                     {t}
@@ -778,10 +778,10 @@ export function PrototypeLab() {
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="flex flex-col gap-1.5 rounded-lg border border-[var(--as-line-faint)] bg-[var(--as-well)] p-3">
+              <label className="flex flex-col gap-1.5 rounded-lg border border-(--as-line-faint) bg-(--as-well) p-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[var(--as-text-strong)]">Size</span>
-                  <span className="font-mono text-[11px] text-[var(--as-text-faint)]">
+                  <span className="font-medium text-(--as-text-strong)">Size</span>
+                  <span className="font-mono text-[11px] text-(--as-text-faint)">
                     {Math.min(size, 260)}px
                   </span>
                 </div>
@@ -795,10 +795,10 @@ export function PrototypeLab() {
                 />
               </label>
 
-              <label className="flex flex-col gap-1.5 rounded-lg border border-[var(--as-line-faint)] bg-[var(--as-well)] p-3">
+              <label className="flex flex-col gap-1.5 rounded-lg border border-(--as-line-faint) bg-(--as-well) p-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[var(--as-text-strong)]">Speed</span>
-                  <span className="font-mono text-[11px] text-[var(--as-text-faint)]">
+                  <span className="font-medium text-(--as-text-strong)">Speed</span>
+                  <span className="font-mono text-[11px] text-(--as-text-faint)">
                     {speed.toFixed(2)}x
                   </span>
                 </div>
@@ -825,11 +825,11 @@ export function PrototypeLab() {
 
         {activeTab === "light" && (
           <div
-            className="rounded-[14px] border border-[var(--as-line)] bg-[var(--as-surface)] p-5 space-y-5"
+            className="rounded-[14px] border border-(--as-line) bg-(--as-surface) p-5 space-y-5"
             style={{ boxShadow: "var(--as-shadow-ground)" }}
           >
             <div>
-              <div className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+              <div className="mb-2 font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                 Quick Light Kira Moods
               </div>
               <div className="flex flex-wrap gap-2">
@@ -843,7 +843,7 @@ export function PrototypeLab() {
                       setV2Arms(p.arms);
                       setV2Fx(p.fx);
                     }}
-                    className="rounded-md border border-[var(--as-line)] bg-[var(--as-well)] px-3 py-1.5 text-xs font-medium text-[var(--as-text-strong)] hover:border-[var(--as-accent)] cursor-pointer"
+                    className="rounded-md border border-(--as-line) bg-(--as-well) px-3 py-1.5 text-xs font-medium text-(--as-text-strong) hover:border-(--as-accent) cursor-pointer"
                   >
                     {p.name}
                   </button>
@@ -853,10 +853,10 @@ export function PrototypeLab() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                   Eyes Layer
                 </span>
-                <label className="inline-flex items-center gap-1.5 text-xs text-[var(--as-text-strong)] cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 text-xs text-(--as-text-strong) cursor-pointer">
                   <input
                     type="checkbox"
                     checked={v2AutoBlink}
@@ -873,8 +873,8 @@ export function PrototypeLab() {
                     onClick={() => setV2Eyes(item)}
                     className={`rounded-md border px-3 py-1.5 font-mono text-xs capitalize cursor-pointer ${
                       v2Eyes === item
-                        ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                        : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                        ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                        : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                     }`}
                   >
                     {item}
@@ -884,7 +884,7 @@ export function PrototypeLab() {
             </div>
 
             <div className="space-y-2">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                 Mouth Layer
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -895,8 +895,8 @@ export function PrototypeLab() {
                     onClick={() => setV2Mouth(item)}
                     className={`rounded-md border px-3 py-1.5 font-mono text-xs capitalize cursor-pointer ${
                       v2Mouth === item
-                        ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                        : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                        ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                        : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                     }`}
                   >
                     {item}
@@ -906,7 +906,7 @@ export function PrototypeLab() {
             </div>
 
               <div className="space-y-2">
-                <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                   Arms Layer
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -917,8 +917,8 @@ export function PrototypeLab() {
                       onClick={() => setV2Arms(item)}
                       className={`rounded-md border px-2.5 py-1 font-mono text-xs capitalize cursor-pointer ${
                         v2Arms === item
-                          ? "border-transparent bg-[var(--as-text-strong)] text-[var(--as-surface)]"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-text-strong) text-(--as-surface)"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -928,7 +928,7 @@ export function PrototypeLab() {
               </div>
 
             <div className="space-y-2">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--as-text-faint)]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-(--as-text-faint)">
                 SVG FX Layer
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -940,8 +940,8 @@ export function PrototypeLab() {
                       onClick={() => setV2Fx(item)}
                       className={`rounded-md border px-2.5 py-1 font-mono text-xs capitalize cursor-pointer ${
                         v2Fx === item
-                          ? "border-transparent bg-[var(--as-accent)] text-white"
-                          : "border-[var(--as-line)] bg-[var(--as-well)] text-[var(--as-text)]"
+                          ? "border-transparent bg-(--as-accent) text-white"
+                          : "border-(--as-line) bg-(--as-well) text-(--as-text)"
                       }`}
                     >
                       {item}
@@ -984,10 +984,10 @@ function SharedControls({
   return (
     <>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1.5 rounded-lg border border-[var(--as-line-faint)] bg-[var(--as-well)] p-3">
+        <label className="flex flex-col gap-1.5 rounded-lg border border-(--as-line-faint) bg-(--as-well) p-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-[var(--as-text-strong)]">Size</span>
-            <span className="font-mono text-[11px] text-[var(--as-text-faint)]">
+            <span className="font-medium text-(--as-text-strong)">Size</span>
+            <span className="font-mono text-[11px] text-(--as-text-faint)">
               {size}px
             </span>
           </div>
@@ -1001,10 +1001,10 @@ function SharedControls({
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 rounded-lg border border-[var(--as-line-faint)] bg-[var(--as-well)] p-3">
+        <label className="flex flex-col gap-1.5 rounded-lg border border-(--as-line-faint) bg-(--as-well) p-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-[var(--as-text-strong)]">Speed</span>
-            <span className="font-mono text-[11px] text-[var(--as-text-faint)]">
+            <span className="font-medium text-(--as-text-strong)">Speed</span>
+            <span className="font-mono text-[11px] text-(--as-text-faint)">
               {speed.toFixed(2)}x
             </span>
           </div>
@@ -1027,8 +1027,8 @@ function SharedControls({
             onClick={() => setFxThemeId(theme.id)}
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs cursor-pointer ${
               fxThemeId === theme.id
-                ? "border-[var(--as-accent)] bg-[var(--as-accent-soft)] text-[var(--as-text-strong)]"
-                : "border-[var(--as-line)] bg-[var(--as-surface)] text-[var(--as-text)]"
+                ? "border-(--as-accent) bg-(--as-accent-soft) text-(--as-text-strong)"
+                : "border-(--as-line) bg-(--as-surface) text-(--as-text)"
             }`}
           >
             <span

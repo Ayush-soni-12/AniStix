@@ -39,8 +39,8 @@ export function CopyButton({
 
   const baseStyles =
     variant === "primary"
-      ? "bg-[var(--as-accent)] text-[var(--as-accent-text)] border-transparent hover:brightness-110"
-      : "bg-[var(--as-surface)] text-[var(--as-text-strong)] border-[var(--as-line)] hover:bg-[var(--as-chrome)]";
+      ? "bg-(--as-accent) text-(--as-accent-text) border-transparent hover:brightness-110"
+      : "bg-(--as-surface) text-(--as-text-strong) border-(--as-line) hover:bg-(--as-chrome)";
 
   return (
     <button
