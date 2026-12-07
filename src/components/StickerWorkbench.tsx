@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import {
+  BlueHalftone,
+  blueHalftoneSrc,
   NekoCoding,
   NekoCoffee,
   NekoCompiling,
@@ -23,6 +25,7 @@ interface StickerItem {
   componentName: string;
   category: string;
   component: ComponentType<StickerProps>;
+  webpSrc?: string;
 }
 
 const STICKERS: StickerItem[] = [
@@ -36,6 +39,7 @@ const STICKERS: StickerItem[] = [
   { id: "neko-lock", name: "NekoDev Lock", componentName: "NekoLock", category: "security", component: NekoLock },
   { id: "neko-empty", name: "NekoDev Empty Box", componentName: "NekoEmpty", category: "empty-state", component: NekoEmpty },
   { id: "neko-love", name: "NekoDev Love", componentName: "NekoLove", category: "reaction", component: NekoLove },
+  { id: "blue-halftone", name: "Blue Halftone", componentName: "BlueHalftone", category: "reaction", component: BlueHalftone, webpSrc: blueHalftoneSrc },
 ];
 
 const CONTEXT_MODES: Array<{ id: StageContextMode; label: string }> = [
@@ -80,6 +84,7 @@ export function StickerWorkbench() {
     STICKERS.find((s) => s.id === selectedId) ?? STICKERS[0];
 
   useEffect(() => {
+    if (activeSticker.webpSrc) return;
     let cancelled = false;
     fetch(`/stickers/${activeSticker.id}.svg`)
       .then((res) => (res.ok ? res.text() : ""))
@@ -92,7 +97,7 @@ export function StickerWorkbench() {
     return () => {
       cancelled = true;
     };
-  }, [activeSticker.id]);
+  }, [activeSticker.id, activeSticker.webpSrc]);
 
   const tsxSnippet = `import { ${activeSticker.componentName} } from "anistix";\n\n<${activeSticker.componentName} size={${size}} />`;
 
@@ -346,17 +351,19 @@ export function StickerWorkbench() {
                   variant="primary"
                   className="rounded-full px-5 font-bold"
                 />
-                <CopyButton
-                  text={svgSnippet}
-                  label="Copy SVG"
-                  className="rounded-full px-4"
-                />
+                {!activeSticker.webpSrc && (
+                  <CopyButton
+                    text={svgSnippet}
+                    label="Copy SVG"
+                    className="rounded-full px-4"
+                  />
+                )}
                 <a
-                  href={`/stickers/${activeSticker.id}.svg`}
-                  download={`${activeSticker.id}.svg`}
+                  href={activeSticker.webpSrc ?? `/stickers/${activeSticker.id}.svg`}
+                  download={`${activeSticker.id}.${activeSticker.webpSrc ? "webp" : "svg"}`}
                   className="inline-flex h-8.5 items-center justify-center gap-1.5 rounded-full border border-as-line bg-as-surface px-4 text-xs font-medium text-as-text-strong hover:bg-as-chrome"
                 >
-                  <span>↓ Download SVG</span>
+                  <span>↓ Download {activeSticker.webpSrc ? "WebP" : "SVG"}</span>
                 </a>
               </div>
             </div>
