@@ -70,7 +70,7 @@ export function HeroStage() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveTrigger(item.id)}
-                    className={`rounded px-1.5 py-0.5 text-xs leading-none transition-colors cursor-pointer ${
+                    className={`rounded px-1.5 py-0.5 text-xs leading-none cursor-pointer ${
                       selected
                         ? "bg-as-accent text-white"
                         : "text-as-text-faint hover:text-as-text-strong"
@@ -120,7 +120,7 @@ export function HeroStage() {
                 key={btn.id}
                 type="button"
                 onClick={() => setActiveSticker(btn.id)}
-                className={`rounded px-1.5 py-0.5 font-mono text-xs leading-none transition-colors cursor-pointer ${
+                className={`rounded px-1.5 py-0.5 font-mono text-xs leading-none cursor-pointer ${
                   activeSticker === btn.id
                     ? "bg-as-text-strong text-as-surface"
                     : "text-as-text-faint hover:bg-as-well"

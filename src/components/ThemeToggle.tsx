@@ -33,17 +33,10 @@ export function ThemeToggle() {
   }, [dark]);
 
   function toggle() {
-    const root = document.documentElement;
-    root.classList.add("theme-switching");
     const next = !dark;
-    root.classList.toggle("dark", next);
+    document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("theme", next ? "dark" : "light");
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        root.classList.remove("theme-switching");
-      });
-    });
   }
 
   return (

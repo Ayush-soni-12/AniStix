@@ -157,7 +157,7 @@ export function StickerWorkbench() {
         key={sticker.id}
         type="button"
         onClick={() => setSelectedId(sticker.id)}
-        className={`group flex flex-col rounded-xl p-3 text-left transition-colors cursor-pointer ${
+        className={`group flex flex-col rounded-xl p-3 text-left cursor-pointer ${
           isSelected
             ? "bg-as-raised ring-2 ring-as-accent"
             : "bg-as-surface hover:bg-as-well"
@@ -167,7 +167,7 @@ export function StickerWorkbench() {
           <Comp size={112} aria-hidden />
           <span
             aria-hidden="true"
-            className={`absolute right-2.5 bottom-2.5 inline-flex size-10 items-center justify-center rounded-full bg-as-accent text-xs font-bold text-as-accent-text shadow-md transition-all ${
+            className={`absolute right-2.5 bottom-2.5 inline-flex size-10 items-center justify-center rounded-full bg-as-accent text-xs font-bold text-as-accent-text shadow-md transition-transform ${
               isSelected
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0"
@@ -206,7 +206,7 @@ export function StickerWorkbench() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActivePack(pack.id)}
-                className={`inline-flex h-8 items-center rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex h-8 items-center rounded-full px-4 text-xs font-semibold cursor-pointer ${
                   active
                     ? "bg-as-accent text-as-accent-text"
                     : "bg-as-surface text-as-text-strong hover:bg-as-chrome"
@@ -238,7 +238,7 @@ export function StickerWorkbench() {
               key={sticker.id}
               type="button"
               onClick={() => setSelectedId(sticker.id)}
-              className={`group flex h-14 items-center gap-3 overflow-hidden rounded-lg pr-3 text-left transition-colors cursor-pointer ${
+              className={`group flex h-14 items-center gap-3 overflow-hidden rounded-lg pr-3 text-left cursor-pointer ${
                 isSelected
                   ? "bg-as-raised ring-1 ring-as-accent"
                   : "bg-as-surface hover:bg-as-well"
@@ -308,7 +308,7 @@ export function StickerWorkbench() {
                   key={mode.id}
                   type="button"
                   onClick={() => setContextMode(mode.id)}
-                  className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`rounded-full px-2.5 py-1 text-xs font-medium cursor-pointer ${
                     contextMode === mode.id
                       ? "bg-as-accent text-as-accent-text"
                       : "text-as-text hover:bg-as-surface"
@@ -320,7 +320,7 @@ export function StickerWorkbench() {
             </div>
           </div>
 
-          <div className={`flex min-h-72 items-center justify-center p-6 transition-colors ${stageGroundClass}`}>
+          <div className={`flex min-h-72 items-center justify-center p-6 ${stageGroundClass}`}>
             {isMockupContext ? (
               <FauxUiMockup mode={contextMode} stickerNode={stickerElement} />
             ) : (

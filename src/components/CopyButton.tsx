@@ -46,7 +46,7 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors cursor-pointer ${baseStyles} ${className}`}
+      className={`inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-medium cursor-pointer ${baseStyles} ${className}`}
     >
       <span className="font-mono text-xs">{copied ? "✓" : "⧉"}</span>
       <span>{copied ? copiedLabel : label}</span>

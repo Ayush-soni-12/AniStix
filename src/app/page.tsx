@@ -28,25 +28,25 @@ export default function Home() {
           >
             <a
               href="#workbench"
-              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong transition-colors"
+              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong"
             >
               Stickers
             </a>
             <a
               href="#architecture"
-              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong transition-colors"
+              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong"
             >
               Architecture
             </a>
             <a
               href="#docs"
-              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong transition-colors"
+              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong"
             >
               npm
             </a>
             <a
               href="#docs"
-              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong transition-colors"
+              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong"
             >
               Docs
             </a>
