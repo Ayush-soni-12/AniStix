@@ -16,7 +16,8 @@ import {
   type StickerProps,
 } from "anistix";
 import { CopyButton } from "./CopyButton";
-import { FauxUiMockup, type StageContextMode } from "./FauxUiMockups";
+
+type StageBackground = "paper" | "studio" | "grid";
 
 type StickerPack = "git-bot" | "arcane";
 
@@ -50,15 +51,10 @@ const PACKS: Array<{ id: "all" | StickerPack; label: string }> = [
   { id: "arcane", label: "Arcane" },
 ];
 
-const CONTEXT_MODES: Array<{ id: StageContextMode; label: string }> = [
+const STAGE_BACKGROUNDS: Array<{ id: StageBackground; label: string }> = [
   { id: "paper", label: "Paper" },
   { id: "studio", label: "Studio" },
   { id: "grid", label: "Grid" },
-  { id: "empty-state", label: "Empty UI" },
-  { id: "not-found", label: "404 UI" },
-  { id: "toast", label: "Toast UI" },
-  { id: "ai-chat", label: "AI Chat" },
-  { id: "access-denied", label: "403 UI" },
 ];
 
 export function StickerWorkbench() {
@@ -67,7 +63,7 @@ export function StickerWorkbench() {
   const [selectedId, setSelectedId] = useState<string>(STICKERS[0].id);
   const [size, setSize] = useState(148);
   const [speed, setSpeed] = useState(1);
-  const [contextMode, setContextMode] = useState<StageContextMode>("studio");
+  const [stageBg, setStageBg] = useState<StageBackground>("studio");
   const [svgSnippet, setSvgSnippet] = useState("");
 
   const filteredStickers = useMemo(() => {
@@ -117,33 +113,17 @@ export function StickerWorkbench() {
 
   const tsxSnippet = `import { ${activeSticker.componentName} } from "anistix";\n\n<${activeSticker.componentName} size={${size}} />`;
 
-  const isMockupContext =
-    contextMode === "empty-state" ||
-    contextMode === "not-found" ||
-    contextMode === "toast" ||
-    contextMode === "ai-chat" ||
-    contextMode === "access-denied";
-
-  const effectiveMockupSize =
-    contextMode === "toast"
-      ? Math.min(size, 64)
-      : contextMode === "ai-chat"
-        ? Math.min(size, 84)
-        : Math.min(size, 132);
-
   const stageGroundClass =
-    contextMode === "paper"
+    stageBg === "paper"
       ? "as-ground-paper"
-      : contextMode === "studio"
+      : stageBg === "studio"
         ? "as-ground-studio"
-        : contextMode === "grid"
-          ? "as-checkerboard"
-          : "bg-as-well as-halftone";
+        : "as-checkerboard";
 
   const ActiveComponent = activeSticker.component;
   const stickerElement = (
     <ActiveComponent
-      size={isMockupContext ? effectiveMockupSize : size}
+      size={size}
       aria-label={activeSticker.name}
       style={{ "--stix-speed": String(speed) } as React.CSSProperties}
     />
@@ -192,7 +172,7 @@ export function StickerWorkbench() {
     <section
       id="workbench"
       className="mx-auto max-w-6xl px-4 py-8 sm:px-6"
-      aria-label="Sticker library and now playing preview"
+      aria-label="Sticker library and preview"
     >
       {/* Top Filter Pills + Search Pill */}
       <div className="flex flex-col gap-4 pb-6 sm:flex-row sm:items-center sm:justify-between">
@@ -218,18 +198,41 @@ export function StickerWorkbench() {
           })}
         </div>
 
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search stickers..."
-          aria-label="Search stickers"
-          className="h-9.5 w-full rounded-full border border-as-line-faint bg-as-surface px-4 text-sm text-as-text-strong placeholder:text-as-text-faint focus:outline-2 focus:outline-offset-1 focus:outline-as-accent sm:w-64"
-        />
+        <div className="relative w-full sm:w-64">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-as-text-faint"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search stickers..."
+            aria-label="Search stickers"
+            className="h-9.5 w-full rounded-full border border-as-line-faint bg-as-surface pl-10 pr-4 text-sm text-as-text-strong placeholder:text-as-text-faint focus:outline-2 focus:outline-offset-1 focus:outline-as-accent"
+          />
+        </div>
       </div>
 
       {/* Quick Picks Compact Horizontal Boxes */}
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="mb-2.5 flex items-center justify-between">
+        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-as-text-faint">
+          Quick Picks
+        </span>
+        <span className="font-mono text-xs text-as-text-faint">
+          {STICKERS.length} stickers
+        </span>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {STICKERS.slice(0, 8).map((sticker) => {
           const Comp = sticker.component;
           const isSelected = activeSticker.id === sticker.id;
@@ -238,21 +241,33 @@ export function StickerWorkbench() {
               key={sticker.id}
               type="button"
               onClick={() => setSelectedId(sticker.id)}
-              className={`group flex h-14 items-center gap-3 overflow-hidden rounded-lg pr-3 text-left cursor-pointer ${
+              className={`group flex h-16 items-center gap-3 overflow-hidden rounded-xl border pr-3 text-left cursor-pointer ${
                 isSelected
-                  ? "bg-as-raised ring-1 ring-as-accent"
-                  : "bg-as-surface hover:bg-as-well"
+                  ? "border-as-accent bg-as-raised shadow-sm"
+                  : "border-as-line-faint bg-as-surface hover:border-as-line hover:bg-as-chrome"
               }`}
             >
-              <div className="flex size-14 shrink-0 items-center justify-center bg-as-well p-1.5">
-                <Comp size={40} aria-hidden />
+              <div className="flex size-16 shrink-0 items-center justify-center border-r border-as-line-faint bg-as-well p-2">
+                <div className="transition-transform duration-150 group-hover:scale-110">
+                  <Comp size={40} aria-hidden />
+                </div>
               </div>
-              <span className="min-w-0 flex-1 truncate text-xs font-bold text-as-text-strong">
-                {sticker.name}
-              </span>
-              {isSelected && (
-                <span className="font-mono text-xs font-bold text-as-accent" aria-hidden="true">
-                  |||
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-bold leading-tight text-as-text-strong">
+                  {sticker.name}
+                </p>
+                <p className="mt-0.5 truncate font-mono text-xs leading-tight text-as-text-faint">
+                  {sticker.category}
+                </p>
+              </div>
+              {isSelected ? (
+                <span className="size-2 shrink-0 rounded-full bg-as-accent" aria-hidden="true" />
+              ) : (
+                <span
+                  className="shrink-0 text-xs text-as-text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                  aria-hidden="true"
+                >
+                  →
                 </span>
               )}
             </button>
@@ -260,7 +275,7 @@ export function StickerWorkbench() {
         })}
       </div>
 
-      {/* Separate Sections (Arcane & Git Bot) + Now Playing Card */}
+      {/* Separate Sections (Arcane & Git Bot) + Preview Card */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
         <div className="space-y-8">
           {arcaneStickers.length > 0 && (
@@ -296,36 +311,32 @@ export function StickerWorkbench() {
           )}
         </div>
 
-        {/* Right: Now Playing Inspector */}
+        {/* Right: Sticker Preview */}
         <div className="sticky top-20 rounded-2xl border border-as-line-faint bg-as-surface overflow-hidden shadow-lg">
-          <div className="flex items-center justify-between border-b border-as-line-faint bg-as-chrome px-4 py-3">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-as-text-strong">
-              ● Now Playing
+          <div className="flex items-center justify-between gap-3 border-b border-as-line-faint bg-as-chrome px-4 py-3">
+            <span className="whitespace-nowrap font-mono text-xs font-bold uppercase tracking-wider text-as-text-strong">
+              Sticker Preview
             </span>
-            <div className="flex flex-wrap items-center gap-1">
-              {CONTEXT_MODES.map((mode) => (
+            <div className="flex items-center gap-1">
+              {STAGE_BACKGROUNDS.map((bg) => (
                 <button
-                  key={mode.id}
+                  key={bg.id}
                   type="button"
-                  onClick={() => setContextMode(mode.id)}
+                  onClick={() => setStageBg(bg.id)}
                   className={`rounded-full px-2.5 py-1 text-xs font-medium cursor-pointer ${
-                    contextMode === mode.id
+                    stageBg === bg.id
                       ? "bg-as-accent text-as-accent-text"
                       : "text-as-text hover:bg-as-surface"
                   }`}
                 >
-                  {mode.label}
+                  {bg.label}
                 </button>
               ))}
             </div>
           </div>
 
           <div className={`flex min-h-72 items-center justify-center p-6 ${stageGroundClass}`}>
-            {isMockupContext ? (
-              <FauxUiMockup mode={contextMode} stickerNode={stickerElement} />
-            ) : (
-              stickerElement
-            )}
+            {stickerElement}
           </div>
 
           <div className="p-5 space-y-4">
