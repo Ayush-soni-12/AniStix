@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { NekoCoding, NekoSuccess, NekoWave } from "anistix";
+import { GitBotCoding, GitBotSuccess, GitBotWave } from "anistix";
 
 type HeroTrigger = "loop" | "hover" | "click";
 
@@ -17,10 +17,10 @@ export function HeroStage() {
 
   const componentTag =
     activeSticker === "wave"
-      ? "NekoWave"
+      ? "GitBotWave"
       : activeSticker === "power"
-        ? "NekoCoding"
-        : "NekoSuccess";
+        ? "GitBotCoding"
+        : "GitBotSuccess";
 
   return (
     <div
@@ -134,13 +134,13 @@ export function HeroStage() {
 
         <div className="flex h-34.5 items-center justify-center rounded-lg border border-as-line-faint bg-as-well">
           {activeSticker === "wave" && (
-            <NekoWave size={122} aria-label="NekoDev waving hello" />
+            <GitBotWave size={122} aria-label="Git Bot waving hello" />
           )}
           {activeSticker === "power" && (
-            <NekoCoding size={122} aria-label="NekoDev coding" />
+            <GitBotCoding size={122} aria-label="Git Bot coding" />
           )}
           {activeSticker === "victory" && (
-            <NekoSuccess size={122} aria-label="NekoDev celebrating success" />
+            <GitBotSuccess size={122} aria-label="Git Bot celebrating success" />
           )}
         </div>
       </div>

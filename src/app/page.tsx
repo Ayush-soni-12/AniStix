@@ -38,6 +38,18 @@ export default function Home() {
             >
               Architecture
             </a>
+            <a
+              href="#docs"
+              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong transition-colors"
+            >
+              npm
+            </a>
+            <a
+              href="#docs"
+              className="rounded-full px-3.5 py-1.5 hover:bg-as-surface hover:text-as-text-strong transition-colors"
+            >
+              Docs
+            </a>
           </nav>
 
           <div className="flex items-center gap-2.5">

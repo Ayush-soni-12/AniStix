@@ -1,7 +1,7 @@
 import React from "react";
 import type { StickerProps } from "../../types";
 
-export const NekoError: React.FC<StickerProps> = ({
+export const GitBotError: React.FC<StickerProps> = ({
   size = 120,
   width,
   height,
@@ -21,7 +21,7 @@ export const NekoError: React.FC<StickerProps> = ({
       xmlns="http://www.w3.org/2000/svg"
       className={`anistix-neko-error ${className}`.trim()}
       style={style}
-      aria-label="NekoError Sticker"
+      aria-label="GitBotError Sticker"
       role="img"
       {...props}
     >
@@ -32,11 +32,11 @@ export const NekoError: React.FC<StickerProps> = ({
         .anistix-neko-error .x-flash {transform-box:fill-box;transform-origin:center}
         .anistix-neko-error .alert-pop {transform-box:fill-box;transform-origin:center}
         @media (prefers-reduced-motion: no-preference) {
-        .anistix-neko-error .panic-shake {animation:anistix-neko-error-nekoPanic calc(950ms/var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite)}
+        .anistix-neko-error .panic-shake {animation:anistix-neko-error-GitBotPanic calc(950ms/var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite)}
         .anistix-neko-error .x-flash {animation:anistix-neko-error-errFlash calc(950ms/var(--stix-speed, 1)) ease-in-out var(--stix-iterations, infinite)}
         .anistix-neko-error .alert-pop {animation:anistix-neko-error-zapAlert calc(950ms/var(--stix-speed, 1)) ease-out var(--stix-iterations, infinite)}
         }
-        @keyframes anistix-neko-error-nekoPanic{0%,100%{transform:translate(0px,0px)}22%{transform:translate(-3px,-1px)}44%{transform:translate(3px,1px)}66%{transform:translate(-2px,1px)}}
+        @keyframes anistix-neko-error-GitBotPanic{0%,100%{transform:translate(0px,0px)}22%{transform:translate(-3px,-1px)}44%{transform:translate(3px,1px)}66%{transform:translate(-2px,1px)}}
         @keyframes anistix-neko-error-errFlash{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.16);opacity:0.65}}
         @keyframes anistix-neko-error-zapAlert{0%,100%{transform:scale(1);opacity:0.95}50%{transform:scale(1.14);opacity:0.45}}
       `}</style>

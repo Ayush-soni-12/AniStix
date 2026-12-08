@@ -13,7 +13,7 @@
   "license": "MIT",
   "sideEffects": false,
   "exports": {
-    "./stickers/blue-halftone.webp": "./src/assets/blue-halftone.webp",
+    "./stickers/arcane.webp": "./src/assets/arcane.webp",
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts",
@@ -25,7 +25,7 @@
     "module": "./dist/index.mjs",
     "types": "./dist/index.d.ts",
     "exports": {
-      "./stickers/blue-halftone.webp": "./src/assets/blue-halftone.webp",
+      "./stickers/arcane.webp": "./src/assets/arcane.webp",
       ".": {
         "types": "./dist/index.d.ts",
         "import": "./dist/index.mjs",
@@ -39,8 +39,8 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
-    "dev": "tsup src/index.ts --format cjs,esm --dts --watch"
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean --loader:.webp=dataurl",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch --loader:.webp=dataurl"
   },
   "peerDependencies": {
     "react": ">=18",

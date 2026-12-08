@@ -1,7 +1,7 @@
 import React from "react";
 import type { StickerProps } from "../../types";
 
-export const NekoEmpty: React.FC<StickerProps> = ({
+export const GitBotEmpty: React.FC<StickerProps> = ({
   size = 120,
   width,
   height,
@@ -21,7 +21,7 @@ export const NekoEmpty: React.FC<StickerProps> = ({
       xmlns="http://www.w3.org/2000/svg"
       className={`anistix-neko-empty ${className}`.trim()}
       style={style}
-      aria-label="NekoEmpty Sticker"
+      aria-label="GitBotEmpty Sticker"
       role="img"
       {...props}
     >
