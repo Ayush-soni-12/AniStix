@@ -1,3 +1,3 @@
 export type { StickerProps } from "./types";
-export { Arcane, arcaneSrc } from "./stickers/Arcane";
+export * from "./stickers/arcane";
 export * from "./stickers/gitbot";

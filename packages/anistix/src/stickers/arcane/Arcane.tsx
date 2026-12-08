@@ -1,6 +1,6 @@
 import React, { useId } from "react";
-import artwork from "../assets/arcane.webp";
-import type { StickerProps } from "../types";
+import artwork from "../../assets/arcane.webp";
+import type { StickerProps } from "../../types";
 
 export const arcaneSrc =
   typeof artwork === "string" ? artwork : artwork.src;
