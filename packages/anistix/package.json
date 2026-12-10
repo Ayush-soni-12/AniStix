@@ -14,6 +14,13 @@
   "sideEffects": false,
   "exports": {
     "./stickers/arcane.webp": "./src/assets/arcane.webp",
+    "./stickers/jinx.webp": "./src/assets/jinx.webp",
+    "./stickers/kiri.webp": "./src/assets/kiri.webp",
+    "./stickers/nyx.webp": "./src/assets/nyx.webp",
+    "./stickers/seraph.webp": "./src/assets/seraph.webp",
+    "./stickers/snap.webp": "./src/assets/snap.webp",
+    "./stickers/vex.webp": "./src/assets/vex.webp",
+    "./stickers/wraith.webp": "./src/assets/wraith.webp",
     "./stickers/straw-hat.webp": "./src/assets/straw-hat.webp",
     ".": {
       "types": "./src/index.ts",
@@ -27,6 +34,13 @@
     "types": "./dist/index.d.ts",
     "exports": {
       "./stickers/arcane.webp": "./src/assets/arcane.webp",
+    "./stickers/jinx.webp": "./src/assets/jinx.webp",
+    "./stickers/kiri.webp": "./src/assets/kiri.webp",
+    "./stickers/nyx.webp": "./src/assets/nyx.webp",
+    "./stickers/seraph.webp": "./src/assets/seraph.webp",
+    "./stickers/snap.webp": "./src/assets/snap.webp",
+    "./stickers/vex.webp": "./src/assets/vex.webp",
+    "./stickers/wraith.webp": "./src/assets/wraith.webp",
       "./stickers/straw-hat.webp": "./src/assets/straw-hat.webp",
       ".": {
         "types": "./dist/index.d.ts",
