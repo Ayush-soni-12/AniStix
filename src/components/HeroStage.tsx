@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { GitBotCoding, GitBotSuccess, GitBotWave } from "anistix";
+import { GitBotError, GitBotLove, GitBotWave } from "anistix";
 
 type HeroTrigger = "loop" | "hover" | "click";
 
@@ -13,14 +13,14 @@ const HERO_TRIGGERS: Array<{ id: HeroTrigger; label: string }> = [
 
 export function HeroStage() {
   const [activeTrigger, setActiveTrigger] = useState<HeroTrigger>("loop");
-  const [activeSticker, setActiveSticker] = useState<"wave" | "power" | "victory">("wave");
+  const [activeSticker, setActiveSticker] = useState<"wave" | "error" | "love">("wave");
 
   const componentTag =
     activeSticker === "wave"
       ? "GitBotWave"
-      : activeSticker === "power"
-        ? "GitBotCoding"
-        : "GitBotSuccess";
+      : activeSticker === "error"
+        ? "GitBotError"
+        : "GitBotLove";
 
   return (
     <div
@@ -112,8 +112,8 @@ export function HeroStage() {
             {(
               [
                 { id: "wave", label: "Wave" },
-                { id: "power", label: "Code" },
-                { id: "victory", label: "Win" },
+                { id: "error", label: "Error" },
+                { id: "love", label: "Love" },
               ] as const
             ).map((btn) => (
               <button
@@ -136,11 +136,11 @@ export function HeroStage() {
           {activeSticker === "wave" && (
             <GitBotWave size={122} aria-label="Git Bot waving hello" />
           )}
-          {activeSticker === "power" && (
-            <GitBotCoding size={122} aria-label="Git Bot coding" />
+          {activeSticker === "error" && (
+            <GitBotError size={122} aria-label="Git Bot error" />
           )}
-          {activeSticker === "victory" && (
-            <GitBotSuccess size={122} aria-label="Git Bot celebrating success" />
+          {activeSticker === "love" && (
+            <GitBotLove size={122} aria-label="Git Bot love" />
           )}
         </div>
       </div>

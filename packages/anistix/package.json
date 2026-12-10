@@ -14,6 +14,8 @@
   "sideEffects": false,
   "exports": {
     "./stickers/arcane.webp": "./src/assets/arcane.webp",
+    "./stickers/nah.webp": "./src/assets/nah.webp",
+    "./stickers/straw-hat.webp": "./src/assets/straw-hat.webp",
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts",
@@ -26,6 +28,8 @@
     "types": "./dist/index.d.ts",
     "exports": {
       "./stickers/arcane.webp": "./src/assets/arcane.webp",
+      "./stickers/nah.webp": "./src/assets/nah.webp",
+      "./stickers/straw-hat.webp": "./src/assets/straw-hat.webp",
       ".": {
         "types": "./dist/index.d.ts",
         "import": "./dist/index.mjs",

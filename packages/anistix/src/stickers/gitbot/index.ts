@@ -1,10 +1,3 @@
-export { GitBotCoding } from "./GitBotCoding";
-export { GitBotCoffee } from "./GitBotCoffee";
-export { GitBotCompiling } from "./GitBotCompiling";
-export { GitBotDebug } from "./GitBotDebug";
-export { GitBotEmpty } from "./GitBotEmpty";
 export { GitBotError } from "./GitBotError";
-export { GitBotLock } from "./GitBotLock";
 export { GitBotLove } from "./GitBotLove";
-export { GitBotSuccess } from "./GitBotSuccess";
 export { GitBotWave } from "./GitBotWave";

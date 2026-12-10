@@ -3,23 +3,18 @@
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import {
   Arcane,
-  GitBotCoding,
-  GitBotCoffee,
-  GitBotCompiling,
-  GitBotDebug,
-  GitBotEmpty,
   GitBotError,
-  GitBotLock,
   GitBotLove,
-  GitBotSuccess,
   GitBotWave,
+  Nah,
+  StrawHat,
   type StickerProps,
 } from "anistix";
 import { CopyButton } from "./CopyButton";
 
 type StageBackground = "paper" | "studio" | "grid";
 
-type StickerPack = "git-bot" | "arcane";
+type StickerPack = "git-bot" | "arcane" | "logos" | "punchlines";
 
 interface StickerItem {
   id: string;
@@ -33,22 +28,19 @@ interface StickerItem {
 
 const STICKERS: StickerItem[] = [
   { id: "arcane", name: "Arcane", componentName: "Arcane", category: "character", pack: "arcane", isSvg: false, component: Arcane },
+  { id: "nah", name: "Nah", componentName: "Nah", category: "punchline", pack: "punchlines", isSvg: false, component: Nah },
+  { id: "straw-hat", name: "Straw Hat", componentName: "StrawHat", category: "logo", pack: "logos", isSvg: false, component: StrawHat },
   { id: "gitbot-wave", name: "Git Bot Wave", componentName: "GitBotWave", category: "welcome", pack: "git-bot", isSvg: true, component: GitBotWave },
-  { id: "gitbot-coding", name: "Git Bot Coding", componentName: "GitBotCoding", category: "action", pack: "git-bot", isSvg: true, component: GitBotCoding },
-  { id: "gitbot-compiling", name: "Git Bot Compiling", componentName: "GitBotCompiling", category: "loading", pack: "git-bot", isSvg: true, component: GitBotCompiling },
-  { id: "gitbot-success", name: "Git Bot Success", componentName: "GitBotSuccess", category: "success", pack: "git-bot", isSvg: true, component: GitBotSuccess },
   { id: "gitbot-error", name: "Git Bot Error", componentName: "GitBotError", category: "error", pack: "git-bot", isSvg: true, component: GitBotError },
-  { id: "gitbot-debug", name: "Git Bot Debug", componentName: "GitBotDebug", category: "search", pack: "git-bot", isSvg: true, component: GitBotDebug },
-  { id: "gitbot-coffee", name: "Git Bot Coffee", componentName: "GitBotCoffee", category: "idle", pack: "git-bot", isSvg: true, component: GitBotCoffee },
-  { id: "gitbot-lock", name: "Git Bot Lock", componentName: "GitBotLock", category: "security", pack: "git-bot", isSvg: true, component: GitBotLock },
-  { id: "gitbot-empty", name: "Git Bot Empty Box", componentName: "GitBotEmpty", category: "empty-state", pack: "git-bot", isSvg: true, component: GitBotEmpty },
   { id: "gitbot-love", name: "Git Bot Love", componentName: "GitBotLove", category: "reaction", pack: "git-bot", isSvg: true, component: GitBotLove },
 ];
 
 const PACKS: Array<{ id: "all" | StickerPack; label: string }> = [
   { id: "all", label: "All" },
-  { id: "git-bot", label: "Git Bot" },
   { id: "arcane", label: "Arcane" },
+  { id: "logos", label: "Logos" },
+  { id: "punchlines", label: "Punchlines" },
+  { id: "git-bot", label: "Git Bot" },
 ];
 
 const STAGE_BACKGROUNDS: Array<{ id: StageBackground; label: string }> = [
@@ -80,13 +72,14 @@ export function StickerWorkbench() {
     });
   }, [search, activePack]);
 
-  const gitBotStickers = useMemo(
-    () => filteredStickers.filter((s) => s.pack === "git-bot"),
-    [filteredStickers]
-  );
-
-  const arcaneStickers = useMemo(
-    () => filteredStickers.filter((s) => s.pack === "arcane"),
+  const packSections = useMemo(
+    () =>
+      PACKS.filter((pack): pack is { id: StickerPack; label: string } => pack.id !== "all")
+        .map((pack) => ({
+          ...pack,
+          items: filteredStickers.filter((s) => s.pack === pack.id),
+        }))
+        .filter((section) => section.items.length > 0),
     [filteredStickers]
   );
 
@@ -223,92 +216,25 @@ export function StickerWorkbench() {
         </div>
       </div>
 
-      {/* Quick Picks Compact Horizontal Boxes */}
-      <div className="mb-2.5 flex items-center justify-between">
-        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-as-text-faint">
-          Quick Picks
-        </span>
-        <span className="font-mono text-xs text-as-text-faint">
-          {STICKERS.length} stickers
-        </span>
-      </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {STICKERS.slice(0, 8).map((sticker) => {
-          const Comp = sticker.component;
-          const isSelected = activeSticker.id === sticker.id;
-          return (
-            <button
-              key={sticker.id}
-              type="button"
-              onClick={() => setSelectedId(sticker.id)}
-              className={`group flex h-16 items-center gap-3 overflow-hidden rounded-xl border pr-3 text-left cursor-pointer ${
-                isSelected
-                  ? "border-as-accent bg-as-raised shadow-sm"
-                  : "border-as-line-faint bg-as-surface hover:border-as-line hover:bg-as-chrome"
-              }`}
-            >
-              <div className="flex size-16 shrink-0 items-center justify-center border-r border-as-line-faint bg-as-well p-2">
-                <div className="transition-transform duration-150 group-hover:scale-110">
-                  <Comp size={40} aria-hidden />
-                </div>
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-bold leading-tight text-as-text-strong">
-                  {sticker.name}
-                </p>
-                <p className="mt-0.5 truncate font-mono text-xs leading-tight text-as-text-faint">
-                  {sticker.category}
-                </p>
-              </div>
-              {isSelected ? (
-                <span className="size-2 shrink-0 rounded-full bg-as-accent" aria-hidden="true" />
-              ) : (
-                <span
-                  className="shrink-0 text-xs text-as-text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-                  aria-hidden="true"
-                >
-                  →
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Separate Sections (Arcane & Git Bot) + Preview Card */}
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
+      {/* Pack Sections + Preview Card */}
+      <div className="mt-2 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
         <div className="space-y-8">
-          {arcaneStickers.length > 0 && (
-            <div>
+          {packSections.map((section) => (
+            <div key={section.id}>
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-extrabold tracking-tight text-as-text-strong sm:text-2xl">
-                  Arcane
+                  {section.label}
                 </h2>
                 <span className="font-mono text-xs text-as-text-faint">
-                  {arcaneStickers.length} sticker
+                  {section.items.length}{" "}
+                  {section.items.length === 1 ? "sticker" : "stickers"}
                 </span>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-2">
-                {arcaneStickers.map(renderCard)}
+                {section.items.map(renderCard)}
               </div>
             </div>
-          )}
-
-          {gitBotStickers.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-extrabold tracking-tight text-as-text-strong sm:text-2xl">
-                  Git Bot
-                </h2>
-                <span className="font-mono text-xs text-as-text-faint">
-                  {gitBotStickers.length} stickers
-                </span>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-2">
-                {gitBotStickers.map(renderCard)}
-              </div>
-            </div>
-          )}
+          ))}
         </div>
 
         {/* Right: Sticker Preview */}
