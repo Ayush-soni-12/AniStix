@@ -3,10 +3,16 @@
 import { useEffect, useMemo, useState, type ComponentType } from "react";
 import {
   Arcane,
+  BestLife,
   GitBotError,
   GitBotLove,
   GitBotWave,
+  HelpingTheWeak,
+  Huh,
+  LiveOrDie,
+  MyEnemiesAreMany,
   Nah,
+  NahLarp,
   StrawHat,
   type StickerProps,
 } from "anistix";
@@ -29,6 +35,12 @@ interface StickerItem {
 const STICKERS: StickerItem[] = [
   { id: "arcane", name: "Arcane", componentName: "Arcane", category: "character", pack: "arcane", isSvg: false, component: Arcane },
   { id: "nah", name: "Nah", componentName: "Nah", category: "punchline", pack: "punchlines", isSvg: false, component: Nah },
+  { id: "live-or-die", name: "Live or Die", componentName: "LiveOrDie", category: "punchline", pack: "punchlines", isSvg: true, component: LiveOrDie },
+  { id: "helping-the-weak", name: "Helping the Weak", componentName: "HelpingTheWeak", category: "punchline", pack: "punchlines", isSvg: true, component: HelpingTheWeak },
+  { id: "best-life", name: "Best Life", componentName: "BestLife", category: "punchline", pack: "punchlines", isSvg: true, component: BestLife },
+  { id: "nah-larp", name: "Nah, I'd LARP", componentName: "NahLarp", category: "punchline", pack: "punchlines", isSvg: true, component: NahLarp },
+  { id: "huh", name: "HUH?", componentName: "Huh", category: "punchline", pack: "punchlines", isSvg: true, component: Huh },
+  { id: "my-enemies-are-many", name: "Napoleon Quote", componentName: "MyEnemiesAreMany", category: "punchline", pack: "punchlines", isSvg: true, component: MyEnemiesAreMany },
   { id: "straw-hat", name: "Straw Hat", componentName: "StrawHat", category: "logo", pack: "logos", isSvg: false, component: StrawHat },
   { id: "gitbot-wave", name: "Git Bot Wave", componentName: "GitBotWave", category: "welcome", pack: "git-bot", isSvg: true, component: GitBotWave },
   { id: "gitbot-error", name: "Git Bot Error", componentName: "GitBotError", category: "error", pack: "git-bot", isSvg: true, component: GitBotError },
@@ -138,16 +150,6 @@ export function StickerWorkbench() {
       >
         <div className="relative flex h-40 w-full items-center justify-center rounded-lg bg-as-well p-4">
           <Comp size={112} aria-hidden />
-          <span
-            aria-hidden="true"
-            className={`absolute right-2.5 bottom-2.5 inline-flex size-10 items-center justify-center rounded-full bg-as-accent text-xs font-bold text-as-accent-text shadow-md transition-transform ${
-              isSelected
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0"
-            }`}
-          >
-            ▶
-          </span>
         </div>
         <div className="mt-3 min-w-0">
           <div className="truncate text-sm font-bold text-as-text-strong">
@@ -281,7 +283,7 @@ export function StickerWorkbench() {
                 </div>
               </div>
               <span className="rounded-full bg-as-well px-3 py-1 text-xs font-semibold text-as-text-strong">
-                {activeSticker.pack === "arcane" ? "Arcane" : "Git Bot"}
+                {PACKS.find((pack) => pack.id === activeSticker.pack)?.label}
               </span>
             </div>
 
