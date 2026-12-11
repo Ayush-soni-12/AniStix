@@ -5,3 +5,4 @@ export * from "./stickers/jinx";
 export * from "./stickers/gitbot";
 export * from "./stickers/logos";
 export * from "./stickers/punchlines";
+export * from "./stickers/sword";

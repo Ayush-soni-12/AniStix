@@ -1,6 +1,6 @@
 {
   "name": "anistix",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Animated Y2K anime stickers for React UI.",
   "keywords": [
     "anime",
@@ -17,7 +17,6 @@
     "./stickers/jinx.webp": "./src/assets/jinx.webp",
     "./stickers/kiri.webp": "./src/assets/kiri.webp",
     "./stickers/nyx.webp": "./src/assets/nyx.webp",
-    "./stickers/seraph.webp": "./src/assets/seraph.webp",
     "./stickers/snap.webp": "./src/assets/snap.webp",
     "./stickers/vex.webp": "./src/assets/vex.webp",
     "./stickers/wraith.webp": "./src/assets/wraith.webp",
@@ -37,7 +36,6 @@
     "./stickers/jinx.webp": "./src/assets/jinx.webp",
     "./stickers/kiri.webp": "./src/assets/kiri.webp",
     "./stickers/nyx.webp": "./src/assets/nyx.webp",
-    "./stickers/seraph.webp": "./src/assets/seraph.webp",
     "./stickers/snap.webp": "./src/assets/snap.webp",
     "./stickers/vex.webp": "./src/assets/vex.webp",
     "./stickers/wraith.webp": "./src/assets/wraith.webp",
