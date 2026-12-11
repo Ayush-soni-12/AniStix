@@ -16,7 +16,6 @@ import {
   Nah,
   NahLarp,
   Nyx,
-  Seraph,
   Snap,
   StrawHat,
   Vex,
@@ -27,7 +26,7 @@ import { CopyButton } from "./CopyButton";
 
 type StageBackground = "paper" | "studio" | "grid";
 
-type StickerPack = "git-bot" | "arcane" | "jinx" | "halftone" | "logos" | "punchlines";
+type StickerPack = "git-bot" | "characters" | "sword" | "logos" | "punchlines";
 
 interface StickerItem {
   id: string;
@@ -40,14 +39,13 @@ interface StickerItem {
 }
 
 const STICKERS: StickerItem[] = [
-  { id: "arcane", name: "Arcane", componentName: "Arcane", category: "character", pack: "arcane", isSvg: false, component: Arcane },
-  { id: "jinx", name: "Jinx", componentName: "Jinx", category: "character", pack: "jinx", isSvg: false, component: Jinx },
-  { id: "vex", name: "Vex", componentName: "Vex", category: "character", pack: "halftone", isSvg: false, component: Vex },
-  { id: "nyx", name: "Nyx", componentName: "Nyx", category: "character", pack: "halftone", isSvg: false, component: Nyx },
-  { id: "snap", name: "Snap", componentName: "Snap", category: "reaction", pack: "halftone", isSvg: false, component: Snap },
-  { id: "kiri", name: "Kiri", componentName: "Kiri", category: "character", pack: "halftone", isSvg: false, component: Kiri },
-  { id: "wraith", name: "Wraith", componentName: "Wraith", category: "character", pack: "halftone", isSvg: false, component: Wraith },
-  { id: "seraph", name: "Seraph", componentName: "Seraph", category: "character", pack: "halftone", isSvg: false, component: Seraph },
+  { id: "arcane", name: "Arcane", componentName: "Arcane", category: "character", pack: "characters", isSvg: false, component: Arcane },
+  { id: "jinx", name: "Jinx", componentName: "Jinx", category: "character", pack: "characters", isSvg: false, component: Jinx },
+  { id: "vex", name: "Vex", componentName: "Vex", category: "character", pack: "characters", isSvg: false, component: Vex },
+  { id: "nyx", name: "Nyx", componentName: "Nyx", category: "character", pack: "characters", isSvg: false, component: Nyx },
+  { id: "snap", name: "Snap", componentName: "Snap", category: "reaction", pack: "characters", isSvg: false, component: Snap },
+  { id: "kiri", name: "Kiri", componentName: "Kiri", category: "sword", pack: "sword", isSvg: false, component: Kiri },
+  { id: "wraith", name: "Wraith", componentName: "Wraith", category: "sword", pack: "sword", isSvg: false, component: Wraith },
   { id: "nah", name: "Nah", componentName: "Nah", category: "punchline", pack: "punchlines", isSvg: false, component: Nah },
   { id: "live-or-die", name: "Live or Die", componentName: "LiveOrDie", category: "punchline", pack: "punchlines", isSvg: true, component: LiveOrDie },
   { id: "helping-the-weak", name: "Helping the Weak", componentName: "HelpingTheWeak", category: "punchline", pack: "punchlines", isSvg: true, component: HelpingTheWeak },
@@ -63,9 +61,8 @@ const STICKERS: StickerItem[] = [
 
 const PACKS: Array<{ id: "all" | StickerPack; label: string }> = [
   { id: "all", label: "All" },
-  { id: "arcane", label: "Arcane" },
-  { id: "jinx", label: "Jinx" },
-  { id: "halftone", label: "Halftone" },
+  { id: "characters", label: "Characters" },
+  { id: "sword", label: "Sword" },
   { id: "logos", label: "Logos" },
   { id: "punchlines", label: "Punchlines" },
   { id: "git-bot", label: "Git Bot" },
